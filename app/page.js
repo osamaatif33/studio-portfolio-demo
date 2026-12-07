@@ -81,6 +81,7 @@ export default function Home() {
               <div className="track">
                 {ribbon.map((c, i) => (
                   <span key={`a-${i}`} className={`client-logo ${i % 2 ? "gold" : ""}`}>
+                    <span className="client-mark">{c.slice(0, 2)}</span>
                     {c}
                   </span>
                 ))}
@@ -90,6 +91,7 @@ export default function Home() {
               <div className="track rev">
                 {ribbon.map((c, i) => (
                   <span key={`b-${i}`} className={`client-logo ${i % 2 ? "" : "gold"}`}>
+                    <span className="client-mark">{c.slice(0, 2)}</span>
                     {c}
                   </span>
                 ))}
