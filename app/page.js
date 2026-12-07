@@ -5,15 +5,33 @@ import WorkGrid from "@/components/WorkGrid";
 import { asset, site } from "@/lib/site";
 
 export default function Home() {
+  const ribbon = [...site.clients, ...site.clients];
+
   return (
     <>
       <Nav />
       <main>
-        <section className="hero">
+        <section className="hero" id="hero">
           <div className="wrap hero-grid">
-            <div>
-              <Reveal>
-                <span className="eyebrow">{site.hero.eyebrow}</span>
+            <Reveal>
+              <div className="portrait-wrap">
+                <div className="portrait-frame">
+                  <span className="portrait-chip">Client portrait — placeholder crop</span>
+                  <img src={asset("/portrait.jpg")} alt={`${site.name} portrait`} />
+                  <div className="portrait-meta">
+                    <strong>{site.name}</strong>
+                    <span>{site.role}</span>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80}>
+              <div className="hero-text">
+                <span className="tag">
+                  <i />
+                  {site.hero.tag}
+                </span>
                 <h1 className="display">
                   {site.hero.lines.map((line, i) => (
                     <span key={line}>
@@ -23,40 +41,27 @@ export default function Home() {
                   ))}
                 </h1>
                 <p className="lead">{site.hero.lead}</p>
-                <div className="hero-actions">
-                  <a className="btn btn-gold" href="#work">
-                    View selected work
-                  </a>
-                  <a className="btn btn-ghost" href={`mailto:${site.email}`}>
-                    Start a project
-                  </a>
-                </div>
-              </Reveal>
-              <Reveal delay={120}>
+
                 <div className="stats">
                   {site.stats.map((s) => (
                     <div key={s.label}>
-                      <div className="stat-value">{s.value}</div>
+                      <div className="stat-value">
+                        {s.value}
+                        {s.suffix ? <b>{s.suffix}</b> : null}
+                      </div>
                       <div className="stat-label">{s.label}</div>
                     </div>
                   ))}
                 </div>
-              </Reveal>
-            </div>
 
-            <Reveal delay={80}>
-              <div className="portrait-wrap">
-                <div className="portrait-frame">
-                  <span className="portrait-chip">Client portrait — placeholder crop</span>
-                  <img src={asset("/portrait.jpg")} alt={`${site.name} portrait`} />
-                  <div className="portrait-meta">
-                    <div>
-                      <strong>{site.name}</strong>
-                      <span>{site.role}</span>
-                    </div>
-                    <span className="avail">
-                      <i /> {site.availability}
-                    </span>
+                <div className="connect">
+                  <div className="connect-label">Connect:</div>
+                  <div className="connect-row">
+                    {site.connect.map((s) => (
+                      <a key={s.label} className="btn btn-pill" href={s.href}>
+                        {s.label} <span aria-hidden>↗</span>
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -64,21 +69,37 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0, borderTop: 0 }}>
+        <section className="clients-section" id="clients">
           <div className="wrap">
             <Reveal>
-              <span className="eyebrow">Selected clients</span>
-              <div className="clients">
-                {site.clients.map((c) => (
-                  <span className="client" key={c}>
+              <span className="section-tag">Partners &amp; Collaborations</span>
+              <h2 className="section-title">Selected Clients &amp; Brands</h2>
+            </Reveal>
+          </div>
+          <div className="marquee" aria-hidden="true">
+            <div className="ribbon">
+              <div className="track">
+                {ribbon.map((c, i) => (
+                  <span key={`a-${i}`} className={`client-logo ${i % 2 ? "gold" : ""}`}>
                     {c}
                   </span>
                 ))}
               </div>
-              <p className="note" style={{ marginTop: 18 }}>
-                Placeholder logos — client wordmarks go here.
-              </p>
-            </Reveal>
+            </div>
+            <div className="ribbon alt">
+              <div className="track rev">
+                {ribbon.map((c, i) => (
+                  <span key={`b-${i}`} className={`client-logo ${i % 2 ? "" : "gold"}`}>
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="wrap">
+            <p className="note" style={{ marginTop: 26 }}>
+              Placeholder wordmarks — real client logos go here.
+            </p>
           </div>
         </section>
 
@@ -87,23 +108,28 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <div>
-                  <span className="eyebrow">Capabilities</span>
-                  <h2 className="section-title">What I design</h2>
+                  <span className="section-tag">Expertise</span>
+                  <h2 className="section-title">Capabilities &amp; Core Disciplines</h2>
                 </div>
                 <p className="section-sub">
-                  Six services, one system. Every project is delivered with the source files and the rules
-                  needed to keep it consistent after handover.
+                  Four disciplines, one system. Every project is handed over with the source files and the rules
+                  needed to keep it consistent.
                 </p>
               </div>
             </Reveal>
-            <div className="services-grid">
+            <div className="services-list">
               {site.services.map((s, i) => (
-                <Reveal key={s.n} delay={i * 60}>
-                  <article className="service-card">
-                    <div className="service-n">{s.n}</div>
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                  </article>
+                <Reveal key={s.n} delay={i * 70}>
+                  <a className="service-row" href="#contact">
+                    <span className="service-num">{s.n}</span>
+                    <span className="service-body">
+                      <h3>{s.title}</h3>
+                      <p>{s.body}</p>
+                    </span>
+                    <span className="service-arrow" aria-hidden>
+                      →
+                    </span>
+                  </a>
                 </Reveal>
               ))}
             </div>
@@ -112,101 +138,44 @@ export default function Home() {
 
         <section className="section" id="work">
           <div className="wrap">
-            <Reveal>
-              <div className="section-head">
-                <div>
-                  <span className="eyebrow">Portfolio</span>
-                  <h2 className="section-title">Selected work</h2>
-                </div>
-                <p className="section-sub">
-                  Nine placeholder case studies across identity, logo, packaging and social. Each one opens a
-                  full case page with the project data and a gallery.
-                </p>
-              </div>
-            </Reveal>
             <WorkGrid />
-          </div>
-        </section>
-
-        <section className="section" id="about">
-          <div className="wrap">
-            <div className="about-grid">
-              <Reveal>
-                <span className="eyebrow">About</span>
-                <h2 className="section-title">{site.about.heading}</h2>
-                <div className="skill-chips">
-                  {site.about.skills.map((s) => (
-                    <span className="chip-sm" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-              <Reveal delay={100}>
-                <div className="about-copy">
-                  {site.about.body.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-            <Reveal delay={80}>
-              <blockquote className="quote">
-                <p>{site.testimonial.quote}</p>
-                <footer>
-                  <b>{site.testimonial.who}</b> · {site.testimonial.where}
-                </footer>
-              </blockquote>
-            </Reveal>
           </div>
         </section>
 
         <section className="contact" id="contact">
           <div className="wrap contact-grid">
             <Reveal>
-              <span className="eyebrow">Contact</span>
+              <span className="section-tag">{site.contact.tag}</span>
               <h2 className="contact-title">{site.contact.heading}</h2>
               <p className="lead" style={{ marginTop: 20 }}>
                 {site.contact.body}
               </p>
-              <div className="hero-actions">
-                <a className="btn btn-gold" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-                <a className="btn btn-ghost" href={`tel:${site.phoneHref}`}>
-                  Call
-                </a>
-              </div>
               <div className="socials">
-                {site.socials.map((s) => (
+                {site.connect.map((s) => (
                   <a key={s.label} href={s.href}>
                     {s.label}
                   </a>
                 ))}
               </div>
             </Reveal>
-            <Reveal delay={100}>
-              <div className="contact-lines">
-                <div className="contact-line">
+            <Reveal delay={90}>
+              <div className="contact-tiles">
+                <a className="contact-tile" href={`mailto:${site.email}`}>
                   <small>Email</small>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </div>
-                <div className="contact-line">
+                  <span>{site.email}</span>
+                </a>
+                <a className="contact-tile" href={`tel:${site.phoneHref}`}>
                   <small>Phone / WhatsApp</small>
                   <span>{site.phone}</span>
-                </div>
-                <div className="contact-line">
+                </a>
+                <div className="contact-tile">
                   <small>Studio</small>
                   <span>{site.city}</span>
                 </div>
-                <div className="contact-line">
-                  <small>Availability</small>
-                  <span>{site.availability}</span>
-                </div>
-                <p className="note" style={{ marginTop: 8 }}>
-                  Placeholder contact details — the client&apos;s real email, number and social profiles go here.
-                </p>
               </div>
+              <p className="note" style={{ marginTop: 16 }}>
+                Placeholder contact details — the real email, number and profiles go here.
+              </p>
             </Reveal>
           </div>
         </section>

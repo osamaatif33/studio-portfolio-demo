@@ -3,6 +3,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Appreciate from "@/components/Appreciate";
+import Lightbox from "@/components/Lightbox";
 import { asset } from "@/lib/site";
 import { getProject, projects } from "@/lib/projects";
 
@@ -15,10 +16,25 @@ export async function generateMetadata({ params }) {
   const project = getProject(slug);
   return {
     title: project ? `${project.title} — Case study preview` : "Case study",
-    description: project ? project.blurb : undefined,
+    description: project ? project.title : undefined,
     robots: { index: false, follow: false },
   };
 }
+
+const notes = [
+  {
+    name: "Client name",
+    role: "Brand manager",
+    date: "Placeholder date",
+    text: "Placeholder remark. Replace this with a real client note about the work and the process.",
+  },
+  {
+    name: "Collaborator",
+    role: "Print supplier",
+    date: "Placeholder date",
+    text: "Placeholder remark. The guestbook shows short notes from clients and partners on the case page.",
+  },
+];
 
 export default async function CaseStudy({ params }) {
   const { slug } = await params;
@@ -34,8 +50,8 @@ export default async function CaseStudy({ params }) {
       <main>
         <div className="wrap">
           <div className="case-top">
-            <Link href="/#work">← Back to work</Link>
-            <a href="#contact">Let&apos;s talk</a>
+            <Link href="/#work">← Back to Overview</Link>
+            <a href="mailto:hello@karimezz.com">Let&apos;s Talk</a>
           </div>
 
           <header className="case-head">
@@ -48,7 +64,9 @@ export default async function CaseStudy({ params }) {
                 <span>Placeholder case study</span>
               </div>
               <h1 className="case-title">{project.title}</h1>
-              <p className="case-sub">{project.blurb}</p>
+              <p className="case-sub">
+                Placeholder subtitle — one line that says what the project was and what changed for the brand.
+              </p>
             </Reveal>
           </header>
 
@@ -61,7 +79,7 @@ export default async function CaseStudy({ params }) {
           <div className="case-body">
             <Reveal>
               <div>
-                <h2>Project overview</h2>
+                <h2>Project Overview</h2>
                 {project.overview.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
@@ -105,16 +123,23 @@ export default async function CaseStudy({ params }) {
           </div>
 
           <Reveal>
-            <div className="gallery">
-              {project.gallery.map((g, i) => (
-                <figure key={`${g.src}-${i}`}>
-                  <img src={asset(g.src)} alt={g.caption} loading="lazy" />
-                  <figcaption>
-                    {String(i + 1).padStart(2, "0")} — {g.caption}
-                  </figcaption>
-                </figure>
+            <Lightbox items={project.gallery} />
+          </Reveal>
+
+          <Reveal>
+            <section className="guestbook">
+              <h2>Guestbook Remarks ({notes.length})</h2>
+              <p className="note">Placeholder notes — real client remarks go here.</p>
+              {notes.map((n) => (
+                <div className="note-card" key={n.name}>
+                  <b>{n.name}</b>
+                  <span>
+                    · {n.role} · {n.date}
+                  </span>
+                  <p>{n.text}</p>
+                </div>
               ))}
-            </div>
+            </section>
           </Reveal>
 
           <Reveal>
@@ -123,7 +148,7 @@ export default async function CaseStudy({ params }) {
 
           <div className="next-case">
             <div>
-              <small>Next case study</small>
+              <small>Next Case Study</small>
               <strong>{next.title}</strong>
             </div>
             <Link href={`/work/${next.slug}`} className="btn btn-ghost">

@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 import { basePath, site } from "@/lib/site";
 
 const links = [
-  { label: "Work", href: "#work" },
+  { label: "About", href: "#hero" },
   { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work" },
 ];
 
 export default function Nav() {
@@ -27,10 +26,13 @@ export default function Nav() {
       </div>
       <header className="nav">
         <div className="wrap nav-inner">
-          <a href={`${basePath}/`} className="brand">
+          <a href={`${basePath}/`} className="brand" aria-label={site.name}>
+            <span className="brand-mark">
+              Karim
+              <br />
+              Ezz
+            </span>
             <span className="brand-dot" />
-            {site.wordmark}
-            <small>{site.tagline}</small>
           </a>
           <nav className="nav-links">
             {links.map((l) => (
@@ -40,8 +42,8 @@ export default function Nav() {
             ))}
           </nav>
           <div className="nav-right">
-            <a className="btn btn-gold" href={`mailto:${site.email}`}>
-              Let&apos;s talk
+            <a className="btn btn-ghost" href={`mailto:${site.email}`}>
+              Let&apos;s Talk <span aria-hidden>↗</span>
             </a>
             <button
               className="menu-btn"
@@ -61,7 +63,7 @@ export default function Nav() {
           </a>
         ))}
         <a className="btn btn-gold" href={`mailto:${site.email}`}>
-          Let&apos;s talk
+          Let&apos;s Talk
         </a>
       </div>
     </>
