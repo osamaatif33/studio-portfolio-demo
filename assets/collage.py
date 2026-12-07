@@ -31,7 +31,10 @@ for i, (name, ks) in enumerate(sets.items()):
     canvas = Image.new("RGB", (W, H), (12, 9, 9))
     for idx, k in enumerate(ks):
         c, r = idx % cols, idx // cols
-        tile = cover(src[k], tw, th, rnd.uniform(1.0, 1.45), rnd.random(), rnd.random())
+        if k in ("w5", "w3", "w9", "d3", "w2"):
+            tile = cover(src[k], tw, th, 1.0, 0.5, 0.5)
+        else:
+            tile = cover(src[k], tw, th, rnd.uniform(1.0, 1.3), 0.3 + 0.4 * rnd.random(), 0.3 + 0.4 * rnd.random())
         canvas.paste(tile, (c * (tw + gap), r * (th + gap)))
     canvas.save(OUT + name + ".jpg", "JPEG", quality=88, optimize=True)
 print("collages rebuilt")

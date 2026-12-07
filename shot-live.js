@@ -9,10 +9,6 @@ const jobs = [
   { url: `${B}/work/atlas-studio-identity/`, name: "case-desktop", w: 1440, h: 900, dpr: 1, full: true },
   { url: `${B}/`, name: "home-mobile", w: 390, h: 844, dpr: 2, full: true },
   { url: `${B}/work/atlas-studio-identity/`, name: "case-mobile", w: 390, h: 844, dpr: 2, full: true },
-  { url: `${B}/`, name: "m-hero", w: 390, h: 844, dpr: 2, full: false },
-  { url: `${B}/`, name: "m-services", w: 390, h: 844, dpr: 2, full: false, sel: "#services" },
-  { url: `${B}/`, name: "m-work", w: 390, h: 844, dpr: 2, full: false, sel: "#work" },
-  { url: `${B}/`, name: "m-contact", w: 390, h: 844, dpr: 2, full: false, sel: "#contact" },
 ];
 
 async function warm(page) {
