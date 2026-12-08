@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Appreciate from "@/components/Appreciate";
 import Lightbox from "@/components/Lightbox";
-import { asset, site } from "@/lib/site";
+import { asset } from "@/lib/site";
 import { categories, projects } from "@/lib/projects";
 import { projectCopy } from "@/lib/translations";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -40,8 +40,6 @@ export default function CaseStudyContent({ slug }) {
       <div className="wrap">
         <div className="case-top">
           <Link href="/#work">← {t.case.back}</Link>
-          <img className="case-logo" src={asset("/logo-mark.png")} alt="KM Design" />
-          <a href={`mailto:${site.email}`}>{t.case.talk}</a>
         </div>
         <header className="case-head">
           <Reveal><div className="case-cat"><span>{language === "ar" && project.category === "Branding" ? "هوية بصرية" : language === "ar" && project.category === "Print" ? "مطبوعات" : language === "ar" ? t.work.filters[categories.indexOf(project.category)] : project.category}</span><i /><span>{project.year}</span><i /><span>{project.real ? t.case.brandIdentity : t.case.project}</span></div><h1 className="case-title" dir="auto">{title}</h1><p className="case-sub">{subtitle}</p></Reveal>

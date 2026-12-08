@@ -19,7 +19,7 @@
 .language-toggle i { width: 1px; height: 14px; background: rgba(244, 239, 231, .22); }
 .mobile-language { display: none; }
 html[dir="rtl"] body { font-family: var(--font-poppins), "Tahoma", "Arial", sans-serif; }
-html[dir="rtl"] .nav-inner { direction: ltr; flex-direction: row; }
+html[dir="rtl"] .nav-inner { direction: rtl; flex-direction: row; }
 html[dir="rtl"] .nav-links { direction: rtl; flex-direction: row; letter-spacing: 0; }
 html[dir="rtl"] .nav-right { direction: rtl; flex-direction: row; }
 html[dir="rtl"] .brand { direction: rtl; flex-direction: row; }
@@ -74,8 +74,3 @@ html[dir="rtl"] .note { letter-spacing: 0; }
   html[dir="rtl"] .case-body { grid-template-columns: 1fr; }
 }
 html.language-pending body { visibility: hidden; }
-
-/* Anchor physical placement of the RTL navigation groups: brand right, actions left. */
-html[dir="rtl"] .nav-inner { direction: ltr; }
-html[dir="rtl"] .nav-links { direction: rtl; }
-html[dir="rtl"] .category-title-row { direction: ltr; }
