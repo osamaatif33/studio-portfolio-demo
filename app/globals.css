@@ -2054,6 +2054,29 @@ html.splash-seen #splashScreen { display: none; }
 }
 
 /* ---------------- reference custom cursor (dot + lagging ring) ---------------- */
+.cursor-spotlight {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: min(58vw, 760px);
+  height: min(58vw, 760px);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(86, 78, 255, 0.38) 0%,
+    rgba(70, 57, 232, 0.24) 23%,
+    rgba(54, 45, 184, 0.12) 47%,
+    rgba(34, 30, 114, 0.055) 67%,
+    transparent 78%);
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  transition: opacity 180ms ease-out;
+}
+
 .cursor-dot,
 .cursor-ring {
   position: fixed;
@@ -2089,6 +2112,7 @@ html.splash-seen #splashScreen { display: none; }
     background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+body.has-cursor .cursor-spotlight,
 body.has-cursor .cursor-dot,
 body.has-cursor .cursor-ring {
   opacity: 1;
@@ -2115,7 +2139,12 @@ body.has-cursor .cursor-ring {
   }
 }
 
+@media (max-width: 768px) {
+  .cursor-spotlight { display: none; }
+}
+
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight,
   .cursor-dot,
   .cursor-ring {
     display: none;
