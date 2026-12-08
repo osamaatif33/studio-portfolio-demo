@@ -820,6 +820,8 @@ button {
 }
 
 .work-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2056,11 +2058,11 @@ html.splash-seen #splashScreen { display: none; }
 /* ---------------- reference custom cursor (dot + lagging ring) ---------------- */
 .cursor-spotlight {
   position: fixed;
-  z-index: 2;
+  z-index: 0;
   top: 0;
   left: 0;
-  width: min(62vw, 820px);
-  height: min(62vw, 820px);
+  width: min(36vw, 480px);
+  height: min(36vw, 480px);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
