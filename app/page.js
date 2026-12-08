@@ -233,9 +233,6 @@ export default function Home() {
                   <span>{site.city}</span>
                 </div>
               </div>
-              <p className="note" style={{ marginTop: 16 }}>
-                Email is still a placeholder. The phone number and social profiles are the real ones.
-              </p>
             </Reveal>
           </div>
         </section>

@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Appreciate from "@/components/Appreciate";
 import Lightbox from "@/components/Lightbox";
-import { asset } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 import { getProject, projects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -52,7 +52,7 @@ export default async function CaseStudy({ params }) {
           <div className="case-top">
             <Link href="/#work">← Back to Overview</Link>
             <img className="case-logo" src={asset("/logo-mark.png")} alt="KM Design" />
-            <a href="mailto:hello@karimezz.com">Let&apos;s Talk</a>
+            <a href={`mailto:${site.email}`}>Let&apos;s Talk</a>
           </div>
 
           <header className="case-head">
