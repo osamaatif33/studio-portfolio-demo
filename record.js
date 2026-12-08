@@ -44,6 +44,9 @@ p.__script=async()=>{
   const work=await p.evaluate(()=>{const e=document.querySelector('.work-card');if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2+window.scrollY};});
   if(work){await smoothScroll(p,Math.max(0,work.y-500),700);await new Promise(r=>setTimeout(r,400));
     await p.mouse.move(work.x,work.y-300);await new Promise(r=>setTimeout(r,900));}
+  const svc=await p.evaluate(()=>{const e=document.querySelector('.service-row');if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2+window.scrollY};});
+  if(svc){await smoothScroll(p,Math.max(0,svc.y-360),700);await new Promise(r=>setTimeout(r,400));
+    await p.mouse.move(svc.x,svc.y-260);await new Promise(r=>setTimeout(r,800));}
   const clients=await p.evaluate(()=>{const e=document.querySelector('.clients-section');return e?e.getBoundingClientRect().top+window.scrollY:null;});
   if(clients){await smoothScroll(p,clients-120,700);await new Promise(r=>setTimeout(r,1600));}  // marquee running
 };
@@ -55,6 +58,8 @@ await p.screenshot({path:'/downloads/shots/motion/live-desk-top.png'});
 const m=await b.newPage();
 await m.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
 await m.goto(BASE,{waitUntil:'domcontentloaded',timeout:90000});
+await new Promise(r=>setTimeout(r,600));
+await m.evaluate(()=>{document.querySelectorAll('.cursor-dot,.cursor-ring').forEach(e=>e.remove());document.body.classList.remove('has-cursor');});
 m.__script=async()=>{
   await new Promise(r=>setTimeout(r,3000));
   await smoothScroll(m,320,600);
