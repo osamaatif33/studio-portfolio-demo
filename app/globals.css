@@ -1800,3 +1800,35 @@ html.splash-seen #splashScreen { display: none; }
     color: transparent;
   }
 }
+
+/* social links: clearly clickable + real tap targets */
+.socials { gap: 10px; }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  min-height: 40px;
+  border: 1px solid rgba(199, 154, 63, 0.35);
+  border-radius: 999px;
+  color: #ded5cc;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.socials a::after { content: "↗"; font-size: 11px; opacity: 0.65; }
+.socials a:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  background: rgba(199, 154, 63, 0.08);
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+}
+@media (max-width: 620px) {
+  .socials { gap: 8px; }
+  .socials a { min-height: 44px; padding: 10px 14px; font-size: 11px; }
+}
