@@ -1861,3 +1861,18 @@ html.splash-seen #splashScreen { display: none; }
   }
   .socials a span { display: inline; }
 }
+
+/* hero: CONNECT sits under the portrait + bio block, full width */
+.hero-connect {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 46px;
+  padding-top: 30px;
+  border-top: 1px solid var(--gold-line);
+}
+.hero-connect .connect-label { margin: 0; }
+@media (max-width: 960px) {
+  .hero-connect { margin-top: 34px; padding-top: 24px; gap: 12px; }
+}

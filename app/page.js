@@ -59,26 +59,27 @@ export default function Home() {
                   Years of experience from the client. Brand and market figures are still placeholders.
                 </p>
 
-                <div className="connect">
-                  <div className="connect-label">Connect:</div>
-                  <div className="connect-row">
-                    {site.connect.map((s) => (
-                      <a
-                        key={s.label}
-                        className="btn btn-pill"
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${s.label} (opens in a new tab)`}
-                      >
-                        <SocialIcon name={s.label} />
-                        <span>{s.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
               </div>
             </Reveal>
+          </div>
+
+          <div className="wrap hero-connect">
+            <div className="connect-label">Connect:</div>
+            <div className="connect-row">
+              {site.connect.map((s) => (
+                <a
+                  key={s.label}
+                  className="btn btn-pill"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.label} (opens in a new tab)`}
+                >
+                  <SocialIcon name={s.label} />
+                  <span>{s.label}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
