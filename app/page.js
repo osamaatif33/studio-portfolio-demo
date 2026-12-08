@@ -132,7 +132,7 @@ export default function Home() {
                 </h2>
                 </div>
                 <p className="section-sub">
-                  Four disciplines, one system. Every project is handed over with the source files and the rules
+                  Three disciplines, one system. Every project is handed over with the source files and the rules
                   needed to keep it consistent.
                 </p>
               </div>
