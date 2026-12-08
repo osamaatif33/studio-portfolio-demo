@@ -18,7 +18,7 @@ export default function CaseStudyContent({ slug }) {
   const localized = language === "ar" ? projectCopy[slug] || {} : {};
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
-  const logoFirst = {"vasilia":"vasilia_01.jpg","dask":"dask_05.jpg","areen":"areen_08.jpg","al-azef-coffee":"identity-board.jpg","k-codeing":"logo-display.jpg"};
+  const logoFirst = {"vasilia":"vasilia_03.jpg","dask":"dask_05.jpg","areen":"areen_09.jpg","al-azef-coffee":"identity-collage.jpg","k-codeing":"logo-display.jpg"};
   const orderedGallery = project.real && project.category === "Branding" ? (() => {
     const logoSrc = `/img/${project.slug}/${logoFirst[project.slug]}`;
     const first = project.gallery.find(g => g.src === logoSrc);

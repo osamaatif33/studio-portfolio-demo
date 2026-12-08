@@ -22,6 +22,9 @@
   box-sizing: border-box;
 }
 
+::selection { background: var(--crimson); color: #fff; }
+::-moz-selection { background: var(--crimson); color: #fff; }
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
