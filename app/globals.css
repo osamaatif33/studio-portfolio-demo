@@ -782,6 +782,10 @@ button {
   color: var(--ivory);
   border-color: var(--line-soft);
 }
+.chip:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.chip.category-link { cursor: pointer; }
+.chip.category-link:hover { background: rgba(118, 14, 21, .72); border-color: rgba(199, 154, 63, .48); color: #fff; transform: translateY(-1px); }
+.chip.category-link:active { transform: translateY(0); }
 
 .chip.on {
   background: var(--crimson);
