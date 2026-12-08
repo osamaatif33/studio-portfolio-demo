@@ -1832,3 +1832,32 @@ html.splash-seen #splashScreen { display: none; }
   .socials { gap: 8px; }
   .socials a { min-height: 44px; padding: 10px 14px; font-size: 11px; }
 }
+
+/* inline brand icons for social links */
+.connect-row a svg,
+.socials a svg,
+.footer-social a svg {
+  flex: none;
+  color: var(--gold);
+}
+.connect-row a { gap: 9px; }
+.socials a { gap: 8px; }
+.socials a::after { content: none; }
+.footer-social a { gap: 7px; }
+@media (max-width: 620px) {
+  .socials a { padding: 10px 12px; gap: 0; }
+  .socials a span { display: none; }
+}
+
+/* mobile: keep icon + name together, wrap without overflow */
+@media (max-width: 620px) {
+  .socials { gap: 8px; }
+  .socials a {
+    padding: 9px 12px;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+  }
+  .socials a span { display: inline; }
+}

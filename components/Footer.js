@@ -1,4 +1,5 @@
 import { asset, site } from "@/lib/site";
+import SocialIcon from "@/components/SocialIcon";
 
 export default function Footer() {
   return (
@@ -17,8 +18,15 @@ export default function Footer() {
       <div className="wrap footer-social">
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
           {site.connect.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label}
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${s.label} (opens in a new tab)`}
+            >
+              <SocialIcon name={s.label} />
+              <span>{s.label}</span>
             </a>
           ))}
         </div>

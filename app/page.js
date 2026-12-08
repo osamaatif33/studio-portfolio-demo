@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import WorkGrid from "@/components/WorkGrid";
+import SocialIcon from "@/components/SocialIcon";
 import { asset, site } from "@/lib/site";
 
 export default function Home() {
@@ -68,8 +69,10 @@ export default function Home() {
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={`${s.label} (opens in a new tab)`}
                       >
-                        {s.label} <span aria-hidden>↗</span>
+                        <SocialIcon name={s.label} />
+                        <span>{s.label}</span>
                       </a>
                     ))}
                   </div>
@@ -212,8 +215,15 @@ export default function Home() {
               </p>
               <div className="socials">
                 {site.connect.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.label} (opens in a new tab)`}
+                  >
+                    <SocialIcon name={s.label} />
+                    <span>{s.label}</span>
                   </a>
                 ))}
               </div>
