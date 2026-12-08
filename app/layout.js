@@ -26,9 +26,8 @@ export const metadata = {
 // Set before the overlay is parsed so a repeat visit in the same tab never sees it.
 const seenScript = `try{if(sessionStorage.getItem('karim_splash_dismissed_v1')){document.documentElement.classList.add('splash-seen')}var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('karim-site-language')||'en';if(l!=='ar')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.classList.add('language-pending')}catch(e){}`;
 
-// Splash overlay is emitted in the static HTML with its own controller, so the
-// motion starts on first paint instead of after hydration. Content below it is
-// already in the document: the overlay never gates the markup.
+// The site's current entrance remains in place. This guard gives the loader
+// a firm fallback deadline so a missed load event cannot leave it covering content.
 const splashMarkup = `
 <div id="splashScreen" role="presentation" aria-hidden="true">
   <div class="splash-content">
@@ -49,7 +48,7 @@ export default function RootLayout({ children }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <div dangerouslySetInnerHTML={{ __html: splashMarkup }} />
-        <script dangerouslySetInnerHTML={{ __html: `(()=>{const dismiss=()=>{const s=document.getElementById('splashScreen');if(!s)return;try{sessionStorage.setItem('karim_splash_dismissed_v1','1')}catch(e){}s.classList.add('splash-exit');setTimeout(()=>s.remove(),950)};let seen=false;try{seen=!!sessionStorage.getItem('karim_splash_dismissed_v1')}catch(e){}setTimeout(dismiss,seen?100:1400);if(document.readyState==='complete')setTimeout(dismiss,seen?50:1300);else window.addEventListener('load',()=>setTimeout(dismiss,seen?50:1300),{once:true});})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(()=>{let done=false;const dismiss=()=>{if(done)return;done=true;const s=document.getElementById('splashScreen');if(!s)return;try{sessionStorage.setItem('karim_splash_dismissed_v1','1')}catch(e){}s.classList.add('splash-exit');setTimeout(()=>s.remove(),950)};let seen=false;try{seen=!!sessionStorage.getItem('karim_splash_dismissed_v1')}catch(e){}setTimeout(dismiss,seen?100:1400);window.addEventListener('load',()=>setTimeout(dismiss,seen?50:1300),{once:true});})();` }} />
         <LanguageProvider>
           <Cursor />
           {children}

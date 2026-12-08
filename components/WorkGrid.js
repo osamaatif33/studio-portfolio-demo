@@ -1,84 +1,138 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { asset } from "@/lib/site";
-import { categories, projects } from "@/lib/projects";
-import { useLanguage } from "@/components/LanguageProvider";
+import { projects } from "@/lib/projects";
 import { projectCopy } from "@/lib/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 
-function Eye() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-      <path d="M2 12s3-7 10-7 7 7 7 7-3 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
+const DISCIPLINES = [
+  {
+    category: "Branding",
+    title: "Branding",
+    arabic: "هوية بصرية",
+    tags: ["Identity", "Palette", "Applications"],
+    arabicTags: ["الهوية", "الألوان", "التطبيقات"],
+  },
+];
+const routeFor = (category) => `#c-${category.toLowerCase().replaceAll(" ", "-")}`;
 
-function Heart() {
+function CategoryOverlay({ discipline, language, onClose }) {
+  const all = projects.filter((project) => project.real === true);
+  const list = all.filter((project) => project.category === discipline.category);
+  const isArabic = language === "ar";
+  const title = isArabic ? discipline.arabic : discipline.title;
+  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
+
+  useEffect(() => {
+    const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-      <path d="M12 20s-7.5-4.6-7.5-9.4A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.5 2.9C19.5 15.4 12 20 12 20Z" />
-    </svg>
+    <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="category-title" dir={isArabic ? "rtl" : "ltr"}>
+      <div className="projects-overlay-bar">
+        <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
+        <span dir="ltr">01 / 01</span>
+      </div>
+      <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(list[0].image)}")` }}>
+        <div className="projects-category-count"><span dir="ltr">01</span><span>{countLabel}</span></div>
+        <h2 id="category-title" dir="auto">{title}</h2>
+        <div className="projects-deliverables">
+          {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
+        </div>
+      </header>
+      <div className="projects-category-grid">
+        {list.map((project, index) => {
+          const localized = isArabic ? projectCopy[project.slug] : null;
+          return (
+            <article className="projects-category-card" key={project.slug}>
+              <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="lazy" /></div>
+              <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+              <p>{localized?.subtitle || project.subtitle}</p>
+            </article>
+          );
+        })}
+      </div>
+      <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(list.length).padStart(2, "0")}</span></div>
+    </div>
   );
 }
 
 export default function WorkGrid() {
-  const { language, t } = useLanguage();
-  const [active, setActive] = useState("All");
-  const list = active === "All" ? projects : projects.filter((p) => p.category === active);
+  const { language } = useLanguage();
+  const isArabic = language === "ar";
+  const all = useMemo(() => projects.filter((project) => project.real === true), []);
+  const disciplines = useMemo(() => DISCIPLINES.filter((discipline) => all.some((project) => project.category === discipline.category)), [all]);
+  const [active, setActive] = useState(0);
+  const [opened, setOpened] = useState(false);
+  const homeScrollY = useRef(0);
+  const onClose = useCallback(() => {
+    if (window.location.hash.startsWith("#c-")) {
+      if (window.history.state?.projectsOverlay) window.history.back();
+      else window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+    }
+    setOpened(false);
+  }, []);
+
+  useEffect(() => {
+    const sync = () => {
+      const match = disciplines.find((item) => routeFor(item.category) === window.location.hash);
+      setOpened(Boolean(match));
+      if (match) setActive(disciplines.indexOf(match));
+      else if (homeScrollY.current) {
+        const restoreTo = homeScrollY.current;
+        requestAnimationFrame(() => window.scrollTo(0, restoreTo));
+      }
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, [disciplines]);
+
+  const openCategory = (index) => {
+    homeScrollY.current = window.scrollY;
+    const hash = routeFor(disciplines[index].category);
+    setActive(index);
+    if (window.location.hash !== hash) {
+      window.history.pushState({ ...window.history.state, projectsOverlay: true }, "", hash);
+    }
+    setOpened(true);
+  };
 
   return (
-    <>
-      <div className="works-head">
-        <div>
-          <span className="section-tag">{t.work.tag}</span>
-          <h2 className="section-title">
-            {t.work.title} <span className="accent">{t.work.accent}</span>
-          </h2>
-        </div>
-        <div className="filters" role="tablist" aria-label={t.work.filterLabel}>
-          {categories.map((c, i) => (
-            c === "All" ? <button key={c} className={`chip ${active === c ? "on" : ""}`} onClick={() => setActive(c)} aria-pressed={active === c}>{t.work.filters[i]}</button> : <Link key={c} href={`/section/${c.toLowerCase().replaceAll(" ", "-")}`} className="chip category-link">{t.work.filters[i]}</Link>
-          ))}
-        </div>
+    <section className="projects-entry" aria-label={isArabic ? "الأعمال حسب التخصص" : "Work by discipline"}>
+      <div className="projects-entry-heading">
+        <div><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><h2>{isArabic ? "مجالات التصميم" : "Design disciplines"}</h2></div>
+        <p>{isArabic ? "اختر مجالاً لاستعراض الأعمال." : "Choose a discipline to explore the work."}</p>
       </div>
-      <div className="works-grid">
-        {list.map((p) => {
-          const translated = language === "ar" ? projectCopy[p.slug] : null;
-          const title = translated?.title || p.title;
-          const category = language === "ar" && p.category === "Branding" ? "هوية بصرية" : language === "ar" && p.category === "Print" ? "مطبوعات" : language === "ar" ? t.work.filters[categories.indexOf(p.category)] : p.category;
-          return <Link key={p.slug} href={`/work/${p.slug}`} className="work-card">
-            <div className="work-media">
-              <img src={asset(p.image)} alt={p.title} loading="lazy" />
-              <span className="work-glow" aria-hidden="true" />
-              <span className="work-hover" aria-hidden="true">
-                <span>{t.work.view} ↗</span>
-              </span>
-            </div>
-            <div className="work-body">
-              <div className="work-top">
-                <span>{category}</span>
-                <span>{p.year}</span>
-              </div>
-              <h3 className="work-title" dir="auto">{title}</h3>
-              <div className="work-counts">
-                {p.real ? null : (
-                  <>
-                    <span className="views">
-                      <Eye /> {p.views}
-                    </span>
-                    <span className="likes">
-                      <Heart /> {p.likes}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-          </Link>;
+      <div className="discipline-accordion" dir={isArabic ? "rtl" : "ltr"}>
+        {disciplines.map((discipline, index) => {
+          const list = all.filter((project) => project.category === discipline.category);
+          const expanded = active === index;
+          return (
+            <button className={`discipline-tile${expanded ? " is-active" : ""}`} key={discipline.category} type="button"
+              onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => openCategory(index)}
+              style={{ "--discipline-cover": `url("${asset(list[0].image)}")` }}
+              aria-label={`${String(index + 1).padStart(2, "0")} ${isArabic ? discipline.arabic : discipline.title}, ${list.length} ${isArabic ? "مشاريع" : (list.length === 1 ? "project" : "projects")}`}>
+              <span className="discipline-id" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
+              <span className="discipline-vertical" dir="auto">{isArabic ? discipline.arabic : discipline.title}</span>
+              {expanded && <span className="discipline-details">
+                <span className="discipline-count" dir="ltr">01 / 01 · {list.length} {isArabic ? (list.length === 1 ? "مشروع" : "مشاريع") : (list.length === 1 ? "project" : "projects")}</span>
+                <strong dir="auto">{isArabic ? discipline.arabic : discipline.title}</strong>
+                <span className="discipline-tags">{(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <i key={tag}>{tag}</i>)}</span>
+              </span>}
+              {expanded && <span className="discipline-open" aria-hidden="true">↗</span>}
+            </button>
+          );
         })}
       </div>
-    </>
+      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} />}
+    </section>
   );
 }
