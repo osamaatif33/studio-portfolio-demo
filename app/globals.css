@@ -1917,3 +1917,9 @@ html.splash-seen #splashScreen { display: none; }
   .hero .connect { text-align: center; }
   .hero .connect-row { justify-content: center; }
 }
+
+/* mobile: portrait card shows the name only, the role badge above the headline carries the title */
+@media (max-width: 620px) {
+  .portrait-meta span { display: none; }
+  .portrait-meta { bottom: 18px; }
+}
