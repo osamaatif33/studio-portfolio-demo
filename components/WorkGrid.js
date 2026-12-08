@@ -40,7 +40,7 @@ export default function WorkGrid() {
         </div>
         <div className="filters" role="tablist" aria-label={t.work.filterLabel}>
           {categories.map((c, i) => (
-            c === "All" ? <button key={c} className={`chip ${active === c ? "on" : ""}`} onClick={() => setActive(c)} aria-pressed={active === c}>{t.work.filters[i]}</button> : <Link key={c} href={`/section/${c.toLowerCase().replaceAll(" ", "-")}`} className="chip">{t.work.filters[i]}</Link>
+            c === "All" ? <button key={c} className={`chip ${active === c ? "on" : ""}`} onClick={() => setActive(c)} aria-pressed={active === c}>{t.work.filters[i]}</button> : <Link key={c} href={`/section/${c.toLowerCase().replaceAll(" ", "-")}`} className="chip category-link">{t.work.filters[i]}</Link>
           ))}
         </div>
       </div>

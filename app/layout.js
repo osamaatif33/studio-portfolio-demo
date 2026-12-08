@@ -41,7 +41,6 @@ const splashMarkup = `
     </div>
   </div>
 </div>
-<script>(function(){var s=document.getElementById('splashScreen');if(!s)return;var k='karim_splash_dismissed_v1';var seen=false;try{seen=!!sessionStorage.getItem(k);}catch(e){}var done=false;function dismiss(){if(done)return;done=true;try{sessionStorage.setItem(k,'1');}catch(e){}s.classList.add('splash-exit');setTimeout(function(){if(s.parentNode){s.parentNode.removeChild(s);}},950);}if(seen){setTimeout(dismiss,100);}else{setTimeout(dismiss,1400);}window.addEventListener('load',function(){setTimeout(dismiss,seen?50:1300);});})();</script>
 `;
 
 export default function RootLayout({ children }) {
@@ -50,6 +49,7 @@ export default function RootLayout({ children }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <div dangerouslySetInnerHTML={{ __html: splashMarkup }} />
+        <script dangerouslySetInnerHTML={{ __html: `(()=>{const dismiss=()=>{const s=document.getElementById('splashScreen');if(!s)return;try{sessionStorage.setItem('karim_splash_dismissed_v1','1')}catch(e){}s.classList.add('splash-exit');setTimeout(()=>s.remove(),950)};let seen=false;try{seen=!!sessionStorage.getItem('karim_splash_dismissed_v1')}catch(e){}setTimeout(dismiss,seen?100:1400);if(document.readyState==='complete')setTimeout(dismiss,seen?50:1300);else window.addEventListener('load',()=>setTimeout(dismiss,seen?50:1300),{once:true});})();` }} />
         <LanguageProvider>
           <Cursor />
           {children}
