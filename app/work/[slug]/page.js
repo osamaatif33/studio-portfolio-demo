@@ -62,11 +62,11 @@ export default async function CaseStudy({ params }) {
                 <i />
                 <span>{project.year}</span>
                 <i />
-                <span>Placeholder case study</span>
+                <span>{project.real ? "Brand identity" : "Placeholder case study"}</span>
               </div>
               <h1 className="case-title">{project.title}</h1>
               <p className="case-sub">
-                Placeholder subtitle — one line that says what the project was and what changed for the brand.
+                {project.real ? project.subtitle : "Placeholder subtitle — one line that says what the project was and what changed for the brand."}
               </p>
             </Reveal>
           </header>
@@ -84,11 +84,22 @@ export default async function CaseStudy({ params }) {
                 {project.overview.map((p) => (
                   <p key={p.slice(0, 24)}>{p}</p>
                 ))}
-                <h2 style={{ marginTop: 34 }}>What was delivered</h2>
-                <p>
-                  All source files, print-ready artwork and a short usage sheet are handed over at the end of
-                  every project, so the brand can keep going without the designer in the room.
-                </p>
+                {project.real ? (
+                  <>
+                    <h2 style={{ marginTop: 34 }}>Deliverables</h2>
+                    <ul>
+                      {project.deliverables.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </>
+                ) : (
+                  <>
+                    <h2 style={{ marginTop: 34 }}>What was delivered</h2>
+                    <p>
+                      All source files, print-ready artwork and a short usage sheet are handed over at the end of
+                      every project, so the brand can keep going without the designer in the room.
+                    </p>
+                  </>
+                )}
               </div>
             </Reveal>
             <Reveal delay={90}>
@@ -127,25 +138,29 @@ export default async function CaseStudy({ params }) {
             <Lightbox items={project.gallery} />
           </Reveal>
 
-          <Reveal>
-            <section className="guestbook">
-              <h2>Guestbook Remarks ({notes.length})</h2>
-              <p className="note">Placeholder notes — real client remarks go here.</p>
-              {notes.map((n) => (
-                <div className="note-card" key={n.name}>
-                  <b>{n.name}</b>
-                  <span>
-                    · {n.role} · {n.date}
-                  </span>
-                  <p>{n.text}</p>
-                </div>
-              ))}
-            </section>
-          </Reveal>
+          {project.real ? null : (
+            <Reveal>
+              <section className="guestbook">
+                <h2>Guestbook Remarks ({notes.length})</h2>
+                <p className="note">Placeholder notes — real client remarks go here.</p>
+                {notes.map((n) => (
+                  <div className="note-card" key={n.name}>
+                    <b>{n.name}</b>
+                    <span>
+                      · {n.role} · {n.date}
+                    </span>
+                    <p>{n.text}</p>
+                  </div>
+                ))}
+              </section>
+            </Reveal>
+          )}
 
-          <Reveal>
-            <Appreciate count={project.likes} />
-          </Reveal>
+          {project.real ? null : (
+            <Reveal>
+              <Appreciate count={project.likes} />
+            </Reveal>
+          )}
 
           <div className="next-case">
             <div>

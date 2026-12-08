@@ -65,12 +65,16 @@ export default function WorkGrid() {
               </div>
               <h3 className="work-title">{p.title}</h3>
               <div className="work-counts">
-                <span className="views">
-                  <Eye /> {p.views}
-                </span>
-                <span className="likes">
-                  <Heart /> {p.likes}
-                </span>
+                {p.real ? null : (
+                  <>
+                    <span className="views">
+                      <Eye /> {p.views}
+                    </span>
+                    <span className="likes">
+                      <Heart /> {p.likes}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </Link>
