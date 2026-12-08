@@ -56,31 +56,32 @@ export default function Home() {
                 </div>
 
                 <p className="note" style={{ marginTop: 12 }}>
-                  Years of experience from the client. Brand and market figures are still placeholders.
+                  Brand and market figures are still placeholders.
                 </p>
+
+                <div className="connect">
+                  <div className="connect-label">Connect:</div>
+                  <div className="connect-row">
+                    {site.connect.map((s) => (
+                      <a
+                        key={s.label}
+                        className="btn btn-pill"
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${s.label} (opens in a new tab)`}
+                      >
+                        <SocialIcon name={s.label} />
+                        <span>{s.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
 
               </div>
             </Reveal>
           </div>
 
-          <div className="wrap hero-connect">
-            <div className="connect-label">Connect:</div>
-            <div className="connect-row">
-              {site.connect.map((s) => (
-                <a
-                  key={s.label}
-                  className="btn btn-pill"
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.label} (opens in a new tab)`}
-                >
-                  <SocialIcon name={s.label} />
-                  <span>{s.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
         </section>
 
         <section className="clients-section" id="clients">
@@ -177,7 +178,7 @@ export default function Home() {
                 </p>
               </div>
             </Reveal>
-            <div className="about-grid">
+            <div className="about-grid single">
               <Reveal>
                 <div className="about-copy">
                   {site.about.paragraphs.map((p) => (
@@ -186,7 +187,7 @@ export default function Home() {
                 </div>
               </Reveal>
               <Reveal delay={90}>
-                <div>
+                <div className="about-side">
                   <div className="about-slot">
                     <small>Tools &amp; expertise</small>
                     <p>{site.about.toolsSlot}</p>

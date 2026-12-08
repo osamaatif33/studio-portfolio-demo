@@ -1876,3 +1876,44 @@ html.splash-seen #splashScreen { display: none; }
 @media (max-width: 960px) {
   .hero-connect { margin-top: 34px; padding-top: 24px; gap: 12px; }
 }
+
+/* mobile hero: Menna-style stack, centred */
+@media (max-width: 620px) {
+  .hero-text { text-align: center; }
+  .hero .tag { margin-left: auto; margin-right: auto; }
+  .hero .lead { margin-left: auto; margin-right: auto; }
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    justify-items: center;
+    text-align: center;
+    padding: 28px 0;
+  }
+  .stat-value { font-size: 42px; }
+  .stat-label { margin-top: 6px; }
+  .hero-connect { justify-content: center; text-align: center; }
+  .hero-connect .connect-row { justify-content: center; }
+}
+
+/* about: single column since the client copy is one paragraph */
+.about-grid.single {
+  grid-template-columns: 1fr;
+  gap: 34px;
+  max-width: 1000px;
+}
+.about-grid.single .about-copy { max-width: 74ch; }
+.about-side {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.about-side .about-slot { flex: 1 1 420px; }
+.about-side .skill-chips { margin-top: 0; flex: 1 1 300px; }
+
+/* hero CONNECT lives in the text column, like the reference */
+.hero .connect { margin-top: 34px; }
+@media (max-width: 620px) {
+  .hero .connect { text-align: center; }
+  .hero .connect-row { justify-content: center; }
+}
