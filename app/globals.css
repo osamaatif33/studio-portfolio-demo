@@ -44,11 +44,11 @@ body::before {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: linear-gradient(to right, rgba(199, 154, 63, 0.095) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(199, 154, 63, 0.095) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(244, 239, 231, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 239, 231, 0.13) 1px, transparent 1px);
   background-size: 84px 84px;
-  mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 25%, transparent 85%);
-  -webkit-mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 25%, transparent 85%);
+  mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 42%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 65% at 50% 0%, #000 42%, transparent 92%);
 }
 
 body::after {
