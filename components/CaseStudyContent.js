@@ -18,11 +18,15 @@ export default function CaseStudyContent({ slug }) {
   const localized = language === "ar" ? projectCopy[slug] || {} : {};
   const index = projects.findIndex((p) => p.slug === slug);
   const next = projects[(index + 1) % projects.length];
-  const orderedGallery = project.real && project.category === "Branding" ? [...project.gallery].sort((a,b) => {
-    const score = (g) => /logo|wordmark|identity board|identity overview|logo construction|logo variations/i.test(g.caption) ? 0 : /application overview|collage|mockup/i.test(g.caption) ? 2 : 1;
-    return score(a)-score(b);
-  }) : project.gallery;
-  const gallery = orderedGallery.map((g, i) => ({ ...g, caption: localized.captions?.[project.gallery.indexOf(g)] || g.caption }));
+  const logoFirst = {"vasilia":"vasilia_01.jpg","dask":"dask_05.jpg","areen":"areen_08.jpg","al-azef-coffee":"identity-board.jpg","k-codeing":"logo-display.jpg"};
+  const orderedGallery = project.real && project.category === "Branding" ? (() => {
+    const logoSrc = `/img/${project.slug}/${logoFirst[project.slug]}`;
+    const first = project.gallery.find(g => g.src === logoSrc);
+    const rest = project.gallery.filter(g => g !== first);
+    const mockups = rest.filter(g => /application overview|collage|mockup/i.test(g.caption));
+    return [...(first ? [first] : []), ...rest.filter(g => !mockups.includes(g)), ...mockups];
+  })() : project.gallery;
+  const gallery = orderedGallery.map((g) => ({ ...g, caption: localized.captions?.[project.gallery.indexOf(g)] || g.caption }));
   const overview = localized.overview || project.overview;
   const deliverables = localized.deliverables || project.deliverables;
   const title = localized.title || project.title;
