@@ -1,7 +1,13 @@
+"use client";
+
 import { asset, site } from "@/lib/site";
 import SocialIcon from "@/components/SocialIcon";
+import { useLanguage } from "@/components/LanguageProvider";
+
+const languageCity = (language, t) => t.footer.city;
 
 export default function Footer() {
+  const { language, t } = useLanguage();
   return (
     <footer className="footer">
       <div className="wrap footer-brand">
@@ -10,9 +16,9 @@ export default function Footer() {
       </div>
       <div className="wrap footer-meta">
         <span>
-          <b>{site.wordmark}</b> · {site.role} · {site.city}
+          <b>KM Design</b> · {t.footer.role} · {languageCity(language, t)}
         </span>
-        <span className="note">Preview build — client logos and project images are placeholders.</span>
+        <span className="note">{t.footer.preview}</span>
         <span>© {new Date().getFullYear()}</span>
       </div>
       <div className="wrap footer-social">
@@ -23,14 +29,14 @@ export default function Footer() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${s.label} (opens in a new tab)`}
+              aria-label={`${s.label} (${t.opens})`}
             >
               <SocialIcon name={s.label} />
               <span>{s.label}</span>
             </a>
           ))}
         </div>
-        <span>Social profiles — live links</span>
+        <span>{t.footer.live}</span>
       </div>
     </footer>
   );

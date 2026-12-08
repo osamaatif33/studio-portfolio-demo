@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 
-export default function Appreciate({ count }) {
+export default function Appreciate({ count, labels = {} }) {
   const [n, setN] = useState(Number(String(count).replace(/[^0-9]/g, "")) || 0);
   const [done, setDone] = useState(false);
 
   return (
     <div className="appreciate">
       <p>
-        {done ? "Thanks — noted on this device only (no backend in the preview)." : "If this project fits what you need, appreciate it."}
+        {done ? labels.thanks || "Thanks — noted on this device only." : labels.appreciate || "If this project fits what you need, appreciate it."}
       </p>
       <button
         className={`btn ${done ? "btn-ghost" : "btn-gold"}`}
@@ -19,7 +19,7 @@ export default function Appreciate({ count }) {
           setDone(true);
         }}
       >
-        {done ? "Appreciated" : "Appreciate project"} · {n}
+        {done ? labels.appreciated || "Appreciated" : labels.appreciate || "Appreciate project"} · {n}
       </button>
     </div>
   );

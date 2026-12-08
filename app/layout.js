@@ -1,7 +1,9 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import "./language.css";
 import { basePath } from "@/lib/site";
 import Cursor from "@/components/Cursor";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const poppins = localFont({
   src: [
@@ -17,12 +19,12 @@ const poppins = localFont({
 export const metadata = {
   title: "Karim Ezz — Graphic Designer & Art Director",
   description:
-    "Karim Ezz is a graphic designer and brand identity specialist working across branding, visual identity design and social media creatives. Preview build.",
+    "Karim Ezz is a graphic designer and brand identity specialist working across branding, visual identity design and social media creatives.",
   robots: { index: false, follow: false },
 };
 
 // Set before the overlay is parsed so a repeat visit in the same tab never sees it.
-const seenScript = `try{if(sessionStorage.getItem('karim_splash_dismissed_v1')){document.documentElement.classList.add('splash-seen')}}catch(e){}`;
+const seenScript = `try{if(sessionStorage.getItem('karim_splash_dismissed_v1')){document.documentElement.classList.add('splash-seen')}var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('karim-site-language')||'en';if(l!=='ar')l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.documentElement.classList.add('language-pending')}catch(e){}`;
 
 // Splash overlay is emitted in the static HTML with its own controller, so the
 // motion starts on first paint instead of after hydration. Content below it is
@@ -48,11 +50,13 @@ export default function RootLayout({ children }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <div dangerouslySetInnerHTML={{ __html: splashMarkup }} />
-        <Cursor />
+        <LanguageProvider>
+          <Cursor />
+          {children}
+        </LanguageProvider>
         <noscript>
           <style>{`#splashScreen{display:none!important}`}</style>
         </noscript>
-        {children}
       </body>
     </html>
   );

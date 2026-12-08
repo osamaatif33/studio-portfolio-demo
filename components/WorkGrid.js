@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { asset } from "@/lib/site";
 import { categories, projects } from "@/lib/projects";
+import { useLanguage } from "@/components/LanguageProvider";
+import { projectCopy } from "@/lib/translations";
 
 function Eye() {
   return (
@@ -23,6 +25,7 @@ function Heart() {
 }
 
 export default function WorkGrid() {
+  const { language, t } = useLanguage();
   const [active, setActive] = useState("All");
   const list = active === "All" ? projects : projects.filter((p) => p.category === active);
 
@@ -30,40 +33,43 @@ export default function WorkGrid() {
     <>
       <div className="works-head">
         <div>
-          <span className="section-tag">Showcase</span>
+          <span className="section-tag">{t.work.tag}</span>
           <h2 className="section-title">
-            Selected <span className="accent">Works</span>
+            {t.work.title} <span className="accent">{t.work.accent}</span>
           </h2>
         </div>
-        <div className="filters" role="tablist" aria-label="Project category filter">
-          {categories.map((c) => (
+        <div className="filters" role="tablist" aria-label={t.work.filterLabel}>
+          {categories.map((c, i) => (
             <button
               key={c}
               className={`chip ${active === c ? "on" : ""}`}
               onClick={() => setActive(c)}
               aria-pressed={active === c}
             >
-              {c}
+              {t.work.filters[i]}
             </button>
           ))}
         </div>
       </div>
       <div className="works-grid">
-        {list.map((p) => (
-          <Link key={p.slug} href={`/work/${p.slug}`} className="work-card">
+        {list.map((p) => {
+          const translated = language === "ar" ? projectCopy[p.slug] : null;
+          const title = translated?.title || p.title;
+          const category = language === "ar" && p.category === "Branding" ? "هوية بصرية" : language === "ar" && p.category === "Print" ? "مطبوعات" : language === "ar" ? t.work.filters[categories.indexOf(p.category)] : p.category;
+          return <Link key={p.slug} href={`/work/${p.slug}`} className="work-card">
             <div className="work-media">
               <img src={asset(p.image)} alt={p.title} loading="lazy" />
               <span className="work-glow" aria-hidden="true" />
               <span className="work-hover" aria-hidden="true">
-                <span>View Case Study ↗</span>
+                <span>{t.work.view} ↗</span>
               </span>
             </div>
             <div className="work-body">
               <div className="work-top">
-                <span>{p.category}</span>
+                <span>{category}</span>
                 <span>{p.year}</span>
               </div>
-              <h3 className="work-title">{p.title}</h3>
+              <h3 className="work-title" dir="auto">{title}</h3>
               <div className="work-counts">
                 {p.real ? null : (
                   <>
@@ -77,8 +83,8 @@ export default function WorkGrid() {
                 )}
               </div>
             </div>
-          </Link>
-        ))}
+          </Link>;
+        })}
       </div>
     </>
   );

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "@/lib/site";
 
-export default function Lightbox({ items }) {
+export default function Lightbox({ items, labels = {} }) {
   const [index, setIndex] = useState(null);
   const [mounted, setMounted] = useState(false);
 
@@ -12,10 +12,11 @@ export default function Lightbox({ items }) {
 
   useEffect(() => {
     if (index === null) return;
+    const rtl = document.documentElement.dir === "rtl";
     const onKey = (e) => {
       if (e.key === "Escape") setIndex(null);
-      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % items.length);
-      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + items.length) % items.length);
+      if (e.key === "ArrowRight") setIndex((i) => (i + (rtl ? -1 : 1) + items.length) % items.length);
+      if (e.key === "ArrowLeft") setIndex((i) => (i + (rtl ? 1 : -1) + items.length) % items.length);
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -27,10 +28,10 @@ export default function Lightbox({ items }) {
 
   const viewer =
     index === null ? null : (
-      <div className="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+      <div className="lightbox" role="dialog" aria-modal="true" aria-label={labels.overview || "Artwork viewer"}>
         <img src={asset(items[index].src)} alt={items[index].caption} />
         <div className="lightbox-bar">
-          <button type="button" onClick={() => setIndex(null)} aria-label="Close viewer">
+          <button type="button" onClick={() => setIndex(null)} aria-label={labels.close || "Close viewer"}>
             ✕
           </button>
         </div>
@@ -38,14 +39,14 @@ export default function Lightbox({ items }) {
           <button
             type="button"
             onClick={() => setIndex((i) => (i - 1 + items.length) % items.length)}
-            aria-label="Previous image"
+            aria-label={labels.previousImage || "Previous image"}
           >
             ←
           </button>
           <button
             type="button"
             onClick={() => setIndex((i) => (i + 1) % items.length)}
-            aria-label="Next image"
+            aria-label={labels.nextImage || "Next image"}
           >
             →
           </button>
@@ -58,9 +59,9 @@ export default function Lightbox({ items }) {
       <div className="gallery">
         {items.map((g, i) => (
           <figure key={`${g.src}-${i}`}>
-            <button type="button" onClick={() => setIndex(i)} aria-label={`Inspect artwork: ${g.caption}`}>
+            <button type="button" onClick={() => setIndex(i)} aria-label={`${labels.inspect || "Inspect artwork"}: ${g.caption}`}>
               <img src={asset(g.src)} alt={g.caption} loading="lazy" />
-              <span className="inspect">Inspect Artwork</span>
+              <span className="inspect">{labels.inspect || "Inspect Artwork"}</span>
             </button>
             <figcaption>
               {String(i + 1).padStart(2, "0")} — {g.caption}

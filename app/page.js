@@ -1,11 +1,15 @@
+"use client";
+
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import WorkGrid from "@/components/WorkGrid";
 import SocialIcon from "@/components/SocialIcon";
 import { asset, site } from "@/lib/site";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Home() {
+  const { language, t } = useLanguage();
   const ribbon = [...site.clients, ...site.clients];
 
   return (
@@ -17,11 +21,11 @@ export default function Home() {
             <Reveal>
               <div className="portrait-wrap">
                 <div className="portrait-frame">
-                  <span className="portrait-chip">Client portrait — placeholder crop</span>
-                  <img src={asset("/portrait.jpg")} alt={`${site.name} portrait`} />
+                  <span className="portrait-chip">{t.hero.portrait}</span>
+                  <img src={asset("/portrait.jpg")} alt={t.portraitAlt} />
                   <div className="portrait-meta">
                     <strong>{site.name}</strong>
-                    <span>{site.role}</span>
+                    <span>{t.hero.role}</span>
                   </div>
                 </div>
               </div>
@@ -31,36 +35,36 @@ export default function Home() {
               <div className="hero-text">
                 <span className="tag">
                   <i />
-                  {site.hero.tag}
+                  {t.hero.tag}
                 </span>
                 <h1 className="display">
-                  {site.hero.lines.map((line, i) => (
+                  {t.hero.lines.map((line, i) => (
                     <span key={line}>
-                      {i === site.hero.lines.length - 1 ? <span className="accent">{line}</span> : line}
-                      {i < site.hero.lines.length - 1 ? <br /> : null}
+                      {i === t.hero.lines.length - 1 ? <span className="accent">{line}</span> : line}
+                      {i < t.hero.lines.length - 1 ? <br /> : null}
                     </span>
                   ))}
                 </h1>
-                <p className="lead">{site.hero.lead}</p>
+                <p className="lead">{t.hero.lead}</p>
 
                 <div className="stats">
-                  {site.stats.map((s) => (
+                  {site.stats.map((s, i) => (
                     <div key={s.label}>
                       <div className="stat-value">
                         {s.value}
                         {s.suffix ? <b>{s.suffix}</b> : null}
                       </div>
-                      <div className="stat-label">{s.label}</div>
+                      <div className="stat-label">{t.hero.stats[i]}</div>
                     </div>
                   ))}
                 </div>
 
                 <p className="note" style={{ marginTop: 12 }}>
-                  Brand and market figures are still placeholders.
+                  {t.hero.note}
                 </p>
 
                 <div className="connect">
-                  <div className="connect-label">Connect:</div>
+                  <div className="connect-label">{t.hero.connect}:</div>
                   <div className="connect-row">
                     {site.connect.map((s) => (
                       <a
@@ -69,7 +73,7 @@ export default function Home() {
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${s.label} (opens in a new tab)`}
+                        aria-label={`${s.label} (${t.opens})`}
                       >
                         <SocialIcon name={s.label} />
                         <span>{s.label}</span>
@@ -87,9 +91,9 @@ export default function Home() {
         <section className="clients-section" id="clients">
           <div className="wrap">
             <Reveal>
-              <span className="section-tag">Partners &amp; Collaborations</span>
+              <span className="section-tag">{t.clients.tag}</span>
               <h2 className="section-title">
-                Selected Clients &amp; <span className="accent">Brands</span>
+                {t.clients.title} <span className="accent">{t.clients.accent}</span>
               </h2>
             </Reveal>
           </div>
@@ -117,7 +121,7 @@ export default function Home() {
           </div>
           <div className="wrap">
             <p className="note" style={{ marginTop: 26 }}>
-              Placeholder wordmarks — real client logos go here.
+              {t.clients.note}
             </p>
           </div>
         </section>
@@ -127,14 +131,13 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <div>
-                  <span className="section-tag">Expertise</span>
+                  <span className="section-tag">{t.services.tag}</span>
                   <h2 className="section-title">
-                  Capabilities &amp; Core <span className="accent">Disciplines</span>
+                  {t.services.title} <span className="accent">{t.services.accent}</span>
                 </h2>
                 </div>
                 <p className="section-sub">
-                  Three disciplines, one system. Every project is handed over with the source files and the rules
-                  needed to keep it consistent.
+                  {t.services.intro}
                 </p>
               </div>
             </Reveal>
@@ -144,8 +147,8 @@ export default function Home() {
                   <a className="service-row" href="#contact">
                     <span className="service-num">{s.n}</span>
                     <span className="service-body">
-                      <h3>{s.title}</h3>
-                      <p>{s.body}</p>
+                      <h3>{t.services.items[i][0]}</h3>
+                      <p>{t.services.items[i][1]}</p>
                     </span>
                     <span className="service-arrow" aria-hidden>
                       →
@@ -168,32 +171,30 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <div>
-                  <span className="section-tag">{site.about.tag}</span>
+                  <span className="section-tag">{t.about.tag}</span>
                   <h2 className="section-title">
-                    {site.about.heading} <span className="accent">{site.about.headingAccent}</span>
+                    {t.about.heading} <span className="accent">{t.about.accent}</span>
                   </h2>
                 </div>
                 <p className="section-sub">
-                  Two years of practice across branding, visual identity and social creatives.
+                  {t.about.sub}
                 </p>
               </div>
             </Reveal>
             <div className="about-grid single">
               <Reveal>
                 <div className="about-copy">
-                  {site.about.paragraphs.map((p) => (
-                    <p key={p.slice(0, 24)}>{p}</p>
-                  ))}
+                  <p>{t.about.paragraph}</p>
                 </div>
               </Reveal>
               <Reveal delay={90}>
                 <div className="about-side">
                   <div className="about-slot">
-                    <small>Tools &amp; expertise</small>
-                    <p>{site.about.toolsSlot}</p>
+                    <small>{t.about.tools}</small>
+                    <p>{t.about.toolSlot}</p>
                   </div>
                   <div className="skill-chips">
-                    {["Branding", "Visual Identity", "Social Media Creatives", "Packaging", "Print"].map((s) => (
+                    {t.about.skills.map((s) => (
                       <span key={s} className="chip-sm">
                         {s}
                       </span>
@@ -208,12 +209,12 @@ export default function Home() {
         <section className="contact" id="contact">
           <div className="wrap contact-grid">
             <Reveal>
-              <span className="section-tag">{site.contact.tag}</span>
+              <span className="section-tag">{t.contact.tag}</span>
               <h2 className="contact-title">
-                {site.contact.heading} <span className="accent">{site.contact.headingAccent}</span>
+                {t.contact.heading} <span className="accent">{t.contact.accent}</span>
               </h2>
               <p className="lead" style={{ marginTop: 20 }}>
-                {site.contact.body}
+                {t.contact.body}
               </p>
               <div className="socials">
                 {site.connect.map((s) => (
@@ -222,7 +223,7 @@ export default function Home() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${s.label} (opens in a new tab)`}
+                    aria-label={`${s.label} (${t.opens})`}
                   >
                     <SocialIcon name={s.label} />
                     <span>{s.label}</span>
@@ -233,16 +234,16 @@ export default function Home() {
             <Reveal delay={90}>
               <div className="contact-tiles">
                 <a className="contact-tile" href={`mailto:${site.email}`}>
-                  <small>Email</small>
+                  <small>{t.contact.email}</small>
                   <span>{site.email}</span>
                 </a>
                 <a className="contact-tile" href={`tel:${site.phoneHref}`}>
-                  <small>Phone / WhatsApp</small>
+                  <small>{t.contact.phone}</small>
                   <span>{site.phone}</span>
                 </a>
                 <div className="contact-tile">
-                  <small>Studio</small>
-                  <span>{site.city}</span>
+                  <small>{t.contact.studio}</small>
+                  <span>{t.footer.city}</span>
                 </div>
               </div>
             </Reveal>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { asset, basePath, site } from "@/lib/site";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const links = [
   { label: "About", href: "#about" },
@@ -10,6 +11,7 @@ const links = [
 ];
 
 export default function Nav() {
+  const { language, setLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const topbarRef = useRef(null);
@@ -43,7 +45,7 @@ export default function Nav() {
   return (
     <>
       <div className="topbar" ref={topbarRef}>
-        Preview build for {site.name} <span>· placeholder content, not final copy</span>
+        {t.topbar}
       </div>
       <header className={`nav${scrolled ? " scrolled" : ""}`}>
         <div className="wrap nav-inner">
@@ -51,23 +53,27 @@ export default function Nav() {
             <img className="brand-logo" src={asset("/logo-mark.png")} alt="" width="36" height="40" />
             <span className="brand-name">
               {site.name}
-              <small>KM Design · Graphic Design</small>
+              <small>KM Design · {language === "ar" ? "تصميم جرافيك" : "Graphic Design"}</small>
             </span>
           </a>
-          <nav className="nav-links">
+          <nav className="nav-links" aria-label={language === "ar" ? "التنقل الرئيسي" : "Primary navigation"}>
             {links.map((l) => (
               <a key={l.href} href={`${basePath}/${l.href}`}>
-                {l.label}
+                {t.nav[l.label.toLowerCase()]}
               </a>
             ))}
           </nav>
           <div className="nav-right">
+            <button className="language-toggle" type="button" onClick={() => setLanguage(language === "en" ? "ar" : "en")} aria-label={t.nav.language} aria-pressed={language === "ar"}>
+              <span className={language === "en" ? "language-active" : ""}>EN</span><i />
+              <span className={language === "ar" ? "language-active" : ""}>عربي</span>
+            </button>
             <a className="btn btn-ghost" href={`mailto:${site.email}`}>
-              Let&apos;s Talk <span aria-hidden>↗</span>
+              {t.nav.talk} <span aria-hidden>↗</span>
             </a>
             <button
               className={`menu-btn${open ? " open" : ""}`}
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.nav.close : t.nav.open}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
@@ -79,11 +85,14 @@ export default function Nav() {
       <div className={`mobile-panel ${open ? "open" : ""}`}>
         {links.map((l) => (
           <a key={l.href} href={`${basePath}/${l.href}`} onClick={() => setOpen(false)}>
-            {l.label}
+            {t.nav[l.label.toLowerCase()]}
           </a>
         ))}
+        <button className="language-toggle mobile-language" type="button" onClick={() => { setLanguage(language === "en" ? "ar" : "en"); setOpen(false); }} aria-label={t.nav.language} aria-pressed={language === "ar"}>
+          <span className={language === "en" ? "language-active" : ""}>EN</span><i /><span className={language === "ar" ? "language-active" : ""}>عربي</span>
+        </button>
         <a className="btn btn-gold" href={`mailto:${site.email}`}>
-          Let&apos;s Talk
+          {t.nav.talk}
         </a>
       </div>
     </>
