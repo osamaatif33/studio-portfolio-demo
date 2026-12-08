@@ -2059,19 +2059,19 @@ html.splash-seen #splashScreen { display: none; }
   z-index: 0;
   top: 0;
   left: 0;
-  width: min(58vw, 760px);
-  height: min(58vw, 760px);
+  width: min(78vw, 1040px);
+  height: min(78vw, 1040px);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
   background: radial-gradient(circle,
-    rgba(86, 78, 255, 0.38) 0%,
-    rgba(70, 57, 232, 0.24) 23%,
-    rgba(54, 45, 184, 0.12) 47%,
-    rgba(34, 30, 114, 0.055) 67%,
-    transparent 78%);
-  filter: blur(22px);
+    rgba(118, 14, 21, 0.62) 0%,
+    rgba(118, 14, 21, 0.40) 24%,
+    rgba(118, 14, 21, 0.23) 48%,
+    rgba(58, 8, 12, 0.12) 68%,
+    transparent 82%);
+  filter: blur(36px);
   mix-blend-mode: screen;
   will-change: transform, opacity;
   transition: opacity 180ms ease-out;
