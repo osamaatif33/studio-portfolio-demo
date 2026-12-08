@@ -11,7 +11,7 @@ export default function Footer() {
         <span>
           <b>{site.wordmark}</b> · {site.role} · {site.city}
         </span>
-        <span className="note">Preview build — copy, client logos, project images and contact details are placeholders.</span>
+        <span className="note">Preview build — client logos and project images are placeholders.</span>
         <span>© {new Date().getFullYear()}</span>
       </div>
       <div className="wrap footer-social">
