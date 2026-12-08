@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset, basePath, site } from "@/lib/site";
 
 const links = [
@@ -12,6 +12,7 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const topbarRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -19,6 +20,17 @@ export default function Nav() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // the mobile panel hangs under the bar, so it needs the topbar height when the page is at the top
+  useEffect(() => {
+    const setVar = () => {
+      const h = topbarRef.current ? topbarRef.current.offsetHeight : 0;
+      document.documentElement.style.setProperty("--topbar-h", `${h}px`);
+    };
+    setVar();
+    window.addEventListener("resize", setVar);
+    return () => window.removeEventListener("resize", setVar);
+  }, []);
 
   // reference behaviour: the bar swaps to its scrolled state past 20px
   useEffect(() => {
@@ -30,7 +42,7 @@ export default function Nav() {
 
   return (
     <>
-      <div className="topbar">
+      <div className="topbar" ref={topbarRef}>
         Preview build for {site.name} <span>· placeholder content, not final copy</span>
       </div>
       <header className={`nav${scrolled ? " scrolled" : ""}`}>

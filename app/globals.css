@@ -1451,15 +1451,16 @@ button {
 }
 
 /* reveal */
+/* the reference site has no scroll reveal: sections sit still while you scroll */
 .reveal {
-  opacity: 0;
-  transform: translateY(26px);
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1990,7 +1991,7 @@ html.splash-seen #splashScreen { display: none; }
   /* panel drops from under the bar: translateY(-100%) + opacity, 0.35s */
   .mobile-panel {
     position: fixed;
-    top: 72px;
+    top: calc(72px + var(--topbar-h, 0px));
     left: 0;
     right: 0;
     width: 100%;
@@ -2013,6 +2014,10 @@ html.splash-seen #splashScreen { display: none; }
       opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
       visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 49;
+  }
+  /* once the bar is stuck to the top, the topbar has scrolled away */
+  .nav.scrolled + .mobile-panel {
+    top: 72px;
   }
   .mobile-panel.open {
     transform: translateY(0);
@@ -2038,6 +2043,13 @@ html.splash-seen #splashScreen { display: none; }
     width: 100%;
     justify-content: center;
     padding: 14px;
+    color: #150f0f;
+  }
+
+  .mobile-panel .btn.btn-ghost {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #150f0f;
   }
 }
 
