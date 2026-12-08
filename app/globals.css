@@ -2056,23 +2056,23 @@ html.splash-seen #splashScreen { display: none; }
 /* ---------------- reference custom cursor (dot + lagging ring) ---------------- */
 .cursor-spotlight {
   position: fixed;
-  z-index: 0;
+  z-index: 2;
   top: 0;
   left: 0;
-  width: min(78vw, 1040px);
-  height: min(78vw, 1040px);
+  width: min(62vw, 820px);
+  height: min(62vw, 820px);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
   background: radial-gradient(circle,
-    rgba(118, 14, 21, 0.62) 0%,
-    rgba(118, 14, 21, 0.40) 24%,
-    rgba(118, 14, 21, 0.23) 48%,
-    rgba(58, 8, 12, 0.12) 68%,
+    rgba(118, 14, 21, 0.42) 0%,
+    rgba(118, 14, 21, 0.30) 24%,
+    rgba(118, 14, 21, 0.18) 48%,
+    rgba(58, 8, 12, 0.09) 68%,
     transparent 82%);
   filter: blur(36px);
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
   will-change: transform, opacity;
   transition: opacity 180ms ease-out;
 }
