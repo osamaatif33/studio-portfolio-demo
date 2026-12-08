@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { basePath } from "@/lib/site";
+import Cursor from "@/components/Cursor";
 
 const poppins = localFont({
   src: [
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: seenScript }} />
         <div dangerouslySetInnerHTML={{ __html: splashMarkup }} />
+        <Cursor />
         <noscript>
           <style>{`#splashScreen{display:none!important}`}</style>
         </noscript>

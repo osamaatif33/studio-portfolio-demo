@@ -11,6 +11,7 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -19,12 +20,20 @@ export default function Nav() {
     };
   }, [open]);
 
+  // reference behaviour: the bar swaps to its scrolled state past 20px
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
       <div className="topbar">
         Preview build for {site.name} <span>· placeholder content, not final copy</span>
       </div>
-      <header className="nav">
+      <header className={`nav${scrolled ? " scrolled" : ""}`}>
         <div className="wrap nav-inner">
           <a href={`${basePath}/`} className="brand" aria-label={`${site.name} — ${site.wordmark}`}>
             <img className="brand-logo" src={asset("/logo-mark.png")} alt="" width="36" height="40" />
@@ -45,7 +54,7 @@ export default function Nav() {
               Let&apos;s Talk <span aria-hidden>↗</span>
             </a>
             <button
-              className="menu-btn"
+              className={`menu-btn${open ? " open" : ""}`}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
