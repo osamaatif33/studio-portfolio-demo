@@ -17,12 +17,12 @@ export default function Footer() {
       <div className="wrap footer-social">
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
           {site.connect.map((s) => (
-            <a key={s.label} href={s.href}>
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
               {s.label}
             </a>
           ))}
         </div>
-        <span>Social profiles — placeholder links</span>
+        <span>Social profiles — live links</span>
       </div>
     </footer>
   );

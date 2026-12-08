@@ -62,7 +62,13 @@ export default function Home() {
                   <div className="connect-label">Connect:</div>
                   <div className="connect-row">
                     {site.connect.map((s) => (
-                      <a key={s.label} className="btn btn-pill" href={s.href}>
+                      <a
+                        key={s.label}
+                        className="btn btn-pill"
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {s.label} <span aria-hidden>↗</span>
                       </a>
                     ))}
@@ -206,7 +212,7 @@ export default function Home() {
               </p>
               <div className="socials">
                 {site.connect.map((s) => (
-                  <a key={s.label} href={s.href}>
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
                     {s.label}
                   </a>
                 ))}
@@ -228,7 +234,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="note" style={{ marginTop: 16 }}>
-                Placeholder contact details — the real email, number and profiles go here.
+                Email is still a placeholder. The phone number and social profiles are the real ones.
               </p>
             </Reveal>
           </div>
