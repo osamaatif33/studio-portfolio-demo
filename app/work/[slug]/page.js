@@ -124,12 +124,14 @@ export default async function CaseStudy({ params }) {
                     ))}
                   </ul>
                 </div>
-                <div className="meta-row">
-                  <small>Engagement</small>
-                  <span>
-                    {project.views} views · {project.likes} appreciations
-                  </span>
-                </div>
+                {project.real ? null : (
+                  <div className="meta-row">
+                    <small>Engagement</small>
+                    <span>
+                      {project.views} views · {project.likes} appreciations
+                    </span>
+                  </div>
+                )}
               </aside>
             </Reveal>
           </div>
