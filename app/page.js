@@ -54,6 +54,10 @@ export default function Home() {
                   ))}
                 </div>
 
+                <p className="note" style={{ marginTop: 12 }}>
+                  Years of experience from the client. Brand and market figures are still placeholders.
+                </p>
+
                 <div className="connect">
                   <div className="connect-label">Connect:</div>
                   <div className="connect-row">
@@ -73,7 +77,9 @@ export default function Home() {
           <div className="wrap">
             <Reveal>
               <span className="section-tag">Partners &amp; Collaborations</span>
-              <h2 className="section-title">Selected Clients &amp; Brands</h2>
+              <h2 className="section-title">
+                Selected Clients &amp; <span className="accent">Brands</span>
+              </h2>
             </Reveal>
           </div>
           <div className="marquee" aria-hidden="true">
@@ -111,7 +117,9 @@ export default function Home() {
               <div className="section-head">
                 <div>
                   <span className="section-tag">Expertise</span>
-                  <h2 className="section-title">Capabilities &amp; Core Disciplines</h2>
+                  <h2 className="section-title">
+                  Capabilities &amp; Core <span className="accent">Disciplines</span>
+                </h2>
                 </div>
                 <p className="section-sub">
                   Four disciplines, one system. Every project is handed over with the source files and the rules
@@ -144,11 +152,55 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section" id="about">
+          <div className="wrap">
+            <Reveal>
+              <div className="section-head">
+                <div>
+                  <span className="section-tag">{site.about.tag}</span>
+                  <h2 className="section-title">
+                    {site.about.heading} <span className="accent">{site.about.headingAccent}</span>
+                  </h2>
+                </div>
+                <p className="section-sub">
+                  Two years of practice across branding, visual identity and social creatives.
+                </p>
+              </div>
+            </Reveal>
+            <div className="about-grid">
+              <Reveal>
+                <div className="about-copy">
+                  {site.about.paragraphs.map((p) => (
+                    <p key={p.slice(0, 24)}>{p}</p>
+                  ))}
+                </div>
+              </Reveal>
+              <Reveal delay={90}>
+                <div>
+                  <div className="about-slot">
+                    <small>Tools &amp; expertise</small>
+                    <p>{site.about.toolsSlot}</p>
+                  </div>
+                  <div className="skill-chips">
+                    {["Branding", "Visual Identity", "Social Media Creatives", "Packaging", "Print"].map((s) => (
+                      <span key={s} className="chip-sm">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
         <section className="contact" id="contact">
           <div className="wrap contact-grid">
             <Reveal>
               <span className="section-tag">{site.contact.tag}</span>
-              <h2 className="contact-title">{site.contact.heading}</h2>
+              <h2 className="contact-title">
+                {site.contact.heading} <span className="accent">{site.contact.headingAccent}</span>
+              </h2>
               <p className="lead" style={{ marginTop: 20 }}>
                 {site.contact.body}
               </p>

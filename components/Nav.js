@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { basePath, site } from "@/lib/site";
+import { asset, basePath, site } from "@/lib/site";
 
 const links = [
-  { label: "About", href: "#hero" },
+  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
 ];
@@ -26,13 +26,12 @@ export default function Nav() {
       </div>
       <header className="nav">
         <div className="wrap nav-inner">
-          <a href={`${basePath}/`} className="brand" aria-label={site.name}>
-            <span className="brand-mark">
-              Karim
-              <br />
-              Ezz
+          <a href={`${basePath}/`} className="brand" aria-label={`${site.name} — ${site.wordmark}`}>
+            <img className="brand-logo" src={asset("/logo-mark.png")} alt="" width="36" height="40" />
+            <span className="brand-name">
+              {site.name}
+              <small>KM Design · Graphic Design</small>
             </span>
-            <span className="brand-dot" />
           </a>
           <nav className="nav-links">
             {links.map((l) => (

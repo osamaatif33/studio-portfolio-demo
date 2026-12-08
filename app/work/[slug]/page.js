@@ -51,6 +51,7 @@ export default async function CaseStudy({ params }) {
         <div className="wrap">
           <div className="case-top">
             <Link href="/#work">← Back to Overview</Link>
+            <img className="case-logo" src={asset("/logo-mark.png")} alt="KM Design" />
             <a href="mailto:hello@karimezz.com">Let&apos;s Talk</a>
           </div>
 

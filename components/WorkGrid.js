@@ -31,7 +31,9 @@ export default function WorkGrid() {
       <div className="works-head">
         <div>
           <span className="section-tag">Showcase</span>
-          <h2 className="section-title">Selected Works</h2>
+          <h2 className="section-title">
+            Selected <span className="accent">Works</span>
+          </h2>
         </div>
         <div className="filters" role="tablist" aria-label="Project category filter">
           {categories.map((c) => (
