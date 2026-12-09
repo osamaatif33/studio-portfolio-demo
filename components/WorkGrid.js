@@ -132,11 +132,14 @@ export default function WorkGrid() {
   const [opened, setOpened] = useState(false);
   const [projectSlug, setProjectSlug] = useState(null);
   const onClose = useCallback(() => {
-    if (window.location.hash.startsWith("#p-")) {
-      window.history.back();
+    const hash = window.location.hash;
+    if (hash.startsWith("#p-")) {
+      if (window.history.state?.projectsOverlay) window.history.back();
+      else window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${window.history.state?.parentCategory || routeFor("Branding")}`);
+      setProjectSlug(null);
       return;
     }
-    if (window.location.hash.startsWith("#c-")) {
+    if (hash.startsWith("#c-")) {
       if (window.history.state?.projectsOverlay) window.history.back();
       else window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
     }
@@ -178,7 +181,10 @@ export default function WorkGrid() {
     setProjectSlug(slug);
   };
   const backToCategory = () => {
-    if (window.location.hash.startsWith("#p-")) window.history.back();
+    if (window.location.hash.startsWith("#p-")) {
+      if (window.history.state?.projectsOverlay) window.history.back();
+      else window.history.replaceState({ ...window.history.state, projectsOverlay: true }, "", `${window.location.pathname}${window.location.search}${window.history.state?.parentCategory || routeFor("Branding")}`);
+    }
     setProjectSlug(null);
   };
 
