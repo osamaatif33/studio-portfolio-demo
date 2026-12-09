@@ -2364,3 +2364,10 @@ html[dir="rtl"] .discipline-details { align-items:flex-start; }
 .projects-category-open:focus-visible { outline:2px solid var(--gold-light); outline-offset:5px; }
 .projects-category-open { display:block; width:100%; padding:0; border:0; background:transparent; color:inherit; text-align:inherit; cursor:pointer; }
 .projects-category-open:focus-visible { outline:2px solid var(--gold-light); outline-offset:5px; }
+.projects-project-hero { min-height:88svh; }
+.projects-project-strip { flex-direction:row; }
+.projects-project-heading { position:relative; z-index:1; margin-top:-96px; padding:16px 0 0; background:linear-gradient(0deg,var(--ink) 0%,rgba(10,7,7,.9) 72%,transparent); }
+.projects-project-heading > span { position:absolute; top:-1.05em; }
+.projects-project-heading > p:first-of-type { margin-top:18px; }
+html[dir="rtl"] .projects-project-strip { flex-direction:row; }
+@media(max-width:700px) { .projects-project-hero { min-height:auto; } .projects-project-heading { margin-top:-56px; } }
