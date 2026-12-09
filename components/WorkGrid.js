@@ -211,7 +211,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
   const nextProject = projectList[(currentIndex + 1) % projectList.length];
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
-  const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_11.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg" };
+  const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_09.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: title } : { src: project.image, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
