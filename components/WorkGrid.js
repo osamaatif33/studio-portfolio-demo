@@ -79,11 +79,13 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
         {list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
-            <button className="projects-category-card" key={project.slug} type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-              <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
-              <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
-              <p>{localized?.subtitle || project.subtitle}</p>
-            </button>
+            <article className="projects-category-card" key={project.slug}>
+              <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
+                <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
+                <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+                <p>{localized?.subtitle || project.subtitle}</p>
+              </button>
+            </article>
           );
         })}
       </div>
