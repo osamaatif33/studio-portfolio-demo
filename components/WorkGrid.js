@@ -126,86 +126,147 @@ function ProjectImageLightbox({ images, index, onClose, language }) {
 }
 
 function ProjectContentCarousel({ images, language, onImageOpen }) {
-  const [visible, setVisible] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
   const sectionRef = useRef(null);
-  const startRef = useRef(null);
+  const stageRef = useRef(null);
+  const trackRef = useRef(null);
   const slidesRef = useRef([]);
   const counterRef = useRef(null);
-  const activeRef = useRef(images.length);
-  const reducedMotion = useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  const motionRef = useRef({ off: 0, velocity: 0, drag: null, visible: false, hovered: false });
   const count = images.length;
-  const stepWidth = () => typeof window !== "undefined" && window.innerWidth <= 700 ? window.innerWidth * 0.79 : Math.min((typeof window !== "undefined" ? window.innerWidth : 1200) * 0.34, 500);
+  const repeatCount = Math.max(8, Math.ceil((typeof window === "undefined" ? 1600 : window.innerWidth * 2.4) / Math.max(1, Math.min(460, (typeof window === "undefined" ? 720 : window.innerHeight) * 0.5))) + 4);
 
-  const renderPosition = (rawPosition) => {
-    let position = rawPosition;
-    while (position >= count * 2) position -= count;
-    while (position < count) position += count;
-    activeRef.current = position;
-    slidesRef.current.forEach((slide, index) => {
-      if (!slide) return;
-      const offset = index - position;
-      slide.style.setProperty("--slide-offset", offset);
-      slide.style.setProperty("--slide-distance", `${offset * stepWidth()}px`);
-      slide.style.setProperty("--slide-opacity", String(Math.max(0, 1 - Math.abs(offset) * 0.22)));
-      slide.classList.toggle("is-active", Math.abs(offset) < 0.5);
-    });
-    if (counterRef.current) counterRef.current.textContent = `${String(Math.floor(position + 0.5) % count + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
-  };
+  useEffect(() => {
+    const stage = stageRef.current;
+    const track = trackRef.current;
+    if (!stage || !track || !count) return;
+    const slides = slidesRef.current;
+    const motion = motionRef.current;
+    let frame = 0;
+    let last = 0;
+    let current = -1;
+    let width = 0;
+    let height = 0;
+    let total = 0;
+    let items = [];
+    const measure = () => {
+      width = stage.clientWidth;
+      height = Math.min(window.innerHeight * (window.innerWidth <= 820 ? 0.3 : 0.5), window.innerWidth <= 820 ? Infinity : 460);
+      track.style.height = `${height}px`;
+      const originals = slides.slice(0, count).map((slide, index) => {
+        const image = slide?.querySelector("img");
+        const ratio = image?.naturalWidth && image?.naturalHeight ? image.naturalWidth / image.naturalHeight : 0.8;
+        return { width: height * ratio, logical: index };
+      });
+      const period = originals.reduce((sum, item) => sum + item.width + 14, 0);
+      let base = 0;
+      items = slides.map((slide, index) => {
+        const item = originals[index % count];
+        if (!slide || !item) return null;
+        slide.style.width = `${item.width}px`;
+        const result = { slide, width: item.width, base, logical: item.logical };
+        base += item.width + 14;
+        return result;
+      }).filter(Boolean);
+      total = base;
+      motion.off = 0;
+    };
+    const onLoaded = () => measure();
+    slides.forEach((slide) => slide?.querySelector("img")?.addEventListener("load", onLoaded));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    const render = (time) => {
+      const dt = last ? Math.min(0.05, (time - last) / 1000) : 0.016;
+      last = time;
+      if (motion.visible && !motion.hovered && !motion.drag) motion.off += 26 * dt + motion.velocity * dt;
+      motion.velocity *= Math.pow(0.05, dt);
+      if (motion.visible && total > 0) {
+        let nearest = Infinity;
+        let active = 0;
+        const center = width / 2;
+        const origin = height * 1.9;
+        for (const item of items) {
+          let x = ((item.base - motion.off) % total + total) % total - origin;
+          const centerDelta = x + item.width / 2 - center;
+          const normalized = Math.max(-1.3, Math.min(1.3, centerDelta / Math.max(1, center)));
+          const distance = Math.abs(normalized);
+          if (Math.abs(centerDelta) < nearest) { nearest = Math.abs(centerDelta); active = item.logical; }
+          if (x > width + 10 || x + item.width < -10) {
+            item.slide.style.visibility = "hidden";
+            continue;
+          }
+          item.slide.style.visibility = "visible";
+          const originX = normalized >= 0 ? "0%" : "100%";
+          item.slide.style.transformOrigin = `${originX} 50%`;
+          item.slide.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-distance * distance * 80).toFixed(1)}px) rotateY(${(normalized * 22).toFixed(2)}deg) scaleY(${(1 + 0.28 * distance * distance).toFixed(3)})`;
+        }
+        if (active !== current) {
+          current = active;
+          if (counterRef.current) counterRef.current.textContent = `${String(active + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+        }
+      }
+      frame = requestAnimationFrame(render);
+    };
+    frame = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      slides.forEach((slide) => slide?.querySelector("img")?.removeEventListener("load", onLoaded));
+    };
+  }, [count, repeatCount]);
 
-  useLayoutEffect(() => { renderPosition(activeRef.current); }, []);
   useEffect(() => {
     const node = sectionRef.current;
-    const root = node?.closest(".projects-overlay") || null;
     if (!node || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { root, threshold: 0.15 });
+    const observer = new IntersectionObserver(([entry]) => { motionRef.current.visible = entry.isIntersecting; }, { threshold: 0.15 });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    if (!visible || hovered || dragging || reducedMotion || count < 2) return;
-    let frame;
-    let last = 0;
-    const speed = 1 / 5.5;
-    const animate = (time) => {
-      if (last) renderPosition(activeRef.current + Math.min((time - last) / 1000, 0.05) * speed);
-      last = time;
-      frame = requestAnimationFrame(animate);
-    };
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, [visible, hovered, dragging, reducedMotion, count]);
 
   const onPointerDown = (event) => {
-    startRef.current = { x: event.clientX, y: event.clientY, position: activeRef.current, id: event.pointerId };
+    if (event.button !== undefined && event.button !== 0) return;
+    const motion = motionRef.current;
+    motionRef.current.drag = { x: event.clientX, lastX: event.clientX, lastTime: performance.now(), moved: 0 };
+    motionRef.current.velocity = 0;
+    event.currentTarget.dataset.moved = "0";
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const onPointerMove = (event) => {
-    if (!startRef.current) return;
-    renderPosition(startRef.current.position - (event.clientX - startRef.current.x) / stepWidth());
+    const motion = motionRef.current;
+    const drag = motion.drag;
+    if (!drag) return;
+    const dx = event.clientX - drag.lastX;
+    const now = performance.now();
+    drag.moved = Math.max(drag.moved, Math.abs(event.clientX - drag.x));
+    motion.off -= dx;
+    motion.velocity = -dx / Math.max(1, now - drag.lastTime) * 1000 * 0.9;
+    drag.lastX = event.clientX;
+    drag.lastTime = now;
   };
   const endDrag = () => {
-    if (!startRef.current) return;
-    startRef.current = null;
+    const motion = motionRef.current;
+    if (!motion.drag) return;
+    if (motion.drag.moved > 6) stageRef.current.dataset.moved = "1";
+    motion.drag = null;
     setDragging(false);
   };
 
   return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
     <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
-    <div className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-      <div className="projects-content-track" style={{ "--drag-x": "0px" }}>
-        {[...images, ...images, ...images].map((image, index) => {
+    <div ref={stageRef} className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => { motionRef.current.hovered = true; }} onPointerLeave={() => { motionRef.current.hovered = false; }} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+      <div className="projects-content-track" ref={trackRef}>
+        {Array.from({ length: count * repeatCount }, (_, index) => {
           const logicalIndex = index % count;
-          return <figure ref={(node) => { slidesRef.current[index] = node; }} className={`projects-content-slide${index === count ? " is-active" : ""}`} key={`${image.src}-${index}`} style={{ "--slide-index": index, "--slide-offset": index - count, "--slide-distance": `${(index - count) * stepWidth()}px`, "--slide-opacity": Math.max(0, 1 - Math.abs(index - count) * 0.22) }}>
-            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading="eager" fetchPriority={Math.abs(index - count) < 2 ? "high" : "auto"} onClick={() => onImageOpen(logicalIndex)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageOpen(logicalIndex); } }} />
-            <figcaption><strong>{image.caption || (language === "ar" ? `عنصر ${logicalIndex + 1}` : `Item ${logicalIndex + 1}`)}</strong><span dir="ltr">{String(logicalIndex + 1).padStart(2,"0")}</span></figcaption>
+          const image = images[logicalIndex];
+          return <figure ref={(node) => { slidesRef.current[index] = node; }} className="projects-content-slide" key={`${image.src}-${index}`} aria-hidden={index >= count ? "true" : undefined}>
+            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading="eager" fetchPriority={index < count * 2 ? "high" : "auto"} onClick={() => { if (!stageRef.current?.dataset.moved) onImageOpen(logicalIndex); }} />
           </figure>;
         })}
       </div>
     </div>
-    <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2,"0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
+    <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2, "0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
   </section>;
 }
 function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle }) {
