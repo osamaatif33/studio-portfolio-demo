@@ -23,7 +23,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
   const list = all.filter((project) => project.category === discipline.category);
   const isArabic = language === "ar";
   const title = isArabic ? discipline.arabic : discipline.title;
-  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
+  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useLayoutEffect(() => {
     const scrollY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : window.scrollY;
