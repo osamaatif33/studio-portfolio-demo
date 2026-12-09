@@ -26,7 +26,8 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
   const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useLayoutEffect(() => {
-    const scrollY = window.scrollY;
+    const scrollY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : window.scrollY;
+    window.__projectsHomeScrollY = scrollY;
     const body = document.body;
     const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow, scrollRestoration: window.history.scrollRestoration };
     window.history.scrollRestoration = "manual";

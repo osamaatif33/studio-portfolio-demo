@@ -2371,3 +2371,4 @@ html[dir="rtl"] .discipline-details { align-items:flex-start; }
 .projects-project-heading > p:first-of-type { margin-top:18px; }
 html[dir="rtl"] .projects-project-strip { flex-direction:row; }
 @media(max-width:700px) { .projects-project-hero { min-height:auto; } .projects-project-heading { margin-top:-56px; } }
+.projects-category-open .projects-category-image img { display:block; width:100%; height:100%; object-fit:cover; }
