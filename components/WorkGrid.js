@@ -199,7 +199,8 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
           item.slide.style.visibility = "visible";
           const originX = normalized >= 0 ? "0%" : "100%";
           item.slide.style.transformOrigin = `${originX} 50%`;
-          item.slide.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-distance * distance * 80).toFixed(1)}px) rotateY(${(normalized * 22).toFixed(2)}deg) scaleY(${(1 + 0.28 * distance * distance).toFixed(3)})`;
+          const depth = distance * distance * 80;
+          item.slide.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-depth).toFixed(1)}px) rotateY(${(normalized * 22).toFixed(2)}deg) scaleY(${(1 + depth / 1100).toFixed(3)})`;
         }
         if (active !== current) {
           current = active;
