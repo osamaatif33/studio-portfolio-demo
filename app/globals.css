@@ -2384,9 +2384,9 @@ html[dir="rtl"] .projects-project-heading > span { left:auto; right:0; padding:0
 .projects-content-stage:active { cursor:grabbing; }
 .projects-content-track { position:absolute; inset:0; }
 .projects-content-track.is-rebasing .projects-content-slide { transition:none !important; }
-.projects-content-slide { position:absolute; left:50%; top:50%; width:min(52vw,700px); margin:0; padding:0; overflow:hidden; border:1px solid var(--line-soft); border-radius:2px; background:#151515; box-shadow:0 20px 60px #0008; transform:translate(calc(-50% + var(--slide-distance) + var(--drag-x)), -50%) rotateY(var(--slide-angle)) scale(var(--slide-scale)); opacity:var(--slide-opacity); transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .8s; transform-style:preserve-3d; }
+.projects-content-slide { position:absolute; left:50%; top:50%; width:min(52vw,700px); margin:0; padding:0; overflow:hidden; border:1px solid var(--line-soft); border-radius:2px; background:#151515; box-shadow:0 20px 60px #0008; transform:translate(calc(-50% + var(--slide-distance) + var(--drag-x)), -50%) rotateY(var(--slide-angle)) scale(var(--slide-scale)); opacity:var(--slide-opacity); transition:transform .42s cubic-bezier(.25,.8,.25,1),opacity .42s cubic-bezier(.25,.8,.25,1); transform-style:preserve-3d; }
 .projects-content-slide.is-active { z-index:2; }
-.projects-content-stage:has(.projects-content-slide.is-active):hover .projects-content-slide { transition-duration:1s; }
+
 .projects-content-slide img { display:block; width:100%; height:min(48vh,570px); object-fit:contain; background:#111; cursor:zoom-in; }
 .projects-content-slide figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 16px; border-top:1px solid var(--line-soft); color:var(--ivory); background:#111; }
 .projects-content-slide figcaption strong { font-size:clamp(14px,1.3vw,18px); font-weight:500; }
@@ -2427,3 +2427,4 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
 .projects-lightbox-close:focus-visible,.projects-lightbox-arrow:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }
 @media(max-width:700px) { .projects-lightbox { grid-template-columns:40px minmax(0,1fr) 40px; gap:4px; padding:62px 8px 24px; } .projects-lightbox-arrow { width:38px; font-size:48px; } .projects-lightbox figure { max-width:100%; } .projects-lightbox figcaption { font-size:11px; } }
 @media(prefers-reduced-motion:reduce) { .projects-lightbox * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+.projects-content-stage.is-dragging .projects-content-slide { transition:none !important; }

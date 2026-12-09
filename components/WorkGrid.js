@@ -183,7 +183,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
 
   return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
     <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
-    <div className="projects-content-stage" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+    <div className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
       <div className={`projects-content-track${rebasing ? " is-rebasing" : ""}`} style={{ "--active-index": active, "--drag-x": `${dragging ? dragX : 0}px` }}>
         {[...images, ...images, ...images].map((image, index) => {
           const logicalIndex = index % count;
