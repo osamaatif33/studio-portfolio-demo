@@ -25,9 +25,27 @@ function CategoryOverlay({ discipline, language, onClose }) {
   const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useEffect(() => {
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow };
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
     const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.left = previous.left;
+      body.style.right = previous.right;
+      body.style.width = previous.width;
+      body.style.overflow = previous.overflow;
+      window.scrollTo(0, scrollY);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [onClose]);
 
   return (
@@ -67,7 +85,6 @@ export default function WorkGrid() {
   const disciplines = useMemo(() => DISCIPLINES.filter((discipline) => all.some((project) => project.category === discipline.category)), [all]);
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState(false);
-  const homeScrollY = useRef(0);
   const onClose = useCallback(() => {
     if (window.location.hash.startsWith("#c-")) {
       if (window.history.state?.projectsOverlay) window.history.back();
@@ -81,10 +98,6 @@ export default function WorkGrid() {
       const match = disciplines.find((item) => routeFor(item.category) === window.location.hash);
       setOpened(Boolean(match));
       if (match) setActive(disciplines.indexOf(match));
-      else if (homeScrollY.current) {
-        const restoreTo = homeScrollY.current;
-        requestAnimationFrame(() => window.scrollTo(0, restoreTo));
-      }
     };
     sync();
     window.addEventListener("popstate", sync);
@@ -96,7 +109,6 @@ export default function WorkGrid() {
   }, [disciplines]);
 
   const openCategory = (index) => {
-    homeScrollY.current = window.scrollY;
     const hash = routeFor(disciplines[index].category);
     setActive(index);
     if (window.location.hash !== hash) {
