@@ -23,12 +23,13 @@ function CategoryOverlay({ discipline, language, onClose }) {
   const list = all.filter((project) => project.category === discipline.category);
   const isArabic = language === "ar";
   const title = isArabic ? discipline.arabic : discipline.title;
-  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
+  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : `${list.length} مشاريع`) : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useEffect(() => {
     const scrollY = window.scrollY;
     const body = document.body;
-    const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow };
+    const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow, scrollRestoration: window.history.scrollRestoration };
+    window.history.scrollRestoration = "manual";
     body.style.position = "fixed";
     body.style.top = `-${scrollY}px`;
     body.style.left = "0";
@@ -44,7 +45,9 @@ function CategoryOverlay({ discipline, language, onClose }) {
       body.style.right = previous.right;
       body.style.width = previous.width;
       body.style.overflow = previous.overflow;
-      window.scrollTo(0, scrollY);
+      window.history.scrollRestoration = previous.scrollRestoration;
+      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+      requestAnimationFrame(() => window.scrollTo({ top: scrollY, left: 0, behavior: "instant" }));
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [onClose]);
@@ -56,7 +59,7 @@ function CategoryOverlay({ discipline, language, onClose }) {
         <span dir="ltr">01 / 01</span>
       </div>
       <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(list[0].image)}")` }}>
-        <div className="projects-category-count"><span dir="ltr">01</span><span>{countLabel}</span></div>
+        <div className="projects-category-count"><span dir="ltr">01</span><span><bdi dir="ltr">{list.length}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
         <h2 id="category-title" dir="auto">{title}</h2>
         <div className="projects-deliverables">
           {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
@@ -67,7 +70,7 @@ function CategoryOverlay({ discipline, language, onClose }) {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
             <article className="projects-category-card" key={project.slug}>
-              <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="lazy" /></div>
+              <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
               <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
               <p>{localized?.subtitle || project.subtitle}</p>
             </article>
