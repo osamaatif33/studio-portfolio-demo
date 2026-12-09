@@ -126,25 +126,38 @@ function ProjectImageLightbox({ images, index, onClose, language }) {
 }
 
 function ProjectContentCarousel({ images, language, onImageOpen }) {
-  const [active, setActive] = useState(images.length);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [rebasing, setRebasing] = useState(false);
-  const [dragX, setDragX] = useState(0);
   const sectionRef = useRef(null);
   const startRef = useRef(null);
-  const dragXRef = useRef(0);
+  const slidesRef = useRef([]);
+  const counterRef = useRef(null);
+  const activeRef = useRef(images.length);
   const reducedMotion = useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const count = images.length;
-  const shown = active % count;
-  const onTrackTransitionEnd = (event) => {
-    if (event.propertyName !== "transform" || event.currentTarget.dataset.offset !== "0" || (active >= count && active < count * 2)) return;
-    setRebasing(true);
-    setActive((n) => n >= count * 2 ? n - count : n + count);
-    requestAnimationFrame(() => requestAnimationFrame(() => setRebasing(false)));
+  const stepWidth = () => typeof window !== "undefined" && window.innerWidth <= 700 ? window.innerWidth * 0.58 : Math.min((typeof window !== "undefined" ? window.innerWidth : 1200) * 0.39, 520);
+
+  const renderPosition = (rawPosition) => {
+    let position = rawPosition;
+    while (position >= count * 2) position -= count;
+    while (position < count) position += count;
+    activeRef.current = position;
+    slidesRef.current.forEach((slide, index) => {
+      if (!slide) return;
+      const offset = index - position;
+      slide.style.setProperty("--slide-offset", offset);
+      slide.style.setProperty("--slide-distance", `${offset * stepWidth()}px`);
+      slide.style.setProperty("--slide-depth", `${-Math.abs(offset) * (window.innerWidth <= 700 ? 110 : 190)}px`);
+      slide.style.setProperty("--slide-angle", `${offset * 38}deg`);
+      slide.style.setProperty("--slide-scale", String(Math.max(0.64, 1 - Math.abs(offset) * 0.12)));
+      slide.style.setProperty("--slide-opacity", String(Math.max(0, 1 - Math.abs(offset) * 0.22)));
+      slide.classList.toggle("is-active", Math.abs(offset) < 0.5);
+    });
+    if (counterRef.current) counterRef.current.textContent = `${String(Math.floor(position + 0.5) % count + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
   };
 
+  useLayoutEffect(() => { renderPosition(activeRef.current); }, []);
   useEffect(() => {
     const node = sectionRef.current;
     const root = node?.closest(".projects-overlay") || null;
@@ -152,53 +165,52 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { root, threshold: 0.15 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [sectionRef]);
+  }, []);
   useEffect(() => {
     if (!visible || hovered || dragging || reducedMotion || count < 2) return;
-    const timer = window.setInterval(() => setActive((n) => n + 1), 5500);
-    return () => window.clearInterval(timer);
+    let frame;
+    let last = 0;
+    const speed = 1 / 5.5;
+    const animate = (time) => {
+      if (last) renderPosition(activeRef.current + Math.min((time - last) / 1000, 0.05) * speed);
+      last = time;
+      frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
   }, [visible, hovered, dragging, reducedMotion, count]);
 
   const onPointerDown = (event) => {
-    startRef.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
-    dragXRef.current = 0;
-    setDragX(0);
+    startRef.current = { x: event.clientX, y: event.clientY, position: activeRef.current, id: event.pointerId };
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const onPointerMove = (event) => {
     if (!startRef.current) return;
-    dragXRef.current = event.clientX - startRef.current.x;
-    setDragX(dragXRef.current);
+    renderPosition(startRef.current.position - (event.clientX - startRef.current.x) / stepWidth());
   };
   const endDrag = () => {
     if (!startRef.current) return;
-    const delta = dragXRef.current;
-    if (Math.abs(delta) > 45) setActive((n) => n + (delta < 0 ? 1 : -1));
     startRef.current = null;
-    dragXRef.current = 0;
-    setDragX(0);
     setDragging(false);
   };
 
   return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
     <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
     <div className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-      <div className={`projects-content-track${rebasing ? " is-rebasing" : ""}`} style={{ "--active-index": active, "--drag-x": `${dragging ? dragX : 0}px` }}>
+      <div className="projects-content-track">
         {[...images, ...images, ...images].map((image, index) => {
           const logicalIndex = index % count;
-          const offset = index - active;
-          return <figure className={`projects-content-slide${offset === 0 ? " is-active" : ""}`} key={`${image.src}-${index}`} data-offset={offset} onTransitionEnd={onTrackTransitionEnd} style={{ "--slide-offset": offset, "--slide-distance": `${offset * (typeof window !== "undefined" && window.innerWidth <= 700 ? window.innerWidth * 0.58 : Math.min((typeof window !== "undefined" ? window.innerWidth : 1200) * 0.39, 520))}px`, "--slide-depth": `${-Math.abs(offset) * (typeof window !== "undefined" && window.innerWidth <= 700 ? 110 : 190)}px`, "--slide-angle": `${offset * -38}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(offset) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(offset) * 0.22) }}>
-            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(offset) < 3 ? "eager" : "lazy"} onClick={() => onImageOpen(logicalIndex)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageOpen(logicalIndex); } }} />
+          return <figure ref={(node) => { slidesRef.current[index] = node; }} className={`projects-content-slide${index === count ? " is-active" : ""}`} key={`${image.src}-${index}`} style={{ "--slide-index": index, "--slide-offset": index - count, "--slide-distance": `${(index - count) * stepWidth()}px`, "--slide-depth": `${-Math.abs(index - count) * (typeof window !== "undefined" && window.innerWidth <= 700 ? 110 : 190)}px`, "--slide-angle": `${(index - count) * 38}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(index - count) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(index - count) * 0.22) }}>
+            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(index - count) < 3 ? "eager" : "lazy"} onClick={() => onImageOpen(logicalIndex)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageOpen(logicalIndex); } }} />
             <figcaption><strong>{image.caption || (language === "ar" ? `عنصر ${logicalIndex + 1}` : `Item ${logicalIndex + 1}`)}</strong><span dir="ltr">{String(logicalIndex + 1).padStart(2,"0")}</span></figcaption>
           </figure>;
         })}
       </div>
     </div>
-    <div className="projects-content-caption"><span dir="ltr">{String(shown + 1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
+    <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2,"0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
   </section>;
 }
-
 function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle }) {
   const project = projects.find((item) => item.slug === projectSlug && item.real === true);
   if (!project) return null;
