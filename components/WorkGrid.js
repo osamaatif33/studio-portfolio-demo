@@ -95,10 +95,37 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
     </div>
   );
   if (typeof document === "undefined") return null;
-  return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} categoryIndex={projects.filter((p) => p.real === true && p.category === discipline.category).findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
+  return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} onOpenProject={onOpenProject} categoryIndex={projects.filter((p) => p.real === true && p.category === discipline.category).findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
 }
 
-function ProjectContentCarousel({ images, language }) {
+function ProjectImageLightbox({ images, index, onClose, language }) {
+  const [active, setActive] = useState(index);
+  const startX = useRef(null);
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") setActive((n) => (n + 1) % images.length);
+      if (event.key === "ArrowLeft") setActive((n) => (n - 1 + images.length) % images.length);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [images.length, onClose]);
+  const previous = () => setActive((n) => (n - 1 + images.length) % images.length);
+  const next = () => setActive((n) => (n + 1) % images.length);
+  return <div className="projects-lightbox" role="dialog" aria-modal="true" aria-label={language === "ar" ? "عارض الصور" : "Image gallery"} onClick={onClose} onPointerDown={(e) => { startX.current = e.clientX; }} onPointerUp={(e) => { if (startX.current !== null && Math.abs(e.clientX - startX.current) > 50) (e.clientX < startX.current ? next : previous)(); startX.current = null; }}>
+    <button className="projects-lightbox-close" type="button" aria-label={language === "ar" ? "إغلاق" : "Close"} onClick={onClose}>×</button>
+    <button className="projects-lightbox-arrow is-prev" type="button" aria-label={language === "ar" ? "الصورة السابقة" : "Previous image"} onClick={(e) => { e.stopPropagation(); previous(); }}>‹</button>
+    <figure onClick={(e) => e.stopPropagation()}><img src={asset(images[active].src)} alt={images[active].caption || ""} /><figcaption>{images[active].caption || `${active + 1}`}<span dir="ltr">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></figcaption></figure>
+    <button className="projects-lightbox-arrow is-next" type="button" aria-label={language === "ar" ? "الصورة التالية" : "Next image"} onClick={(e) => { e.stopPropagation(); next(); }}>›</button>
+  </div>;
+}
+
+function ProjectContentCarousel({ images, language, onImageOpen }) {
   const [active, setActive] = useState(images.length);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -162,7 +189,7 @@ function ProjectContentCarousel({ images, language }) {
           const logicalIndex = index % count;
           const offset = index - active;
           return <figure className={`projects-content-slide${offset === 0 ? " is-active" : ""}`} key={`${image.src}-${index}`} data-offset={offset} onTransitionEnd={onTrackTransitionEnd} style={{ "--slide-offset": offset, "--slide-distance": `${offset * (typeof window !== "undefined" && window.innerWidth <= 700 ? window.innerWidth * 0.58 : Math.min((typeof window !== "undefined" ? window.innerWidth : 1200) * 0.39, 520))}px`, "--slide-angle": `${offset * -24}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(offset) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(offset) * 0.22) }}>
-            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(offset) < 3 ? "eager" : "lazy"} />
+            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(offset) < 3 ? "eager" : "lazy"} onClick={() => onImageOpen(logicalIndex)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageOpen(logicalIndex); } }} />
             <figcaption><strong>{image.caption || (language === "ar" ? `عنصر ${logicalIndex + 1}` : `Item ${logicalIndex + 1}`)}</strong><span dir="ltr">{String(logicalIndex + 1).padStart(2,"0")}</span></figcaption>
           </figure>;
         })}
@@ -183,21 +210,31 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const projectList = projects.filter((item) => item.real === true && item.category === project.category);
   const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
   const nextProject = projectList[(currentIndex + 1) % projectList.length];
-  const logoFirst = { vasilia: "vasilia_03.jpg", dask: "dask_05.jpg", areen: "areen_09.jpg", "al-azef-coffee": "identity-collage.jpg", "k-codeing": "logo-display.jpg" };
+  const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
+  const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_12.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "cap.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: title } : { src: project.image, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const openLightbox = useCallback((index) => setLightboxIndex(index), []);
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const overlayRef = useRef(null);
+  useLayoutEffect(() => { overlayRef.current?.scrollTo({ top: 0, left: 0, behavior: "instant" }); }, [projectSlug]);
   const isArabic = language === "ar";
-  return <div className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
+  return <div ref={overlayRef} className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
     <div className="projects-project-hero">
-      <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" />)}</div>
+      <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
       <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div></header>
     </div>
     <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
-    <ProjectContentCarousel images={images} language={language} />
-    <div className="projects-next-project"><Link href={`#p-${nextProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(nextProject.slug); }}><small>{isArabic ? "المشروع التالي" : "(Next project)"}</small><strong dir="auto">{isArabic ? projectCopy[nextProject.slug]?.title || nextProject.title : nextProject.title}</strong><span aria-hidden="true">⟶</span></Link></div>
+    <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
+    {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
+    <div className="projects-project-pagination">
+      <Link href={`#p-${previousProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(previousProject.slug); }}><small>{isArabic ? "المشروع السابق" : "Previous project"}</small><strong dir="auto">{isArabic ? projectCopy[previousProject.slug]?.title || previousProject.title : previousProject.title}</strong><span aria-hidden="true">⟵</span></Link>
+      <Link href={`#p-${nextProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(nextProject.slug); }}><small>{isArabic ? "المشروع التالي" : "Next project"}</small><strong dir="auto">{isArabic ? projectCopy[nextProject.slug]?.title || nextProject.title : nextProject.title}</strong><span aria-hidden="true">⟶</span></Link>
+    </div>
     <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><button type="button" onClick={onBack}>{isArabic ? "العودة إلى التصنيف" : "Back to category"}</button></div>
   </div>;
 }
