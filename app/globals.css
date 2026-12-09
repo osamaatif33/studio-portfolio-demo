@@ -2369,8 +2369,8 @@ html[dir="rtl"] .discipline-details { align-items:flex-start; }
 .projects-project-heading { position:relative; z-index:1; margin-top:-96px; padding:16px 0 0; background:linear-gradient(0deg,var(--ink) 0%,rgba(10,7,7,.9) 72%,transparent); }
 .projects-project-heading > span { position:absolute; top:-1.05em; }
 .projects-project-heading > p:first-of-type { margin-top:18px; }
-html[dir="rtl"] .projects-project-hero { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; }
-html[dir="rtl"] .projects-project-strip { flex:0 0 auto; flex-direction:row; direction:ltr; align-self:stretch; width:100%; margin-inline:calc(clamp(16px,2.4vw,40px) * -1); padding-inline:clamp(16px,2.4vw,40px); }
+html[dir="rtl"] .projects-project-hero { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end; }
+html[dir="rtl"] .projects-project-strip { flex:0 0 auto; flex-direction:row; direction:ltr; align-self:stretch; box-sizing:content-box; width:auto; margin-inline:calc(clamp(16px,2.4vw,40px) * -1); padding-inline:clamp(16px,2.4vw,40px); }
 html[dir="rtl"] .projects-project-heading { align-self:stretch; width:100%; margin-top:0; }
 html[dir="rtl"] .projects-project-heading h1 { text-align:right; }
 @media(max-width:700px) { .projects-project-hero { min-height:auto; } .projects-project-heading { margin-top:-56px; } }
