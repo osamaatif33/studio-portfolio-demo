@@ -149,7 +149,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
       slide.style.setProperty("--slide-offset", offset);
       slide.style.setProperty("--slide-distance", `${offset * stepWidth()}px`);
       slide.style.setProperty("--slide-depth", `${-Math.abs(offset) * (window.innerWidth <= 700 ? 110 : 190)}px`);
-      slide.style.setProperty("--slide-angle", `${offset * 38}deg`);
+      slide.style.setProperty("--slide-angle", `${offset * -38}deg`);
       slide.style.setProperty("--slide-scale", String(Math.max(0.64, 1 - Math.abs(offset) * 0.12)));
       slide.style.setProperty("--slide-opacity", String(Math.max(0, 1 - Math.abs(offset) * 0.22)));
       slide.classList.toggle("is-active", Math.abs(offset) < 0.5);
@@ -201,7 +201,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
       <div className="projects-content-track" style={{ "--drag-x": "0px" }}>
         {[...images, ...images, ...images].map((image, index) => {
           const logicalIndex = index % count;
-          return <figure ref={(node) => { slidesRef.current[index] = node; }} className={`projects-content-slide${index === count ? " is-active" : ""}`} key={`${image.src}-${index}`} style={{ "--slide-index": index, "--slide-offset": index - count, "--slide-distance": `${(index - count) * stepWidth()}px`, "--slide-depth": `${-Math.abs(index - count) * (typeof window !== "undefined" && window.innerWidth <= 700 ? 110 : 190)}px`, "--slide-angle": `${(index - count) * 38}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(index - count) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(index - count) * 0.22) }}>
+          return <figure ref={(node) => { slidesRef.current[index] = node; }} className={`projects-content-slide${index === count ? " is-active" : ""}`} key={`${image.src}-${index}`} style={{ "--slide-index": index, "--slide-offset": index - count, "--slide-distance": `${(index - count) * stepWidth()}px`, "--slide-depth": `${-Math.abs(index - count) * (typeof window !== "undefined" && window.innerWidth <= 700 ? 110 : 190)}px`, "--slide-angle": `${(index - count) * -38}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(index - count) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(index - count) * 0.22) }}>
             <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(index - count) < 3 ? "eager" : "lazy"} onClick={() => onImageOpen(logicalIndex)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageOpen(logicalIndex); } }} />
             <figcaption><strong>{image.caption || (language === "ar" ? `عنصر ${logicalIndex + 1}` : `Item ${logicalIndex + 1}`)}</strong><span dir="ltr">{String(logicalIndex + 1).padStart(2,"0")}</span></figcaption>
           </figure>;
