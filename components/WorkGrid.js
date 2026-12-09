@@ -198,7 +198,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
   return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
     <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
     <div className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-      <div className="projects-content-track">
+      <div className="projects-content-track" style={{ "--drag-x": "0px" }}>
         {[...images, ...images, ...images].map((image, index) => {
           const logicalIndex = index % count;
           return <figure ref={(node) => { slidesRef.current[index] = node; }} className={`projects-content-slide${index === count ? " is-active" : ""}`} key={`${image.src}-${index}`} style={{ "--slide-index": index, "--slide-offset": index - count, "--slide-distance": `${(index - count) * stepWidth()}px`, "--slide-depth": `${-Math.abs(index - count) * (typeof window !== "undefined" && window.innerWidth <= 700 ? 110 : 190)}px`, "--slide-angle": `${(index - count) * 38}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(index - count) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(index - count) * 0.22) }}>
