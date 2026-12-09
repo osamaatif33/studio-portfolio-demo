@@ -1,7 +1,8 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { asset } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { projectCopy } from "@/lib/translations";
@@ -82,7 +83,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
           return (
             <article className="projects-category-card" key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-                <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
+                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
                 <p>{localized?.subtitle || project.subtitle}</p>
               </button>
@@ -97,7 +98,81 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
   return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} categoryIndex={projects.filter((p) => p.real === true && p.category === discipline.category).findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
 }
 
-function ProjectOverlay({ projectSlug, language, onBack, categoryIndex, total, categoryTitle }) {
+function ProjectContentCarousel({ images, language }) {
+  const [active, setActive] = useState(images.length);
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [rebasing, setRebasing] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const sectionRef = useRef(null);
+  const startRef = useRef(null);
+  const dragXRef = useRef(0);
+  const reducedMotion = useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  const count = images.length;
+  const shown = active % count;
+  const onTrackTransitionEnd = (event) => {
+    if (event.propertyName !== "transform" || event.currentTarget.dataset.offset !== "0" || (active >= count && active < count * 2)) return;
+    setRebasing(true);
+    setActive((n) => n >= count * 2 ? n - count : n + count);
+    requestAnimationFrame(() => requestAnimationFrame(() => setRebasing(false)));
+  };
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    const root = node?.closest(".projects-overlay") || null;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { root, threshold: 0.15 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [sectionRef]);
+  useEffect(() => {
+    if (!visible || hovered || dragging || reducedMotion || count < 2) return;
+    const timer = window.setInterval(() => setActive((n) => n + 1), 5500);
+    return () => window.clearInterval(timer);
+  }, [visible, hovered, dragging, reducedMotion, count]);
+
+  const onPointerDown = (event) => {
+    startRef.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    dragXRef.current = 0;
+    setDragX(0);
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event) => {
+    if (!startRef.current) return;
+    dragXRef.current = event.clientX - startRef.current.x;
+    setDragX(dragXRef.current);
+  };
+  const endDrag = () => {
+    if (!startRef.current) return;
+    const delta = dragXRef.current;
+    if (Math.abs(delta) > 45) setActive((n) => n + (delta < 0 ? 1 : -1));
+    startRef.current = null;
+    dragXRef.current = 0;
+    setDragX(0);
+    setDragging(false);
+  };
+
+  return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
+    <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
+    <div className="projects-content-stage" onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+      <div className={`projects-content-track${rebasing ? " is-rebasing" : ""}`} style={{ "--active-index": active, "--drag-x": `${dragging ? dragX : 0}px` }}>
+        {[...images, ...images, ...images].map((image, index) => {
+          const logicalIndex = index % count;
+          const offset = index - active;
+          return <figure className={`projects-content-slide${offset === 0 ? " is-active" : ""}`} key={`${image.src}-${index}`} data-offset={offset} onTransitionEnd={onTrackTransitionEnd} style={{ "--slide-offset": offset, "--slide-distance": `${offset * (typeof window !== "undefined" && window.innerWidth <= 700 ? window.innerWidth * 0.58 : Math.min((typeof window !== "undefined" ? window.innerWidth : 1200) * 0.39, 520))}px`, "--slide-angle": `${offset * -24}deg`, "--slide-scale": Math.max(0.64, 1 - Math.abs(offset) * 0.12), "--slide-opacity": Math.max(0, 1 - Math.abs(offset) * 0.22) }}>
+            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading={Math.abs(offset) < 3 ? "eager" : "lazy"} />
+            <figcaption><strong>{image.caption || (language === "ar" ? `عنصر ${logicalIndex + 1}` : `Item ${logicalIndex + 1}`)}</strong><span dir="ltr">{String(logicalIndex + 1).padStart(2,"0")}</span></figcaption>
+          </figure>;
+        })}
+      </div>
+    </div>
+    <div className="projects-content-caption"><span dir="ltr">{String(shown + 1).padStart(2,"0")} / {String(count).padStart(2,"0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
+  </section>;
+}
+
+function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle }) {
   const project = projects.find((item) => item.slug === projectSlug && item.real === true);
   if (!project) return null;
   const localized = language === "ar" ? projectCopy[project.slug] || {} : {};
@@ -105,6 +180,9 @@ function ProjectOverlay({ projectSlug, language, onBack, categoryIndex, total, c
   const subtitle = localized.subtitle || project.subtitle;
   const overview = localized.overview || project.overview;
   const deliverables = localized.deliverables || project.deliverables;
+  const projectList = projects.filter((item) => item.real === true && item.category === project.category);
+  const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
+  const nextProject = projectList[(currentIndex + 1) % projectList.length];
   const logoFirst = { vasilia: "vasilia_03.jpg", dask: "dask_05.jpg", areen: "areen_09.jpg", "al-azef-coffee": "identity-collage.jpg", "k-codeing": "logo-display.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: title } : { src: project.image, caption: title };
@@ -118,7 +196,8 @@ function ProjectOverlay({ projectSlug, language, onBack, categoryIndex, total, c
     </div>
     <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
-    <div className="projects-project-gallery">{project.gallery.map((image,index)=><figure key={image.src}><img src={asset(image.src)} alt={localized.captions?.[index] || image.caption} loading="eager"/><figcaption>{localized.captions?.[index] || image.caption}</figcaption></figure>)}</div>
+    <ProjectContentCarousel images={images} language={language} />
+    <div className="projects-next-project"><Link href={`#p-${nextProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(nextProject.slug); }}><small>{isArabic ? "المشروع التالي" : "(Next project)"}</small><strong dir="auto">{isArabic ? projectCopy[nextProject.slug]?.title || nextProject.title : nextProject.title}</strong><span aria-hidden="true">⟶</span></Link></div>
     <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><button type="button" onClick={onBack}>{isArabic ? "العودة إلى التصنيف" : "Back to category"}</button></div>
   </div>;
 }
