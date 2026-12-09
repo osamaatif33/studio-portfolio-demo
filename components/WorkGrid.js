@@ -1,7 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { asset } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { projectCopy } from "@/lib/translations";
@@ -18,14 +18,14 @@ const DISCIPLINES = [
 ];
 const routeFor = (category) => `#c-${category.toLowerCase().replaceAll(" ", "-")}`;
 
-function CategoryOverlay({ discipline, language, onClose }) {
+function CategoryOverlay({ discipline, language, onClose, onOpenProject, projectSlug, onBackToCategory }) {
   const all = projects.filter((project) => project.real === true);
   const list = all.filter((project) => project.category === discipline.category);
   const isArabic = language === "ar";
   const title = isArabic ? discipline.arabic : discipline.title;
-  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : `${list.length} مشاريع`) : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
+  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length} ${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scrollY = window.scrollY;
     const body = document.body;
     const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow, scrollRestoration: window.history.scrollRestoration };
@@ -46,9 +46,19 @@ function CategoryOverlay({ discipline, language, onClose }) {
       body.style.width = previous.width;
       body.style.overflow = previous.overflow;
       window.history.scrollRestoration = previous.scrollRestoration;
-      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
-      requestAnimationFrame(() => window.scrollTo({ top: scrollY, left: 0, behavior: "instant" }));
       window.removeEventListener("keydown", onKeyDown);
+      const restoreY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : scrollY;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: restoreY, left: 0, behavior: "instant" });
+        requestAnimationFrame(async () => {
+          const visibleImages = [...document.images].filter((image) => {
+            const rect = image.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+          });
+          await Promise.all(visibleImages.map((image) => image.decode?.().catch(() => undefined)));
+          window.scrollTo({ top: restoreY, left: 0, behavior: "instant" });
+        });
+      });
     };
   }, [onClose]);
 
@@ -69,11 +79,11 @@ function CategoryOverlay({ discipline, language, onClose }) {
         {list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
-            <article className="projects-category-card" key={project.slug}>
+            <button className="projects-category-card" key={project.slug} type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
               <div className="projects-category-image"><img src={asset(project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
               <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
               <p>{localized?.subtitle || project.subtitle}</p>
-            </article>
+            </button>
           );
         })}
       </div>
@@ -81,7 +91,30 @@ function CategoryOverlay({ discipline, language, onClose }) {
     </div>
   );
   if (typeof document === "undefined") return null;
-  return createPortal(content, document.body);
+  return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} categoryIndex={projects.filter((p) => p.real === true && p.category === discipline.category).findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
+}
+
+function ProjectOverlay({ projectSlug, language, onBack, categoryIndex, total, categoryTitle }) {
+  const project = projects.find((item) => item.slug === projectSlug && item.real === true);
+  if (!project) return null;
+  const localized = language === "ar" ? projectCopy[project.slug] || {} : {};
+  const title = localized.title || project.title;
+  const subtitle = localized.subtitle || project.subtitle;
+  const overview = localized.overview || project.overview;
+  const deliverables = localized.deliverables || project.deliverables;
+  const images = [{ src: project.image, caption: title }, ...project.gallery];
+  const isArabic = language === "ar";
+  return <div className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
+    <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · {String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</span></div>
+    <header className="projects-project-hero">
+      <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading={index < 4 ? "eager" : "lazy"} />)}</div>
+      <div className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div></div>
+    </header>
+    <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
+    <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
+    <div className="projects-project-gallery">{project.gallery.map((image,index)=><figure key={image.src}><img src={asset(image.src)} alt={localized.captions?.[index] || image.caption} loading="lazy"/><figcaption>{localized.captions?.[index] || image.caption}</figcaption></figure>)}</div>
+    <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><button type="button" onClick={onBack}>{isArabic ? "العودة إلى التصنيف" : "Back to category"}</button></div>
+  </div>;
 }
 
 export default function WorkGrid() {
@@ -91,7 +124,12 @@ export default function WorkGrid() {
   const disciplines = useMemo(() => DISCIPLINES.filter((discipline) => all.some((project) => project.category === discipline.category)), [all]);
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState(false);
+  const [projectSlug, setProjectSlug] = useState(null);
   const onClose = useCallback(() => {
+    if (window.location.hash.startsWith("#p-")) {
+      window.history.back();
+      return;
+    }
     if (window.location.hash.startsWith("#c-")) {
       if (window.history.state?.projectsOverlay) window.history.back();
       else window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
@@ -101,7 +139,10 @@ export default function WorkGrid() {
 
   useEffect(() => {
     const sync = () => {
-      const match = disciplines.find((item) => routeFor(item.category) === window.location.hash);
+      const hash = window.location.hash;
+      const project = hash.startsWith("#p-") ? all.find((item) => `#p-${item.slug}` === hash) : null;
+      const match = disciplines.find((item) => routeFor(item.category) === hash) || (project ? disciplines.find((item) => item.category === project.category) : null);
+      setProjectSlug(project?.slug || null);
       setOpened(Boolean(match));
       if (match) setActive(disciplines.indexOf(match));
     };
@@ -116,11 +157,23 @@ export default function WorkGrid() {
 
   const openCategory = (index) => {
     const hash = routeFor(disciplines[index].category);
+    window.__projectsHomeScrollY = window.scrollY;
     setActive(index);
     if (window.location.hash !== hash) {
       window.history.pushState({ ...window.history.state, projectsOverlay: true }, "", hash);
     }
+    setProjectSlug(null);
     setOpened(true);
+  };
+
+  const openProject = (slug) => {
+    const hash = `#p-${slug}`;
+    if (window.location.hash !== hash) window.history.pushState({ ...window.history.state, projectsOverlay: true, parentCategory: routeFor(disciplines[active].category) }, "", hash);
+    setProjectSlug(slug);
+  };
+  const backToCategory = () => {
+    if (window.location.hash.startsWith("#p-")) window.history.back();
+    setProjectSlug(null);
   };
 
   return (
@@ -150,7 +203,7 @@ export default function WorkGrid() {
           );
         })}
       </div>
-      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} />}
+      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} projectSlug={projectSlug} onBackToCategory={backToCategory} />}
     </section>
   );
 }
