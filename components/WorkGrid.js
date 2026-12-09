@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { asset } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -48,7 +49,7 @@ function CategoryOverlay({ discipline, language, onClose }) {
     };
   }, [onClose]);
 
-  return (
+  const content = (
     <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="category-title" dir={isArabic ? "rtl" : "ltr"}>
       <div className="projects-overlay-bar">
         <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
@@ -76,6 +77,8 @@ function CategoryOverlay({ discipline, language, onClose }) {
       <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(list.length).padStart(2, "0")}</span></div>
     </div>
   );
+  if (typeof document === "undefined") return null;
+  return createPortal(content, document.body);
 }
 
 export default function WorkGrid() {
