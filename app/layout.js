@@ -17,9 +17,9 @@ const poppins = localFont({
 });
 
 export const metadata = {
-  title: "Karim Ezz — Graphic Designer & Art Director",
+  title: "Karim Ezz — Branding Design & Art Director",
   description:
-    "Karim Ezz is a graphic designer and brand identity specialist working across branding, visual identity design and social media creatives.",
+    "Karim Ezz is a branding designer and art director working across brand identity, visual identity systems and social media creatives.",
   robots: { index: false, follow: false },
 };
 
@@ -35,7 +35,7 @@ const splashMarkup = `
       <div class="splash-box"><img src="${basePath}/logo-mark.png" alt="" /></div>
       <div class="splash-text">
         <strong>KARIM EZZ</strong>
-        <span>KM DESIGN &middot; GRAPHIC DESIGN</span>
+        <span>KM DESIGN &middot; BRANDING DESIGN &amp; ART DIRECTOR</span>
       </div>
     </div>
   </div>

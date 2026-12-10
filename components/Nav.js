@@ -53,7 +53,7 @@ export default function Nav() {
             <img className="brand-logo" src={asset("/logo-mark.png")} alt="" width="36" height="40" />
             <span className="brand-name">
               {site.name}
-              <small>KM Design · {language === "ar" ? "تصميم جرافيك" : "Graphic Design"}</small>
+              <small><span className="brand-km">KM Design ·</span>{" "}<span className="brand-desc">{language === "ar" ? "تصميم هوية وإدارة فنية" : <><span className="brand-keep">Branding Design</span>{" "}<span className="brand-keep">&amp; Art Director</span></>}</span></small>
             </span>
           </a>
           <nav className="nav-links" aria-label={language === "ar" ? "التنقل الرئيسي" : "Primary navigation"}>

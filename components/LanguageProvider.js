@@ -17,7 +17,7 @@ export function LanguageProvider({ children }) {
     setLanguageState(safe);
     document.documentElement.lang = safe;
     document.documentElement.dir = safe === "ar" ? "rtl" : "ltr";
-    document.title = safe === "ar" ? "Karim Ezz — مصمم جرافيك وهويات بصرية" : "Karim Ezz — Graphic Designer & Art Director";
+    document.title = safe === "ar" ? "Karim Ezz — تصميم هوية وإدارة فنية" : "Karim Ezz — Branding Design & Art Director";
     document.documentElement.classList.remove("language-pending");
   };
 

@@ -2545,3 +2545,9 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
 .projects-engagement-pill { cursor:pointer; font:inherit; font-size:13px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
 .projects-engagement-pill.is-liked { background:rgba(199,154,63,.16); }
 .projects-engagement-pill:disabled { opacity:.7; cursor:default; }
+.brand-name small { display:block; }
+.brand-km, .brand-keep { white-space:nowrap; }
+.brand-desc { display:inline; }
+@media(max-width:620px) {
+  .brand-name small { font-size:7px; letter-spacing:0.12em; line-height:1.35; }
+}

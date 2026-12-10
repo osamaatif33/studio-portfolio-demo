@@ -308,26 +308,29 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
 }
 const COUNTER_NAMESPACE = "karim-ezz-demo";
 const counterEndpoint = (key, action) => `https://abacus.jasoncameron.dev/${action}/${COUNTER_NAMESPACE}/${key}`;
-async function counterRead(key) {
-  try {
-    const response = await fetch(counterEndpoint(key, "get"), { cache: "no-store" });
-    if (response.status === 404) return 0;
-    if (!response.ok) return null;
-    const data = await response.json();
-    return typeof data?.value === "number" ? data.value : null;
-  } catch (error) {
-    return null;
+async function counterFetch(key, action) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(counterEndpoint(key, action), { cache: "no-store" });
+      if (response.status === 404) return { value: 0 };
+      if (!response.ok) throw new Error(`counter ${response.status}`);
+      const data = await response.json();
+      if (typeof data?.value !== "number") throw new Error("counter payload");
+      return { value: data.value };
+    } catch (error) {
+      if (attempt === 2) return { value: null };
+      await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 600 : 1600));
+    }
   }
+  return { value: null };
+}
+async function counterRead(key) {
+  const result = await counterFetch(key, "get");
+  return result.value;
 }
 async function counterHit(key) {
-  try {
-    const response = await fetch(counterEndpoint(key, "hit"), { cache: "no-store" });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return typeof data?.value === "number" ? data.value : null;
-  } catch (error) {
-    return null;
-  }
+  const result = await counterFetch(key, "hit");
+  return result.value;
 }
 
 function ProjectEngagement({ slug, isArabic }) {
