@@ -2427,3 +2427,10 @@ html[dir="rtl"] .projects-project-heading > span { left:auto; right:0; padding:0
 .projects-project-pagination button:hover > span { transform:translateX(8px); }
 .projects-project-pagination button:first-child:hover > span { transform:translateX(-8px); }
 @media(max-width:700px) { .projects-project-pagination button { gap:6px 8px; padding:16px 0; } .projects-project-pagination button > span { font-size:34px; } }
+
+/* Keep the Previous/Next foot inside the viewport when a label is long. */
+.projects-project-pagination { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.projects-project-pagination a, .projects-project-pagination button { grid-template-columns:minmax(0,1fr) auto; }
+.projects-project-pagination strong { min-width:0; overflow-wrap:break-word; }
+.projects-project-pagination button.is-prev { justify-self:start; }
+.projects-project-pagination button.is-next { justify-self:end; }

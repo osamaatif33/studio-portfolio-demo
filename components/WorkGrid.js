@@ -302,7 +302,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2, "0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
   </section>;
 }
-function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle, projectOverride, boardPager }) {
+function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle, projectOverride, pagerItems }) {
   const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true);
   if (!project) return null;
   const localized = language === "ar" ? projectCopy[project.slug] || {} : {};
@@ -318,9 +318,6 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
-  const pagerItems = boardPager && images.length > 1
-    ? [{ label: images[images.length - 1].caption, index: images.length - 1 }, { label: images[1].caption, index: 1 }]
-    : null;
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const openLightbox = useCallback((index) => setLightboxIndex(index), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -338,11 +335,11 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
     {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
     <div className="projects-project-pagination">
-      {pagerItems ? pagerItems.map((item, position) => (
-        <button key={item.index} type="button" onClick={() => openLightbox(item.index)}>
-          <small>{position === 0 ? (isArabic ? "المشروع السابق" : "Previous project") : (isArabic ? "المشروع التالي" : "Next project")}</small>
+      {pagerItems ? pagerItems.map((item) => (
+        <button key={item.position} type="button" className={`is-${item.position}`} onClick={item.onSelect}>
+          <small>{item.position === "prev" ? (isArabic ? "القسم السابق" : "Previous section") : (isArabic ? "القسم التالي" : "Next section")}</small>
           <strong dir="auto">{item.label}</strong>
-          <span aria-hidden="true">{position === 0 ? "⟵" : "⟶"}</span>
+          <span aria-hidden="true">{item.position === "prev" ? "⟵" : "⟶"}</span>
         </button>
       )) : <>
         <Link href={`#p-${previousProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(previousProject.slug); }}><small>{isArabic ? "المشروع السابق" : "Previous project"}</small><strong dir="auto">{isArabic ? projectCopy[previousProject.slug]?.title || previousProject.title : previousProject.title}</strong><span aria-hidden="true">⟵</span></Link>
@@ -437,6 +434,18 @@ export default function WorkGrid() {
     setProjectSlug(null);
   };
 
+  const openSection = (index) => (disciplines[index].category === "Logo" ? openLogos() : openCategory(index));
+  const logosIndex = disciplines.findIndex((item) => item.category === "Logo");
+  const sectionPager = [];
+  if (logosIndex > 0) {
+    const previous = disciplines[logosIndex - 1];
+    sectionPager.push({ position: "prev", label: isArabic ? previous.arabic : previous.title, onSelect: () => openSection(disciplines.indexOf(previous)) });
+  }
+  if (logosIndex >= 0 && logosIndex < disciplines.length - 1) {
+    const next = disciplines[logosIndex + 1];
+    sectionPager.push({ position: "next", label: isArabic ? next.arabic : next.title, onSelect: () => openSection(disciplines.indexOf(next)) });
+  }
+
   return (
     <section className="projects-entry" aria-label={isArabic ? "الأعمال حسب التخصص" : "Work by discipline"}>
       <div className="projects-entry-heading">
@@ -467,7 +476,7 @@ export default function WorkGrid() {
         })}
       </div>
       {opened && disciplines[active] && (disciplines[active].category === "Logo"
-        ? <LogosPagePortal><ProjectOverlay projectOverride={logosPage} language={language} onBack={onClose} onOpenProject={openProject} categoryIndex={0} total={1} categoryTitle={logosPage.title} boardPager /></LogosPagePortal>
+        ? <LogosPagePortal><ProjectOverlay projectOverride={logosPage} language={language} onBack={onClose} onOpenProject={openProject} categoryIndex={0} total={1} categoryTitle={logosPage.title} pagerItems={sectionPager} /></LogosPagePortal>
         : <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={openLogos} projectSlug={projectSlug} onBackToCategory={backToCategory} />)}
     </section>
   );
