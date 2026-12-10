@@ -2486,7 +2486,7 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
    past the viewport. Let it wrap instead of spilling. */
 .contact-tile span { overflow-wrap: anywhere; }
 
-/* ---------- Project page: tag pills, engagement, deck preview, guestbook ---------- */
+/* ---------- Project page: tag pills, engagement, guestbook ---------- */
 .projects-project-tags { flex-direction:column; align-items:flex-start; gap:10px; margin-top:26px; }
 .projects-project-tags i { width:auto; min-width:0; border:1px solid rgba(244,239,231,.2); border-radius:999px; padding:9px 18px; background:rgba(255,255,255,.035); color:var(--ivory); font-size:13px; line-height:1.25; }
 .projects-engagement { display:grid; gap:10px; margin-top:26px; }
@@ -2495,21 +2495,6 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
 .projects-engagement-pill { display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(244,239,231,.18); border-radius:999px; padding:8px 14px; background:rgba(255,255,255,.03); color:var(--ivory); font-size:13px; line-height:1; }
 .projects-engagement-pill.is-accent { border-color:rgba(199,154,63,.6); color:var(--gold-light); }
 .projects-engagement-pill svg { width:15px; height:15px; flex:0 0 auto; }
-
-.projects-deck { position:relative; margin:0 0 10px; padding:clamp(24px,4vw,54px) clamp(14px,3vw,40px); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden; background:
-  radial-gradient(120% 90% at 50% 0%, rgba(118,14,21,.5) 0%, rgba(58,8,12,.28) 42%, rgba(10,7,7,0) 74%),
-  linear-gradient(180deg, rgba(21,15,15,.9), rgba(10,7,7,.9)); }
-.projects-deck::before { content:""; position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(to right, rgba(244,239,231,.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,239,231,.07) 1px, transparent 1px); background-size:52px 52px; mask-image:radial-gradient(ellipse 80% 70% at 50% 10%, #000 30%, transparent 90%); -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 10%, #000 30%, transparent 90%); }
-.projects-deck-card { position:relative; display:block; max-width:560px; margin:0 auto; border:1px solid rgba(244,239,231,.22); border-radius:16px; overflow:hidden; background:linear-gradient(165deg, #1d1414 0%, #0d0808 100%); box-shadow:0 34px 90px rgba(0,0,0,.6); }
-.projects-deck-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 18px; color:var(--muted); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; }
-.projects-deck-body { display:grid; justify-items:center; gap:12px; padding:clamp(24px,5vw,50px) 18px clamp(28px,5vw,52px); text-align:center; }
-.projects-deck-logo { color:var(--gold-light); font-size:12px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; }
-.projects-deck-title { color:var(--ivory); font-family:Georgia,"Times New Roman",serif; font-size:clamp(28px,6.4vw,50px); font-weight:400; line-height:1.05; letter-spacing:-.01em; }
-.projects-deck-sub { color:var(--muted); font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; }
-.projects-deck-toolbar { display:flex; align-items:center; gap:10px; padding:11px 14px; background:var(--ivory); color:#453c37; font-size:10px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; overflow:hidden; }
-.projects-deck-toolbar span { flex:0 0 auto; }
-.projects-deck-toolbar i { flex:1 1 12px; min-width:8px; height:1px; background:rgba(69,60,55,.22); }
-.projects-deck-toolbar .is-num { color:#7b7069; }
 
 .projects-guestbook { margin:10px 0 46px; padding-top:clamp(26px,4vw,44px); border-top:1px solid var(--line-soft); }
 .projects-guestbook-head h2 { font-size:clamp(26px,5.4vw,46px); line-height:1.05; letter-spacing:-.01em; }
@@ -2530,18 +2515,8 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
 .projects-guestbook-submit:disabled { opacity:.45; cursor:not-allowed; }
 .projects-guestbook-sent { color:var(--muted); font-size:13px; }
 .projects-guestbook-sent a { color:var(--gold-light); text-decoration:underline; }
-@media(max-width:700px) {
-  .projects-deck-toolbar .is-mid { display:none; }
-  .projects-deck-toolbar { gap:8px; }
-  .projects-deck { margin-bottom:6px; }
-}
 html[dir="rtl"] .projects-project-tags, html[dir="rtl"] .projects-engagement-pills { align-items:flex-end; }
 html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
-@media(max-width:520px) {
-  .projects-deck-toolbar { gap:7px; padding:10px 12px; font-size:9px; letter-spacing:.03em; }
-  .projects-deck-toolbar span:nth-child(2) { display:none; }
-}
-@media(max-width:520px) { .projects-deck-toolbar .is-dots { display:none; } }
 .projects-engagement-pill { cursor:pointer; font:inherit; font-size:13px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
 .projects-engagement-pill.is-liked { background:rgba(199,154,63,.16); }
 .projects-engagement-pill:disabled { opacity:.7; cursor:default; }

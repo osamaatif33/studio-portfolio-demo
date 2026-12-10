@@ -393,32 +393,6 @@ function ProjectEngagement({ slug, isArabic }) {
   </div>;
 }
 
-function ProjectDeck({ project, title, year, isArabic }) {
-  const toolbar = isArabic
-    ? ["\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629", "\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a", "\u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062a\u064a\u062c\u064a\u0629", "\u0627\u0644\u0623\u0644\u0648\u0627\u0646", "\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"]
-    : ["Overview", "Table of Contents", "Brand Strategy", "Colour", "Applications"];
-  return <section className="projects-deck" aria-label={isArabic ? "\u063a\u0644\u0627\u0641 \u062f\u0644\u064a\u0644 \u0627\u0644\u0647\u0648\u064a\u0629" : "Brand guidelines preview"}>
-    <figure className="projects-deck-card">
-      <div className="projects-deck-top"><span dir="auto">{title}</span><span dir="ltr">Version {year || "2026"}</span></div>
-      <div className="projects-deck-body">
-        <span className="projects-deck-logo" dir="auto">{project.client || title}</span>
-        <strong className="projects-deck-title">{isArabic ? "\u062f\u0644\u064a\u0644 \u0627\u0644\u0647\u0648\u064a\u0629" : "Brand Guidelines"}</strong>
-        <span className="projects-deck-sub">{isArabic ? `\u0646\u0638\u0627\u0645 \u0627\u0644\u0647\u0648\u064a\u0629 \u00b7 ${year || "2026"}` : `Identity system \u00b7 ${year || "2026"}`}</span>
-      </div>
-      <div className="projects-deck-toolbar" aria-hidden="true">
-        <span>{isArabic ? "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629" : "Overview"}</span>
-        <span>{isArabic ? "\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a" : "Table of Contents"}</span>
-        <i />
-        <span className="is-num is-dots">…</span>
-        <i />
-        <span className="is-num" dir="ltr">Version 1.1</span>
-        <i />
-        <span className="is-num" dir="ltr">03</span>
-      </div>
-    </figure>
-  </section>;
-}
-
 function ProjectGuestbook({ projectSlug, projectTitle, isArabic }) {
   const [name, setName] = useState("");
   const [org, setOrg] = useState("");
@@ -517,7 +491,6 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
       <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
       </header>
     </div>
-    <ProjectDeck project={project} title={title} year={project.year} isArabic={isArabic} />
     <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
     <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
