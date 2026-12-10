@@ -147,12 +147,16 @@ function ProjectImageLightbox({ images, index, onClose, language }) {
   }, [images.length, onClose]);
   const previous = () => setActive((n) => (n - 1 + images.length) % images.length);
   const next = () => setActive((n) => (n + 1) % images.length);
-  return <div className="projects-lightbox" role="dialog" aria-modal="true" aria-label={language === "ar" ? "عارض الصور" : "Image gallery"} onClick={onClose} onPointerDown={(e) => { startX.current = e.clientX; }} onPointerUp={(e) => { if (startX.current !== null && Math.abs(e.clientX - startX.current) > 50) (e.clientX < startX.current ? next : previous)(); startX.current = null; }}>
+  const viewer = <div className="projects-lightbox" role="dialog" aria-modal="true" aria-label={language === "ar" ? "عارض الصور" : "Image gallery"} onClick={onClose} onPointerDown={(e) => { startX.current = e.clientX; }} onPointerUp={(e) => { if (startX.current !== null && Math.abs(e.clientX - startX.current) > 50) (e.clientX < startX.current ? next : previous)(); startX.current = null; }}>
     <button className="projects-lightbox-close" type="button" aria-label={language === "ar" ? "إغلاق" : "Close"} onClick={onClose}>×</button>
     <button className="projects-lightbox-arrow is-prev" type="button" aria-label={language === "ar" ? "الصورة السابقة" : "Previous image"} onClick={(e) => { e.stopPropagation(); previous(); }}>‹</button>
     <figure onClick={(e) => e.stopPropagation()}><img src={asset(images[active].src)} alt={images[active].caption || ""} /><figcaption>{images[active].caption || `${active + 1}`}<span dir="ltr">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></figcaption></figure>
     <button className="projects-lightbox-arrow is-next" type="button" aria-label={language === "ar" ? "الصورة التالية" : "Next image"} onClick={(e) => { e.stopPropagation(); next(); }}>›</button>
   </div>;
+  // Portal to the document root: the project overlay animates a transform with
+  // fill mode both, so it stays a containing block for fixed children and the
+  // viewer would otherwise be positioned against the scrolling overlay.
+  return typeof document === "undefined" ? null : createPortal(viewer, document.body);
 }
 
 function ProjectContentCarousel({ images, language, onImageOpen }) {
