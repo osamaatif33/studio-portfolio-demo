@@ -2526,3 +2526,12 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
 @media(max-width:620px) {
   .brand-name small { font-size:7px; letter-spacing:0.12em; line-height:1.35; }
 }
+.projects-project-story.is-merged { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); }
+@media(max-width:700px) { .projects-project-story.is-merged { grid-template-columns:1fr; } }
+@media(max-width:700px) {
+  .projects-overlay-bar button { min-height:44px; display:inline-flex; align-items:center; }
+  .projects-overlay-bar { padding-block:2px; }
+}
+@media(max-width:700px) {
+  .contact-tile span { font-size:15.5px; overflow-wrap:anywhere; }
+}

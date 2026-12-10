@@ -478,6 +478,12 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
+  // "The project" repeated the first line of "The brand" word for word on most
+  // projects, so it is dropped unless the subtitle says something new.
+  const storyWords = (text) => new Set((text || "").toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean));
+  const subtitleWords = storyWords(project.subtitle);
+  const overviewWords = storyWords(project.overview[0]);
+  const repeatsSubtitle = subtitleWords.size > 0 && [...subtitleWords].every((word) => overviewWords.has(word));
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const openLightbox = useCallback((index) => setLightboxIndex(index), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -491,7 +497,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
       <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
       </header>
     </div>
-    <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
+    <section className={`projects-project-story${repeatsSubtitle ? " is-merged" : ""}`}><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article>{repeatsSubtitle ? null : <article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article>}<article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
     <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
     {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
