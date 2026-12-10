@@ -2541,3 +2541,4 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
   .projects-deck-toolbar { gap:7px; padding:10px 12px; font-size:9px; letter-spacing:.03em; }
   .projects-deck-toolbar span:nth-child(2) { display:none; }
 }
+@media(max-width:520px) { .projects-deck-toolbar .is-dots { display:none; } }

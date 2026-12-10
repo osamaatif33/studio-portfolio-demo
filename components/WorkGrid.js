@@ -319,10 +319,13 @@ function ProjectDeck({ project, title, year, isArabic }) {
         <span className="projects-deck-sub">{isArabic ? `\u0646\u0638\u0627\u0645 \u0627\u0644\u0647\u0648\u064a\u0629 \u00b7 ${year || "2026"}` : `Identity system \u00b7 ${year || "2026"}`}</span>
       </div>
       <div className="projects-deck-toolbar" aria-hidden="true">
-        {toolbar.map((item, index) => <span key={item} className={index > 1 ? "is-mid" : undefined}>{item}</span>)}
+        <span>{isArabic ? "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629" : "Overview"}</span>
+        <span>{isArabic ? "\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a" : "Table of Contents"}</span>
+        <i />
+        <span className="is-num is-dots">\u2026</span>
         <i />
         <span className="is-num" dir="ltr">Version 1.1</span>
-        <i className="is-short" />
+        <i />
         <span className="is-num" dir="ltr">03</span>
       </div>
     </figure>
