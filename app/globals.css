@@ -1509,9 +1509,17 @@ button {
   .about-grid,
   .contact-grid,
   .case-body {
-    grid-template-columns: 1fr;
+    /* minmax(0,1fr), not 1fr: a plain 1fr column cannot shrink below its
+       content's min-content width, so one long row (the contact tiles, the
+       socials strip) pushed the whole document wider than the screen. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
+  .contact-tile,
+  .contact-tiles,
+  .socials,
+  .about-side,
+  .reveal { min-width: 0; }
   .portrait-wrap {
     max-width: 420px;
   }
@@ -2472,3 +2480,8 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
    overlaps a full-bleed strip: drop the negative offset that used to tuck it
    under the strip, or it would cover the gallery caption. */
 .projects-project-hero .projects-project-heading { margin-top:0; }
+
+/* The contact tile prints a long email address as one unbreakable word, which
+   at 320px was wider than the tile and pushed the section (and the document)
+   past the viewport. Let it wrap instead of spilling. */
+.contact-tile span { overflow-wrap: anywhere; }
