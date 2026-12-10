@@ -106,7 +106,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
           return (
             <article className="projects-category-card" key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" /></div>
+                <div className={`projects-category-image${project.cardWide ? " is-wide" : ""}`}><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={project.cardFocus ? { objectPosition: project.cardFocus } : undefined} /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
                 <p>{localized?.subtitle || project.subtitle}</p>
               </button>
@@ -498,7 +498,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
       </header>
     </div>
     <section className={`projects-project-story${repeatsSubtitle ? " is-merged" : ""}`}><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article>{repeatsSubtitle ? null : <article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article>}<article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
-    <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
+    <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div></dl>
     <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
     {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
     <ProjectGuestbook projectSlug={project.slug} projectTitle={title} isArabic={isArabic} />

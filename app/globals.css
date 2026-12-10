@@ -2535,3 +2535,5 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
 @media(max-width:700px) {
   .contact-tile span { font-size:15.5px; overflow-wrap:anywhere; }
 }
+/* Wide banner cards keep the whole frame so a headline is not sliced in half. */
+.projects-category-image.is-wide { aspect-ratio:3/2; }
