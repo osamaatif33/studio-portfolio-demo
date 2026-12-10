@@ -10,7 +10,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Home() {
   const { language, t } = useLanguage();
-  const ribbon = [...site.clients, ...site.clients];
+  const logoMarkAssets = ["02", "04", "06", "07", "08", "09", "12", "13", "17", "18", "20", "22", "23", "26", "28", "29", "31", "34", "36", "37", "39"];
+  const ribbon = [...logoMarkAssets, ...logoMarkAssets];
 
   return (
     <>
@@ -97,27 +98,13 @@ export default function Home() {
               </h2>
             </Reveal>
           </div>
-          <div className="marquee" aria-hidden="true">
-            <div className="ribbon">
-              <div className="track">
-                {ribbon.map((c, i) => (
-                  <span key={`a-${i}`} className={`client-logo ${i % 2 ? "gold" : ""}`}>
-                    <span className="client-mark">{c.slice(0, 2)}</span>
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="ribbon alt">
-              <div className="track rev">
-                {ribbon.map((c, i) => (
-                  <span key={`b-${i}`} className={`client-logo ${i % 2 ? "" : "gold"}`}>
-                    <span className="client-mark">{c.slice(0, 2)}</span>
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div className="marquee logo-marquee" aria-label={language === "ar" ? "شعارات العلامات التجارية" : "Brand logo marquee"}>
+            <div className="ribbon"><div className="track">
+              {ribbon.map((id, i) => <span key={`a-${i}`} className="client-logo client-logo-image"><img src={asset(`/client-logos/marks/${id}.webp`)} alt="" loading="eager" /></span>)}
+            </div></div>
+            <div className="ribbon alt"><div className="track rev">
+              {ribbon.slice().reverse().map((id, i) => <span key={`b-${i}`} className="client-logo client-logo-image"><img src={asset(`/client-logos/marks/${id}.webp`)} alt="" loading="eager" /></span>)}
+            </div></div>
           </div>
           <div className="wrap">
             <p className="note" style={{ marginTop: 26 }}>

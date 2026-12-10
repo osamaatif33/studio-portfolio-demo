@@ -9,22 +9,25 @@ import { projectCopy } from "@/lib/translations";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const DISCIPLINES = [
-  {
-    category: "Branding",
-    title: "Branding",
-    arabic: "هوية بصرية",
-    tags: ["Identity", "Palette", "Applications"],
-    arabicTags: ["الهوية", "الألوان", "التطبيقات"],
-  },
+  { category: "Branding", title: "Branding", arabic: "هوية بصرية", tags: ["Identity", "Palette", "Applications"], arabicTags: ["الهوية", "الألوان", "التطبيقات"] },
+  { category: "Logo", title: "Logos", arabic: "الشعارات", tags: ["Logo systems", "Wordmarks", "Brand marks"], arabicTags: ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] },
 ];
+const logoBoards = [
+  ["01", "AGK Realestate"], ["03", "DUSK"], ["05", "Flooring Vision"], ["10", "Oreva"], ["11", "Liora"],
+  ["14", "K Codeing"], ["15", "Retan Decoration"], ["16", "Roselle"], ["19", "Vasilia"], ["21", "Oum El Habayeb"],
+  ["24", "asas Academy"], ["25", "El Hennawy Furniture"], ["27", "LyfeX Fitness"], ["30", "Al Azef Coffee"],
+  ["32", "Areen Store"], ["33", "InstaHost"], ["35", "My Order"], ["38", "Diggat El-Gawda"], ["40", "Omnia Zakhrey Rahbany"],
+].map(([id, name]) => ({ id, name, src: `/client-logos/boards/${id}.webp` }));
 const routeFor = (category) => `#c-${category.toLowerCase().replaceAll(" ", "-")}`;
 
-function CategoryOverlay({ discipline, language, onClose, onOpenProject, projectSlug, onBackToCategory }) {
+function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenCategory, projectSlug, onBackToCategory }) {
   const all = projects.filter((project) => project.real === true);
-  const list = all.filter((project) => project.category === discipline.category);
+  const isLogoSection = discipline.category === "Logo";
+  const list = isLogoSection ? [] : all.filter((project) => project.category === discipline.category);
   const isArabic = language === "ar";
   const title = isArabic ? discipline.arabic : discipline.title;
-  const countLabel = isArabic ? (list.length === 1 ? "مشروع واحد" : list.length === 2 ? "مشروعان" : "مشاريع") : `${list.length === 1 ? "PROJECT" : "PROJECTS"}`;
+  const count = isLogoSection ? logoBoards.length : list.length;
+  const countLabel = isArabic ? (count === 1 ? "مشروع واحد" : count === 2 ? "مشروعان" : "مشاريع") : `${count === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useLayoutEffect(() => {
     const scrollY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : window.scrollY;
@@ -68,17 +71,22 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
     <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="category-title" dir={isArabic ? "rtl" : "ltr"}>
       <div className="projects-overlay-bar">
         <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
-        <span dir="ltr">01 / 01</span>
+        <span dir="ltr">{isLogoSection ? "02 / 02" : "01 / 02"}</span>
       </div>
-      <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(list[0].image)}")` }}>
-        <div className="projects-category-count"><span dir="ltr">01</span><span><bdi dir="ltr">{list.length}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
+      <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(isLogoSection ? logoBoards[0].src : list[0].image)}")` }}>
+        <div className="projects-category-count"><span dir="ltr">{isLogoSection ? "02" : "01"}</span><span><bdi dir="ltr">{count}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
         <h2 id="category-title" dir="auto">{title}</h2>
         <div className="projects-deliverables">
           {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
         </div>
       </header>
-      <div className="projects-category-grid">
-        {list.map((project, index) => {
+      <div className={`projects-category-grid${isLogoSection ? " logo-board-grid" : ""}`}>
+        {isLogoSection ? logoBoards.map((board, index) => (
+          <article className="projects-category-card logo-board-card" key={board.id}>
+            <div className="projects-category-image"><img src={asset(board.src)} alt={`${board.name} logo and brand presentation`} loading="lazy" /></div>
+            <div className="projects-category-name"><h3 dir="auto">{board.name}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+          </article>
+        )) : list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
             <article className="projects-category-card" key={project.slug}>
@@ -90,8 +98,15 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, project
             </article>
           );
         })}
+        <article className="projects-category-card logo-entry-card">
+          <button className="projects-category-open" type="button" onClick={onOpenCategory} aria-label={isArabic ? "عرض قسم الشعارات" : "Open logo portfolio"}>
+            <div className="projects-category-image"><img src={asset(logoBoards[0].src)} alt="AGK Realestate logo presentation" loading="lazy" /></div>
+            <div className="projects-category-name"><h3>{isArabic ? "الشعارات" : "Logos"}</h3><span dir="ltr">{String(logoBoards.length).padStart(2, "0")}</span></div>
+            <p>{isArabic ? "أنظمة شعارات وعلامات مميزة." : "Marks and identity systems across selected brands."}</p>
+          </button>
+        </article>
       </div>
-      <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(list.length).padStart(2, "0")}</span></div>
+      <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(count).padStart(2, "0")}</span></div>
     </div>
   );
   if (typeof document === "undefined") return null;
@@ -314,7 +329,7 @@ export default function WorkGrid() {
   const { language } = useLanguage();
   const isArabic = language === "ar";
   const all = useMemo(() => projects.filter((project) => project.real === true), []);
-  const disciplines = useMemo(() => DISCIPLINES.filter((discipline) => all.some((project) => project.category === discipline.category)), [all]);
+  const disciplines = DISCIPLINES;
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState(false);
   const [projectSlug, setProjectSlug] = useState(null);
@@ -383,17 +398,19 @@ export default function WorkGrid() {
       </div>
       <div className="discipline-accordion" dir={isArabic ? "rtl" : "ltr"}>
         {disciplines.map((discipline, index) => {
-          const list = all.filter((project) => project.category === discipline.category);
+          const list = discipline.category === "Logo" ? [] : all.filter((project) => project.category === discipline.category);
+          const itemCount = discipline.category === "Logo" ? logoBoards.length : list.length;
+          const cover = discipline.category === "Logo" ? logoBoards[0].src : list[0].image;
           const expanded = active === index;
           return (
             <button className={`discipline-tile${expanded ? " is-active" : ""}`} key={discipline.category} type="button"
               onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => openCategory(index)}
-              style={{ "--discipline-cover": `url("${asset(list[0].image)}")` }}
-              aria-label={`${String(index + 1).padStart(2, "0")} ${isArabic ? discipline.arabic : discipline.title}, ${list.length} ${isArabic ? "مشاريع" : (list.length === 1 ? "project" : "projects")}`}>
+              style={{ "--discipline-cover": `url("${asset(cover)}")` }}
+              aria-label={`${String(index + 1).padStart(2, "0")} ${isArabic ? discipline.arabic : discipline.title}, ${itemCount} ${isArabic ? "مشاريع" : (itemCount === 1 ? "project" : "projects")}`}>
               <span className="discipline-id" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
               <span className="discipline-vertical" dir="auto">{isArabic ? discipline.arabic : discipline.title}</span>
               {expanded && <span className="discipline-details">
-                <span className="discipline-count" dir="ltr">01 / 01 · {list.length} {isArabic ? (list.length === 1 ? "مشروع" : "مشاريع") : (list.length === 1 ? "project" : "projects")}</span>
+                <span className="discipline-count" dir="ltr">{String(index + 1).padStart(2, "0")} / 02 · {itemCount} {isArabic ? (itemCount === 1 ? "مشروع" : "مشاريع") : (itemCount === 1 ? "project" : "projects")}</span>
                 <strong dir="auto">{isArabic ? discipline.arabic : discipline.title}</strong>
                 <span className="discipline-tags">{(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <i key={tag}>{tag}</i>)}</span>
               </span>}
@@ -402,7 +419,7 @@ export default function WorkGrid() {
           );
         })}
       </div>
-      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} projectSlug={projectSlug} onBackToCategory={backToCategory} />}
+      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={() => openCategory(1)} projectSlug={projectSlug} onBackToCategory={backToCategory} />}
     </section>
   );
 }
