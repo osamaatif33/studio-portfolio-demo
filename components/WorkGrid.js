@@ -100,6 +100,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
           <article className="projects-category-card logo-board-card" key={board.id}>
             <div className="projects-category-image"><img src={asset(board.src)} alt={`${board.name} logo and brand presentation`} loading="lazy" /></div>
             <div className="projects-category-name"><h3 dir="auto">{board.name}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+            <ProjectEngagement slug={`logo-${board.id}`} isArabic={isArabic} compact lazy />
           </article>
         )) : list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
@@ -368,30 +369,51 @@ function writeCounterCache(cacheKey, patch) {
   } catch (error) {}
 }
 
-function ProjectEngagement({ slug, isArabic }) {
+function ProjectEngagement({ slug, isArabic, compact = false, lazy = false }) {
   const [views, setViews] = useState(null);
   const [likes, setLikes] = useState(null);
   const [liked, setLiked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [visible, setVisible] = useState(!lazy);
+  const rootRef = useRef(null);
   const likeStoreKey = `karim_liked_${slug}_v1`;
   const viewStoreKey = `karim_viewed_${slug}_v1`;
   const cacheKey = `karim_counts_${slug}_v1`;
+  // Lazy counters (the logo boards) only talk to the network once they are on
+  // screen, so a grid of nineteen does not fire fifty-odd requests at load.
   useEffect(() => {
-    let alive = true;
-    setViews(null);
-    setLikes(null);
-    setLiked(false);
-    // Paint the last known numbers before anything touches the network, so a
-    // slow or failing counter never turns a seen number back into a dash.
+    if (!lazy || visible) return undefined;
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [lazy, visible]);
+  // Paint the last known numbers before anything touches the network, so a slow
+  // or failing counter never turns a seen number back into a dash.
+  useEffect(() => {
     const cached = readCounterCache(cacheKey);
-    const cachedViews = typeof cached?.views === "number" ? cached.views : null;
-    const cachedLikes = typeof cached?.likes === "number" ? cached.likes : null;
-    if (cachedViews !== null) setViews(cachedViews);
-    if (cachedLikes !== null) setLikes(cachedLikes);
+    if (typeof cached?.views === "number") setViews(cached.views);
+    if (typeof cached?.likes === "number") setLikes(cached.likes);
     let storedLike = false;
     try { storedLike = localStorage.getItem(likeStoreKey) === "1"; } catch (error) {}
     setLiked(storedLike);
+  }, [cacheKey, likeStoreKey]);
+  useEffect(() => {
+    if (!visible) return undefined;
+    let alive = true;
     (async () => {
+      const cached = readCounterCache(cacheKey);
+      const cachedViews = typeof cached?.views === "number" ? cached.views : null;
+      const cachedLikes = typeof cached?.likes === "number" ? cached.likes : null;
       let alreadyCounted = false;
       try { alreadyCounted = sessionStorage.getItem(viewStoreKey) === "1"; } catch (error) {}
       const freshViews = alreadyCounted ? await counterRead(`${slug}-views`) : await counterHit(`${slug}-views`);
@@ -414,7 +436,7 @@ function ProjectEngagement({ slug, isArabic }) {
       writeCounterCache(cacheKey, { views: nextViews, likes: nextLikes });
     })();
     return () => { alive = false; };
-  }, [slug, cacheKey, likeStoreKey, viewStoreKey]);
+  }, [slug, cacheKey, viewStoreKey, visible]);
   const toggleLike = async () => {
     if (busy) return;
     setBusy(true);
@@ -434,8 +456,8 @@ function ProjectEngagement({ slug, isArabic }) {
     setBusy(false);
   };
   const figure = (value) => (typeof value === "number" ? value.toLocaleString("en-US") : "\u2014");
-  return <div className="projects-engagement">
-    <small>{isArabic ? "\u0627\u0644\u062a\u0641\u0627\u0639\u0644" : "Engagement"}</small>
+  return <div className={`projects-engagement${compact ? " is-compact" : ""}`} ref={rootRef}>
+    {compact ? null : <small>{isArabic ? "\u0627\u0644\u062a\u0641\u0627\u0639\u0644" : "Engagement"}</small>}
     <div className="projects-engagement-pills">
       <span className="projects-engagement-pill" title={isArabic ? "\u0627\u0644\u0645\u0634\u0627\u0647\u062f\u0627\u062a" : "Views"} aria-label={`${figure(views)} ${isArabic ? "\u0645\u0634\u0627\u0647\u062f\u0629" : "views"}`}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -546,6 +568,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const overlayRef = useRef(null);
   useLayoutEffect(() => { overlayRef.current?.scrollTo({ top: 0, left: 0, behavior: "instant" }); }, [projectSlug]);
   const isArabic = language === "ar";
+  const isLogos = project.slug === "logos";
   return <div ref={overlayRef} className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
     <div className="projects-project-hero">
@@ -555,7 +578,17 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     </div>
     <section className={`projects-project-story${repeatsSubtitle ? " is-merged" : ""}`}><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article>{repeatsSubtitle ? null : <article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article>}<article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div></dl>
-    <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
+    <div className={`projects-project-strip${isLogos ? " is-boards" : ""}`}>{images.map((image, index) => {
+      const boardId = (image.src.match(/boards\/([A-Za-z0-9_-]+)\./) || [])[1];
+      const img = <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />;
+      if (!isLogos) return img;
+      // Every logo board carries its own pair on the Logos page.
+      return <figure className="projects-strip-board" key={`${image.src}-${index}`}>
+        {img}
+        {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+        <ProjectEngagement slug={`logo-${boardId || index + 1}`} isArabic={isArabic} compact lazy />
+      </figure>;
+    })}</div>
     {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
     <ProjectGuestbook projectSlug={project.slug} projectTitle={title} isArabic={isArabic} />
     <div className="projects-project-pagination">
