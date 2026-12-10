@@ -104,9 +104,9 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
         )) : list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
-            <article className={`projects-category-card${project.cardWide ? " is-wide" : ""}`} key={project.slug}>
+            <article className="projects-category-card" key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-                <div className={`projects-category-image${project.cardWide ? " is-wide" : ""}`}><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={project.cardFocus ? { objectPosition: project.cardFocus } : undefined} /></div>
+                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={project.cardFocus ? { objectPosition: project.cardFocus } : undefined} /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
                 <p>{localized?.subtitle || project.subtitle}</p>
               </button>
@@ -307,30 +307,65 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
   </section>;
 }
 const COUNTER_NAMESPACE = "karim-ezz-demo";
-const counterEndpoint = (key, action) => `https://abacus.jasoncameron.dev/${action}/${COUNTER_NAMESPACE}/${key}`;
-async function counterFetch(key, action) {
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      const response = await fetch(counterEndpoint(key, action), { cache: "no-store" });
-      if (response.status === 404) return { value: 0 };
-      if (!response.ok) throw new Error(`counter ${response.status}`);
-      const data = await response.json();
-      if (typeof data?.value !== "number") throw new Error("counter payload");
-      return { value: data.value };
-    } catch (error) {
-      if (attempt === 2) return { value: null };
-      await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 600 : 1600));
-    }
+// Two independent counter hosts. The first to answer wins; the second is only
+// tried when the first fails, times out or rate-limits us. mileshilliard keeps
+// no per-IP burst limit worth worrying about, while abacus caps at 30 requests
+// per 10 seconds per IP, which a shared mobile network can burn through with a
+// single visitor.
+const COUNTER_PROVIDERS = [
+  { name: "mileshilliard", url: (key, action) => `https://countapi.mileshilliard.com/api/v1/${action}/${COUNTER_NAMESPACE}-${key}` },
+  { name: "abacus", url: (key, action) => `https://abacus.jasoncameron.dev/${action}/${COUNTER_NAMESPACE}/${key}` },
+];
+const COUNTER_TIMEOUT = 7000;
+// One request at a time: a page load must never fire three at once at one host.
+let counterQueue = Promise.resolve();
+function enqueueCounter(task) {
+  const run = counterQueue.then(task, task);
+  counterQueue = run.then(() => {}, () => {});
+  return run;
+}
+async function counterOnce(url) {
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), COUNTER_TIMEOUT) : null;
+  try {
+    const response = await fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined });
+    if (response.status === 404) return { missing: true };
+    if (!response.ok) return null;
+    const data = await response.json();
+    const value = typeof data?.value === "number" ? data.value : Number(data?.value);
+    return Number.isFinite(value) ? { value } : null;
+  } catch (error) {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
-  return { value: null };
 }
-async function counterRead(key) {
-  const result = await counterFetch(key, "get");
-  return result.value;
+function counterFetch(key, action) {
+  return enqueueCounter(async () => {
+    let missing = false;
+    for (const provider of COUNTER_PROVIDERS) {
+      const result = await counterOnce(provider.url(key, action));
+      if (result && typeof result.value === "number") return result.value;
+      if (result && result.missing) missing = true;
+    }
+    return missing ? 0 : null;
+  });
 }
-async function counterHit(key) {
-  const result = await counterFetch(key, "hit");
-  return result.value;
+const counterRead = (key) => counterFetch(key, "get");
+const counterHit = (key) => counterFetch(key, "hit");
+function readCounterCache(cacheKey) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (error) {
+    return null;
+  }
+}
+function writeCounterCache(cacheKey, patch) {
+  try {
+    const current = readCounterCache(cacheKey) || {};
+    localStorage.setItem(cacheKey, JSON.stringify({ ...current, ...patch, at: Date.now() }));
+  } catch (error) {}
 }
 
 function ProjectEngagement({ slug, isArabic }) {
@@ -340,35 +375,56 @@ function ProjectEngagement({ slug, isArabic }) {
   const [busy, setBusy] = useState(false);
   const likeStoreKey = `karim_liked_${slug}_v1`;
   const viewStoreKey = `karim_viewed_${slug}_v1`;
+  const cacheKey = `karim_counts_${slug}_v1`;
   useEffect(() => {
     let alive = true;
     setViews(null);
     setLikes(null);
     setLiked(false);
+    // Paint the last known numbers before anything touches the network, so a
+    // slow or failing counter never turns a seen number back into a dash.
+    const cached = readCounterCache(cacheKey);
+    const cachedViews = typeof cached?.views === "number" ? cached.views : null;
+    const cachedLikes = typeof cached?.likes === "number" ? cached.likes : null;
+    if (cachedViews !== null) setViews(cachedViews);
+    if (cachedLikes !== null) setLikes(cachedLikes);
+    let storedLike = false;
+    try { storedLike = localStorage.getItem(likeStoreKey) === "1"; } catch (error) {}
+    setLiked(storedLike);
     (async () => {
       let alreadyCounted = false;
       try { alreadyCounted = sessionStorage.getItem(viewStoreKey) === "1"; } catch (error) {}
-      let storedLike = false;
-      try { storedLike = localStorage.getItem(likeStoreKey) === "1"; } catch (error) {}
-      const viewValue = alreadyCounted ? await counterRead(`${slug}-views`) : await counterHit(`${slug}-views`);
+      const freshViews = alreadyCounted ? await counterRead(`${slug}-views`) : await counterHit(`${slug}-views`);
+      if (!alive) return;
+      let nextViews = cachedViews;
+      if (freshViews !== null) {
+        nextViews = cachedViews !== null ? Math.max(freshViews, cachedViews) : freshViews;
+        setViews(nextViews);
+        if (!alreadyCounted) {
+          try { sessionStorage.setItem(viewStoreKey, "1"); } catch (error) {}
+        }
+      }
       const up = await counterRead(`${slug}-likes-up`);
+      if (!alive) return;
       const down = await counterRead(`${slug}-likes-down`);
       if (!alive) return;
-      if (!alreadyCounted && viewValue !== null) {
-        try { sessionStorage.setItem(viewStoreKey, "1"); } catch (error) {}
-      }
-      setViews(viewValue);
-      if (up !== null || down !== null) setLikes(Math.max(0, (up || 0) - (down || 0)));
-      setLiked(storedLike);
+      let nextLikes = cachedLikes;
+      if (up !== null || down !== null) nextLikes = Math.max(0, (up || 0) - (down || 0));
+      if (nextLikes !== null) setLikes(nextLikes);
+      writeCounterCache(cacheKey, { views: nextViews, likes: nextLikes });
     })();
     return () => { alive = false; };
-  }, [slug, likeStoreKey, viewStoreKey]);
+  }, [slug, cacheKey, likeStoreKey, viewStoreKey]);
   const toggleLike = async () => {
     if (busy) return;
     setBusy(true);
     const nextValue = await counterHit(`${slug}-${liked ? "likes-down" : "likes-up"}`);
     if (nextValue !== null) {
-      setLikes((current) => Math.max(0, (current || 0) + (liked ? -1 : 1)));
+      setLikes((current) => {
+        const next = Math.max(0, (current || 0) + (liked ? -1 : 1));
+        writeCounterCache(cacheKey, { likes: next });
+        return next;
+      });
       setLiked(!liked);
       try {
         if (liked) localStorage.removeItem(likeStoreKey);
