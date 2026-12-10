@@ -2537,3 +2537,8 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
 }
 /* Wide banner cards keep the whole frame so a headline is not sliced in half. */
 .projects-category-image.is-wide { aspect-ratio:3/2; }
+/* On the multi-column grid the wide card takes two tracks so it stays level with its row. */
+@media(min-width:901px) {
+ .projects-category-card.is-wide { grid-column:span 2; }
+ .projects-category-image.is-wide { aspect-ratio:1.6; }
+}

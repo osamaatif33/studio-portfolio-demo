@@ -104,7 +104,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
         )) : list.map((project, index) => {
           const localized = isArabic ? projectCopy[project.slug] : null;
           return (
-            <article className="projects-category-card" key={project.slug}>
+            <article className={`projects-category-card${project.cardWide ? " is-wide" : ""}`} key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
                 <div className={`projects-category-image${project.cardWide ? " is-wide" : ""}`}><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={project.cardFocus ? { objectPosition: project.cardFocus } : undefined} /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
