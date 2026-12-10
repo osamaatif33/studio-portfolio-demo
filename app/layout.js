@@ -19,7 +19,7 @@ const poppins = localFont({
 export const metadata = {
   title: "Karim Ezz — Branding Design & Art Director",
   description:
-    "Karim Ezz is a branding designer and art director working across brand identity, visual identity systems and social media creatives.",
+    "Karim Ezz is an art director and brand identity specialist working across branding, visual identity systems and social media creatives.",
   robots: { index: false, follow: false },
 };
 
