@@ -19,6 +19,21 @@ const logoBoards = [
   ["32", "Areen Store"], ["33", "InstaHost"], ["35", "My Order"], ["38", "Diggat El-Gawda"], ["40", "Omnia Zakhrey Rahbany"],
 ].map(([id, name]) => ({ id, name, src: `/client-logos/boards/${id}.webp` }));
 const routeFor = (category) => `#c-${category.toLowerCase().replaceAll(" ", "-")}`;
+// The Logos collection is presented as one project page so it uses the same
+// layout and gallery component as a Branding project.
+const logosCollection = (isArabic) => ({
+  slug: "logos",
+  title: isArabic ? "الشعارات" : "Logos",
+  category: "Logo",
+  role: isArabic ? "أنظمة الشعارات" : "Logo systems",
+  subtitle: isArabic ? "أنظمة شعارات وعلامات لفظية ورموز." : "Logo systems, wordmarks and brand marks.",
+  overview: [isArabic ? `أنظمة شعارات وعلامات لفظية لعملاء من بينهم: ${logoBoards.map((board) => board.name).join("، ")}.` : `Logo systems and brand marks designed for clients including: ${logoBoards.map((board) => board.name).join(", ")}.`],
+  deliverables: isArabic ? ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] : ["Logo systems", "Wordmarks", "Brand marks"],
+  year: "2026",
+  image: logoBoards[0].src,
+  cardImage: logoBoards[0].src,
+  gallery: logoBoards.map((board) => ({ src: board.src, caption: board.name })),
+});
 
 function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenCategory, projectSlug, onBackToCategory }) {
   const all = projects.filter((project) => project.real === true);
@@ -149,7 +164,9 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
   const counterRef = useRef(null);
   const motionRef = useRef({ off: 0, velocity: 0, drag: null, visible: false, hovered: false });
   const count = images.length;
-  const repeatCount = Math.max(8, Math.ceil((typeof window === "undefined" ? 1600 : window.innerWidth * 2.4) / Math.max(1, Math.min(460, (typeof window === "undefined" ? 720 : window.innerHeight) * 0.5))) + 4);
+  const repeatCount = count > 12
+    ? Math.max(3, Math.ceil((typeof window === "undefined" ? 1600 : window.innerWidth * 2.4) / Math.max(1, count * 380)) + 2)
+    : Math.max(8, Math.ceil((typeof window === "undefined" ? 1600 : window.innerWidth * 2.4) / Math.max(1, Math.min(460, (typeof window === "undefined" ? 720 : window.innerHeight) * 0.5))) + 4);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -285,8 +302,8 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2, "0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
   </section>;
 }
-function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle }) {
-  const project = projects.find((item) => item.slug === projectSlug && item.real === true);
+function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle, projectOverride, boardPager }) {
+  const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true);
   if (!project) return null;
   const localized = language === "ar" ? projectCopy[project.slug] || {} : {};
   const title = localized.title || project.title;
@@ -299,8 +316,11 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
   const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_09.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
-  const leadImage = preferred ? { ...preferred, caption: title } : { src: project.image, caption: title };
+  const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
+  const pagerItems = boardPager && images.length > 1
+    ? [{ label: images[images.length - 1].caption, index: images.length - 1 }, { label: images[1].caption, index: 1 }]
+    : null;
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const openLightbox = useCallback((index) => setLightboxIndex(index), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -311,18 +331,31 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
     <div className="projects-project-hero">
       <div className="projects-project-strip">{images.map((image, index) => <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />)}</div>
-      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div></header>
+      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div></header>
     </div>
     <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div><div><dt>{isArabic ? "المخرجات" : "Deliverables"}</dt><dd>{deliverables.join(" · ")}</dd></div></dl>
     <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
     {lightboxIndex !== null && <ProjectImageLightbox images={images} index={lightboxIndex} onClose={closeLightbox} language={language} />}
     <div className="projects-project-pagination">
-      <Link href={`#p-${previousProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(previousProject.slug); }}><small>{isArabic ? "المشروع السابق" : "Previous project"}</small><strong dir="auto">{isArabic ? projectCopy[previousProject.slug]?.title || previousProject.title : previousProject.title}</strong><span aria-hidden="true">⟵</span></Link>
-      <Link href={`#p-${nextProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(nextProject.slug); }}><small>{isArabic ? "المشروع التالي" : "Next project"}</small><strong dir="auto">{isArabic ? projectCopy[nextProject.slug]?.title || nextProject.title : nextProject.title}</strong><span aria-hidden="true">⟶</span></Link>
+      {pagerItems ? pagerItems.map((item, position) => (
+        <button key={item.index} type="button" onClick={() => openLightbox(item.index)}>
+          <small>{position === 0 ? (isArabic ? "المشروع السابق" : "Previous project") : (isArabic ? "المشروع التالي" : "Next project")}</small>
+          <strong dir="auto">{item.label}</strong>
+          <span aria-hidden="true">{position === 0 ? "⟵" : "⟶"}</span>
+        </button>
+      )) : <>
+        <Link href={`#p-${previousProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(previousProject.slug); }}><small>{isArabic ? "المشروع السابق" : "Previous project"}</small><strong dir="auto">{isArabic ? projectCopy[previousProject.slug]?.title || previousProject.title : previousProject.title}</strong><span aria-hidden="true">⟵</span></Link>
+        <Link href={`#p-${nextProject.slug}`} onClick={(event) => { event.preventDefault(); onOpenProject(nextProject.slug); }}><small>{isArabic ? "المشروع التالي" : "Next project"}</small><strong dir="auto">{isArabic ? projectCopy[nextProject.slug]?.title || nextProject.title : nextProject.title}</strong><span aria-hidden="true">⟶</span></Link>
+      </>}
     </div>
     <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><button type="button" onClick={onBack}>{isArabic ? "العودة إلى التصنيف" : "Back to category"}</button></div>
   </div>;
+}
+
+function LogosPagePortal({ children }) {
+  if (typeof document === "undefined") return null;
+  return createPortal(children, document.body);
 }
 
 export default function WorkGrid() {
@@ -330,6 +363,7 @@ export default function WorkGrid() {
   const isArabic = language === "ar";
   const all = useMemo(() => projects.filter((project) => project.real === true), []);
   const disciplines = DISCIPLINES;
+  const logosPage = useMemo(() => logosCollection(isArabic), [isArabic]);
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState(false);
   const [projectSlug, setProjectSlug] = useState(null);
@@ -351,9 +385,12 @@ export default function WorkGrid() {
   useEffect(() => {
     const sync = () => {
       const hash = window.location.hash;
-      const project = hash.startsWith("#p-") ? all.find((item) => `#p-${item.slug}` === hash) : null;
-      const match = disciplines.find((item) => routeFor(item.category) === hash) || (project ? disciplines.find((item) => item.category === project.category) : null);
-      setProjectSlug(project?.slug || null);
+      const isLogos = hash === "#p-logos";
+      const project = hash.startsWith("#p-") && !isLogos ? all.find((item) => `#p-${item.slug}` === hash) : null;
+      const match = isLogos
+        ? disciplines.find((item) => item.category === "Logo")
+        : disciplines.find((item) => routeFor(item.category) === hash) || (project ? disciplines.find((item) => item.category === project.category) : null);
+      setProjectSlug(isLogos ? "logos" : project?.slug || null);
       setOpened(Boolean(match));
       if (match) setActive(disciplines.indexOf(match));
     };
@@ -374,6 +411,16 @@ export default function WorkGrid() {
       window.history.pushState({ ...window.history.state, projectsOverlay: true }, "", hash);
     }
     setProjectSlug(null);
+    setOpened(true);
+  };
+
+  const openLogos = () => {
+    window.__projectsHomeScrollY = window.scrollY;
+    setActive(disciplines.findIndex((item) => item.category === "Logo"));
+    if (window.location.hash !== "#p-logos") {
+      window.history.pushState({ ...window.history.state, projectsOverlay: true }, "", "#p-logos");
+    }
+    setProjectSlug("logos");
     setOpened(true);
   };
 
@@ -404,7 +451,7 @@ export default function WorkGrid() {
           const expanded = active === index;
           return (
             <button className={`discipline-tile${expanded ? " is-active" : ""}`} key={discipline.category} type="button"
-              onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => openCategory(index)}
+              onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => (discipline.category === "Logo" ? openLogos() : openCategory(index))}
               style={{ "--discipline-cover": `url("${asset(cover)}")` }}
               aria-label={`${String(index + 1).padStart(2, "0")} ${isArabic ? discipline.arabic : discipline.title}, ${itemCount} ${isArabic ? "مشاريع" : (itemCount === 1 ? "project" : "projects")}`}>
               <span className="discipline-id" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
@@ -419,7 +466,9 @@ export default function WorkGrid() {
           );
         })}
       </div>
-      {opened && disciplines[active] && <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={() => openCategory(1)} projectSlug={projectSlug} onBackToCategory={backToCategory} />}
+      {opened && disciplines[active] && (disciplines[active].category === "Logo"
+        ? <LogosPagePortal><ProjectOverlay projectOverride={logosPage} language={language} onBack={onClose} onOpenProject={openProject} categoryIndex={0} total={1} categoryTitle={logosPage.title} boardPager /></LogosPagePortal>
+        : <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={openLogos} projectSlug={projectSlug} onBackToCategory={backToCategory} />)}
     </section>
   );
 }
