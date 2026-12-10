@@ -2434,3 +2434,10 @@ html[dir="rtl"] .projects-project-heading > span { left:auto; right:0; padding:0
 .projects-project-pagination strong { min-width:0; overflow-wrap:break-word; }
 .projects-project-pagination button.is-prev { justify-self:start; }
 .projects-project-pagination button.is-next { justify-self:end; }
+
+/* Narrow phones: the ribbon bleed and the fixed menu panel were widening the
+   document to 373px at a 320px viewport, so the right edge got clipped.
+   overflow-x:clip stops the page laying out wider than the viewport without
+   creating a scroll container, so the sticky nav and the fixed overlays keep
+   working and the ribbons still run edge to edge. */
+html, body { overflow-x: clip; }
