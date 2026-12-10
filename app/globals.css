@@ -2542,3 +2542,6 @@ html[dir="rtl"] .projects-guestbook-counter { text-align:left; }
   .projects-deck-toolbar span:nth-child(2) { display:none; }
 }
 @media(max-width:520px) { .projects-deck-toolbar .is-dots { display:none; } }
+.projects-engagement-pill { cursor:pointer; font:inherit; font-size:13px; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+.projects-engagement-pill.is-liked { background:rgba(199,154,63,.16); }
+.projects-engagement-pill:disabled { opacity:.7; cursor:default; }

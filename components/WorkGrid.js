@@ -306,6 +306,90 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     <div className="projects-content-caption"><span ref={counterRef} dir="ltr">01 / {String(count).padStart(2, "0")}</span><span>{language === "ar" ? "اسحب ↔" : "Drag ↔"}</span></div>
   </section>;
 }
+const COUNTER_NAMESPACE = "karim-ezz-demo";
+const counterEndpoint = (key, action) => `https://abacus.jasoncameron.dev/${action}/${COUNTER_NAMESPACE}/${key}`;
+async function counterRead(key) {
+  try {
+    const response = await fetch(counterEndpoint(key, "get"), { cache: "no-store" });
+    if (response.status === 404) return 0;
+    if (!response.ok) return null;
+    const data = await response.json();
+    return typeof data?.value === "number" ? data.value : null;
+  } catch (error) {
+    return null;
+  }
+}
+async function counterHit(key) {
+  try {
+    const response = await fetch(counterEndpoint(key, "hit"), { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return typeof data?.value === "number" ? data.value : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function ProjectEngagement({ slug, isArabic }) {
+  const [views, setViews] = useState(null);
+  const [likes, setLikes] = useState(null);
+  const [liked, setLiked] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const likeStoreKey = `karim_liked_${slug}_v1`;
+  const viewStoreKey = `karim_viewed_${slug}_v1`;
+  useEffect(() => {
+    let alive = true;
+    setViews(null);
+    setLikes(null);
+    setLiked(false);
+    (async () => {
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(viewStoreKey) === "1"; } catch (error) {}
+      let storedLike = false;
+      try { storedLike = localStorage.getItem(likeStoreKey) === "1"; } catch (error) {}
+      const viewValue = alreadyCounted ? await counterRead(`${slug}-views`) : await counterHit(`${slug}-views`);
+      const up = await counterRead(`${slug}-likes-up`);
+      const down = await counterRead(`${slug}-likes-down`);
+      if (!alive) return;
+      if (!alreadyCounted && viewValue !== null) {
+        try { sessionStorage.setItem(viewStoreKey, "1"); } catch (error) {}
+      }
+      setViews(viewValue);
+      if (up !== null || down !== null) setLikes(Math.max(0, (up || 0) - (down || 0)));
+      setLiked(storedLike);
+    })();
+    return () => { alive = false; };
+  }, [slug, likeStoreKey, viewStoreKey]);
+  const toggleLike = async () => {
+    if (busy) return;
+    setBusy(true);
+    const nextValue = await counterHit(`${slug}-${liked ? "likes-down" : "likes-up"}`);
+    if (nextValue !== null) {
+      setLikes((current) => Math.max(0, (current || 0) + (liked ? -1 : 1)));
+      setLiked(!liked);
+      try {
+        if (liked) localStorage.removeItem(likeStoreKey);
+        else localStorage.setItem(likeStoreKey, "1");
+      } catch (error) {}
+    }
+    setBusy(false);
+  };
+  const figure = (value) => (typeof value === "number" ? value.toLocaleString("en-US") : "\u2014");
+  return <div className="projects-engagement">
+    <small>{isArabic ? "\u0627\u0644\u062a\u0641\u0627\u0639\u0644" : "Engagement"}</small>
+    <div className="projects-engagement-pills">
+      <span className="projects-engagement-pill" title={isArabic ? "\u0627\u0644\u0645\u0634\u0627\u0647\u062f\u0627\u062a" : "Views"} aria-label={`${figure(views)} ${isArabic ? "\u0645\u0634\u0627\u0647\u062f\u0629" : "views"}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <bdi dir="ltr">{figure(views)}</bdi>
+      </span>
+      <button type="button" className={`projects-engagement-pill is-accent${liked ? " is-liked" : ""}`} onClick={toggleLike} aria-pressed={liked} disabled={busy} title={isArabic ? (liked ? "\u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u0625\u0639\u062c\u0627\u0628" : "\u0623\u0639\u062c\u0628\u0646\u064a") : (liked ? "Remove your like" : "Like this project")}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 5.7-8.5 11.2-8.5 11.2Z"/></svg>
+        <bdi dir="ltr">{figure(likes)}</bdi>
+      </button>
+    </div>
+  </div>;
+}
+
 function ProjectDeck({ project, title, year, isArabic }) {
   const toolbar = isArabic
     ? ["\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629", "\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a", "\u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062a\u064a\u062c\u064a\u0629", "\u0627\u0644\u0623\u0644\u0648\u0627\u0646", "\u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a"]
@@ -427,7 +511,8 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
     <div className="projects-project-hero">
       <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
-      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><div className="projects-engagement"><small>{isArabic ? "\u0627\u0644\u062a\u0641\u0627\u0639\u0644" : "Engagement"}</small><div className="projects-engagement-pills"><span className="projects-engagement-pill" title={isArabic ? "\u0644\u0627 \u062a\u0648\u062c\u062f \u0628\u064a\u0627\u0646\u0627\u062a \u0645\u0634\u0627\u0647\u062f\u0627\u062a \u0628\u0639\u062f" : "No view data yet"}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><bdi dir="ltr">{project.views || "\u2014"}</bdi></span><span className="projects-engagement-pill is-accent" title={isArabic ? "\u0644\u0627 \u062a\u0648\u062c\u062f \u0628\u064a\u0627\u0646\u0627\u062a \u0625\u0639\u062c\u0627\u0628\u0627\u062a \u0628\u0639\u062f" : "No save data yet"}><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 5.7-8.5 11.2-8.5 11.2Z"/></svg><bdi dir="ltr">{project.likes || "\u2014"}</bdi></span></div></div></header>
+      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
+      </header>
     </div>
     <ProjectDeck project={project} title={title} year={project.year} isArabic={isArabic} />
     <section className="projects-project-story"><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article><article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article><article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
