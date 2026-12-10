@@ -2467,3 +2467,8 @@ html[dir="rtl"] .projects-lightbox-close { right:auto; left:26px; }
   .projects-lightbox figcaption { font-size:11px; }
 }
 @media(prefers-reduced-motion:reduce) { .projects-lightbox * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+
+/* The moving gallery now sits above the project title, so the title no longer
+   overlaps a full-bleed strip: drop the negative offset that used to tuck it
+   under the strip, or it would cover the gallery caption. */
+.projects-project-hero .projects-project-heading { margin-top:0; }
