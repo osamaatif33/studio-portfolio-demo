@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { asset, site } from "@/lib/site";
 import { projects } from "@/lib/projects";
+import { posterProjects } from "@/lib/posters";
 import { projectCopy } from "@/lib/translations";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const DISCIPLINES = [
   { category: "Branding", title: "Branding", arabic: "هوية بصرية", tags: ["Identity", "Palette", "Applications"], arabicTags: ["الهوية", "الألوان", "التطبيقات"] },
   { category: "Logo", title: "Logos", arabic: "الشعارات", tags: ["Logo systems", "Wordmarks", "Brand marks"], arabicTags: ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] },
+  { category: "Social Media Posters", title: "Social Media Posters", arabic: "منشورات التواصل", tags: ["16 projects", "Brand campaigns"], arabicTags: ["١٦ مشروعًا", "حملات العلامات"] },
 ];
 const logoBoards = [
   ["01", "AGK Realestate"], ["03", "DUSK"], ["05", "Flooring Vision"], ["10", "Oreva"], ["11", "Liora"],
@@ -38,10 +40,14 @@ const logosCollection = (isArabic) => ({
 function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenCategory, projectSlug, onBackToCategory }) {
   const all = projects.filter((project) => project.real === true);
   const isLogoSection = discipline.category === "Logo";
-  const list = isLogoSection ? [] : all.filter((project) => project.category === discipline.category);
+  const isPosterSection = discipline.category === "Social Media Posters";
+  const list = isLogoSection ? [] : isPosterSection ? posterProjects : all.filter((project) => project.category === discipline.category);
   const isArabic = language === "ar";
   const title = isArabic ? discipline.arabic : discipline.title;
   const count = isLogoSection ? logoBoards.length : list.length;
+  const [posterFilter, setPosterFilter] = useState("all");
+  const displayList = isPosterSection ? list.filter((project) => posterFilter === "all" || (posterFilter === "multi" ? project.gallery.length > 1 : project.gallery.length === 1)) : list;
+  const projectCover = isLogoSection ? logoBoards[0].src : list[0]?.cardImage || list[0]?.image || logoBoards[0].src;
   const countLabel = isArabic ? (count === 1 ? "مشروع واحد" : count === 2 ? "مشروعان" : "مشاريع") : `${count === 1 ? "PROJECT" : "PROJECTS"}`;
 
   useLayoutEffect(() => {
@@ -86,47 +92,51 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
     <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="category-title" dir={isArabic ? "rtl" : "ltr"}>
       <div className="projects-overlay-bar">
         <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
-        <span dir="ltr">{isLogoSection ? "02 / 02" : "01 / 02"}</span>
+        <span dir="ltr">{isLogoSection ? "02 / 03" : "01 / 03"}</span>
       </div>
-      <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(isLogoSection ? logoBoards[0].src : list[0].image)}")` }}>
-        <div className="projects-category-count"><span dir="ltr">{isLogoSection ? "02" : "01"}</span><span><bdi dir="ltr">{count}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
+      <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(projectCover)}")` }}>
+        <div className="projects-category-count"><span dir="ltr">{isLogoSection ? "02" : "03"}</span><span><bdi dir="ltr">{count}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
         <h2 id="category-title" dir="auto">{title}</h2>
-        <div className="projects-deliverables">
+        {!isPosterSection && <div className="projects-deliverables">
           {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
-        </div>
+        </div>}
       </header>
       <div className={`projects-category-grid${isLogoSection ? " logo-board-grid" : ""}`}>
+        {isPosterSection && <div className="poster-filter-row" role="group" aria-label={isArabic ? "تصفية المشاريع" : "Filter projects"}>
+          {[{key:"all",label:isArabic?"الكل":"All posters"},{key:"multi",label:isArabic?"حملات متعددة":"Multi-post campaigns"},{key:"single",label:isArabic?"منشورات منفردة":"Single posts"}].map((item)=><button key={item.key} type="button" aria-pressed={posterFilter===item.key} onClick={()=>setPosterFilter(item.key)}>{item.label}</button>)}
+        </div>}
         {isLogoSection ? logoBoards.map((board, index) => (
           <article className="projects-category-card logo-board-card" key={board.id}>
             <div className="projects-category-image"><img src={asset(board.src)} alt={`${board.name} logo and brand presentation`} loading="lazy" /></div>
             <div className="projects-category-name"><h3 dir="auto">{board.name}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
             <ProjectEngagement slug={`logo-${board.id}`} isArabic={isArabic} compact lazy />
           </article>
-        )) : list.map((project, index) => {
-          const localized = isArabic ? projectCopy[project.slug] : null;
+        )) : displayList.map((project, index) => {
+          const localized = isArabic ? projectCopy[project.slug] || { title: project.posterTitleAr, subtitle: project.posterSubtitleAr } : null;
           return (
             <article className="projects-category-card" key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={project.cardFocus ? { objectPosition: project.cardFocus } : undefined} /></div>
+                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={{objectFit:"contain",background:"#151515"}} /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
                 <p>{localized?.subtitle || project.subtitle}</p>
               </button>
             </article>
           );
         })}
-        <article className="projects-category-card logo-entry-card">
+        {!isLogoSection && !displayList.length && <p className="poster-project-empty">{isArabic ? "لا توجد مشاريع في هذه الفئة." : "No projects in this filter."}</p>}
+        {!isPosterSection && <article className="projects-category-card logo-entry-card">
           <button className="projects-category-open" type="button" onClick={onOpenCategory} aria-label={isArabic ? "عرض قسم الشعارات" : "Open logo portfolio"}>
             <div className="projects-category-image"><img src={asset(logoBoards[0].src)} alt="AGK Realestate logo presentation" loading="lazy" /></div>
             <div className="projects-category-name"><h3>{isArabic ? "الشعارات" : "Logos"}</h3><span dir="ltr">{String(logoBoards.length).padStart(2, "0")}</span></div>
             <p>{isArabic ? "أنظمة شعارات وعلامات مميزة." : "Marks and identity systems across selected brands."}</p>
           </button>
-        </article>
+        </article>}
       </div>
       <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(count).padStart(2, "0")}</span></div>
     </div>
   );
   if (typeof document === "undefined") return null;
-  return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} onOpenProject={onOpenProject} categoryIndex={projects.filter((p) => p.real === true && p.category === discipline.category).findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
+  return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} onOpenProject={onOpenProject} categoryIndex={list.findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
 }
 
 function ProjectImageLightbox({ images, index, onClose, language }) {
@@ -541,14 +551,14 @@ function ProjectGuestbook({ projectSlug, projectTitle, isArabic }) {
 }
 
 function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle, projectOverride, pagerItems }) {
-  const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true);
+  const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true) || posterProjects.find((item) => item.slug === projectSlug);
   if (!project) return null;
-  const localized = language === "ar" ? projectCopy[project.slug] || {} : {};
+  const localized = language === "ar" ? (projectCopy[project.slug] || (project.posterTitleAr ? { title: project.posterTitleAr, subtitle: project.posterSubtitleAr } : {})) : {};
   const title = localized.title || project.title;
   const subtitle = localized.subtitle || project.subtitle;
   const overview = localized.overview || project.overview;
   const deliverables = localized.deliverables || project.deliverables;
-  const projectList = projects.filter((item) => item.real === true && item.category === project.category);
+  const projectList = project.category === "Social Media Posters" ? posterProjects : projects.filter((item) => item.real === true && item.category === project.category);
   const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
   const nextProject = projectList[(currentIndex + 1) % projectList.length];
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
@@ -571,7 +581,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const isLogos = project.slug === "logos";
   return <div ref={overlayRef} className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
-    <div className="projects-project-hero">
+    <div className={`projects-project-hero${project.category === "Social Media Posters" ? " is-poster-project" : ""}`}>
       <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
       <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
       </header>
@@ -640,7 +650,7 @@ export default function WorkGrid() {
     const sync = () => {
       const hash = window.location.hash;
       const isLogos = hash === "#p-logos";
-      const project = hash.startsWith("#p-") && !isLogos ? all.find((item) => `#p-${item.slug}` === hash) : null;
+      const project = hash.startsWith("#p-") && !isLogos ? all.find((item) => `#p-${item.slug}` === hash) || posterProjects.find((item) => `#p-${item.slug}` === hash) : null;
       const match = isLogos
         ? disciplines.find((item) => item.category === "Logo")
         : disciplines.find((item) => routeFor(item.category) === hash) || (project ? disciplines.find((item) => item.category === project.category) : null);
@@ -711,9 +721,9 @@ export default function WorkGrid() {
       </div>
       <div className="discipline-accordion" dir={isArabic ? "rtl" : "ltr"}>
         {disciplines.map((discipline, index) => {
-          const list = discipline.category === "Logo" ? [] : all.filter((project) => project.category === discipline.category);
+          const list = discipline.category === "Logo" ? [] : discipline.category === "Social Media Posters" ? posterProjects : all.filter((project) => project.category === discipline.category);
           const itemCount = discipline.category === "Logo" ? logoBoards.length : list.length;
-          const cover = discipline.category === "Logo" ? logoBoards[0].src : list[0].image;
+          const cover = discipline.category === "Logo" ? logoBoards[0].src : list[0]?.cardImage || list[0]?.image || logoBoards[0].src;
           const expanded = active === index;
           return (
             <button className={`discipline-tile${expanded ? " is-active" : ""}`} key={discipline.category} type="button"
@@ -723,7 +733,7 @@ export default function WorkGrid() {
               <span className="discipline-id" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
               <span className="discipline-vertical" dir="auto">{isArabic ? discipline.arabic : discipline.title}</span>
               {expanded && <span className="discipline-details">
-                <span className="discipline-count" dir="ltr">{String(index + 1).padStart(2, "0")} / 02 · {itemCount} {isArabic ? (itemCount === 1 ? "مشروع" : "مشاريع") : (itemCount === 1 ? "project" : "projects")}</span>
+                <span className="discipline-count" dir="ltr">{String(index + 1).padStart(2, "0")} / 03 · {itemCount} {isArabic ? (itemCount === 1 ? "مشروع" : "مشاريع") : (itemCount === 1 ? "project" : "projects")}</span>
                 <strong dir="auto">{isArabic ? discipline.arabic : discipline.title}</strong>
                 <span className="discipline-tags">{(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <i key={tag}>{tag}</i>)}</span>
               </span>}
