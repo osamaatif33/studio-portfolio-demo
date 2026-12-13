@@ -111,12 +111,20 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
             <div className="projects-category-name"><h3 dir="auto">{board.name}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
             <ProjectEngagement slug={`logo-${board.id}`} isArabic={isArabic} compact lazy />
           </article>
+        )) : isPosterSection ? displayList.map((project, index) => (
+          <article className="projects-category-card" key={project.slug}>
+            <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${project.title}, ${String(index + 1).padStart(2, "0")}`}>
+              <div className="projects-category-image"><img src={asset(project.cardImage)} alt={project.title} width={project.cardImageWidth} height={project.cardImageHeight} loading={index === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={{ objectFit: "contain", background: "#151515" }} /></div>
+              <div className="projects-category-name"><h3 dir="auto">{project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+              <p>{project.subtitle}</p>
+            </button>
+          </article>
         )) : displayList.map((project, index) => {
-          const localized = isArabic ? projectCopy[project.slug] || { title: project.posterTitleAr, subtitle: project.posterSubtitleAr } : null;
+          const localized = isArabic ? projectCopy[project.slug] || {} : null;
           return (
             <article className="projects-category-card" key={project.slug}>
               <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${localized?.title || project.title}, ${String(index + 1).padStart(2, "0")}`}>
-                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="eager" fetchPriority="high" style={{objectFit:"contain",background:"#151515"}} /></div>
+                <div className="projects-category-image"><img src={asset(project.cardImage || project.image)} alt={project.title} loading="lazy" decoding="async" style={{objectFit:"contain",background:"#151515"}} /></div>
                 <div className="projects-category-name"><h3 dir="auto">{localized?.title || project.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
                 <p>{localized?.subtitle || project.subtitle}</p>
               </button>
@@ -161,7 +169,7 @@ function ProjectImageLightbox({ images, index, onClose, language }) {
   const viewer = <div className="projects-lightbox" role="dialog" aria-modal="true" aria-label={language === "ar" ? "عارض الصور" : "Image gallery"} onClick={onClose} onPointerDown={(e) => { startX.current = e.clientX; }} onPointerUp={(e) => { if (startX.current !== null && Math.abs(e.clientX - startX.current) > 50) (e.clientX < startX.current ? next : previous)(); startX.current = null; }}>
     <button className="projects-lightbox-close" type="button" aria-label={language === "ar" ? "إغلاق" : "Close"} onClick={onClose}>×</button>
     <button className="projects-lightbox-arrow is-prev" type="button" aria-label={language === "ar" ? "الصورة السابقة" : "Previous image"} onClick={(e) => { e.stopPropagation(); previous(); }}>‹</button>
-    <figure onClick={(e) => e.stopPropagation()}><img src={asset(images[active].src)} alt={images[active].caption || ""} /><figcaption>{images[active].caption || `${active + 1}`}<span dir="ltr">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></figcaption></figure>
+    <figure onClick={(e) => e.stopPropagation()}><img src={asset(images[active].src)} alt={images[active].caption || ""} width={images[active].width} height={images[active].height} decoding="async" fetchPriority="high" /><figcaption>{images[active].caption || `${active + 1}`}<span dir="ltr">{String(active + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</span></figcaption></figure>
     <button className="projects-lightbox-arrow is-next" type="button" aria-label={language === "ar" ? "الصورة التالية" : "Next image"} onClick={(e) => { e.stopPropagation(); next(); }}>›</button>
   </div>;
   // Portal to the document root: the project overlay animates a transform with
@@ -202,7 +210,7 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
       track.style.height = `${height}px`;
       const originals = slides.slice(0, count).map((slide, index) => {
         const image = slide?.querySelector("img");
-        const ratio = image?.naturalWidth && image?.naturalHeight ? image.naturalWidth / image.naturalHeight : 0.8;
+        const ratio = image?.naturalWidth && image?.naturalHeight ? image.naturalWidth / image.naturalHeight : images[index]?.width && images[index]?.height ? images[index].width / images[index].height : 0.8;
         return { width: height * ratio, logical: index };
       });
       const period = originals.reduce((sum, item) => sum + item.width + 14, 0);
@@ -229,25 +237,50 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
       if (motion.visible && !motion.hovered && !motion.drag) motion.off += 26 * dt + motion.velocity * dt;
       motion.velocity *= Math.pow(0.05, dt);
       if (motion.visible && total > 0) {
-        let nearest = Infinity;
-        let active = 0;
+        const needed = new Set();
+        const positions = new Map();
         const center = width / 2;
         const origin = height * 1.9;
+        let nearest = Infinity;
+        let active = 0;
         for (const item of items) {
-          let x = ((item.base - motion.off) % total + total) % total - origin;
+          const x = ((item.base - motion.off) % total + total) % total - origin;
+          positions.set(item.slide, x);
           const centerDelta = x + item.width / 2 - center;
+          if (Math.abs(centerDelta) < nearest) { nearest = Math.abs(centerDelta); active = item.logical; }
+          if (x >= width || x + item.width <= 0) continue;
+          needed.add(item.slide);
+          item.slide.dataset.logicalIndex = String(item.logical);
+          item.slide.style.visibility = "visible";
           const normalized = Math.max(-1.3, Math.min(1.3, centerDelta / Math.max(1, center)));
           const distance = Math.abs(normalized);
-          if (Math.abs(centerDelta) < nearest) { nearest = Math.abs(centerDelta); active = item.logical; }
-          if (x > width + 10 || x + item.width < -10) {
-            item.slide.style.visibility = "hidden";
-            continue;
-          }
-          item.slide.style.visibility = "visible";
           const originX = normalized >= 0 ? "0%" : "100%";
           item.slide.style.transformOrigin = `${originX} 50%`;
           const depth = distance * distance * 80;
           item.slide.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-depth).toFixed(1)}px) rotateY(${(normalized * 22).toFixed(2)}deg) scaleY(${(1 + depth / 1100).toFixed(3)})`;
+        }
+        const next = new Set(needed);
+        const nextSlides = items
+          .filter(item => !needed.has(item.slide) && (positions.get(item.slide) ?? -Infinity) >= width)
+          .sort((a, b) => positions.get(a.slide) - positions.get(b.slide))
+          .slice(0, 1);
+        nextSlides.forEach(item => next.add(item.slide));
+        for (const item of items) {
+          const img = item.slide.querySelector("img");
+          const shouldLoad = next.has(item.slide);
+          item.slide.style.visibility = needed.has(item.slide) ? "visible" : "hidden";
+          if (!img) continue;
+          const isFirstVisible = needed.has(item.slide) && item.logical === active;
+          img.loading = isFirstVisible ? "eager" : "lazy";
+          img.fetchPriority = isFirstVisible ? "high" : "auto";
+          img.decoding = "async";
+          if (shouldLoad && !img.getAttribute("src")) {
+            img.setAttribute("src", img.dataset.src);
+            img.setAttribute("width", img.dataset.width);
+            img.setAttribute("height", img.dataset.height);
+          } else if (!shouldLoad && img.getAttribute("src")) {
+            img.removeAttribute("src");
+          }
         }
         if (active !== current) {
           current = active;
@@ -308,8 +341,9 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
         {Array.from({ length: count * repeatCount }, (_, index) => {
           const logicalIndex = index % count;
           const image = images[logicalIndex];
+          const first = index === 0;
           return <figure ref={(node) => { slidesRef.current[index] = node; }} className="projects-content-slide" key={`${image.src}-${index}`} aria-hidden={index >= count ? "true" : undefined}>
-            <img src={asset(image.src)} alt={image.caption || ""} draggable="false" loading="eager" fetchPriority={index < count * 2 ? "high" : "auto"} onClick={() => { if (!stageRef.current?.dataset.moved) onImageOpen(logicalIndex); }} />
+            <img data-src={asset(image.src)} data-width={image.width} data-height={image.height} alt={image.caption || ""} draggable="false" width={image.width} height={image.height} onClick={() => { if (!stageRef.current?.dataset.moved) onImageOpen(logicalIndex); }} />
           </figure>;
         })}
       </div>
@@ -564,7 +598,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
   const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_09.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
-  const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, caption: title };
+  const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, width: project.imageWidth, height: project.imageHeight, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
   // "The project" repeated the first line of "The brand" word for word on most
   // projects, so it is dropped unless the subtitle says something new.
@@ -590,7 +624,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     <dl className="projects-project-meta"><div><dt>{isArabic ? "الفئة" : "Category"}</dt><dd>{categoryTitle}</dd></div><div><dt>{isArabic ? "الدور" : "Role"}</dt><dd>{localized.role || project.role}</dd></div><div><dt>{isArabic ? "السنة" : "Year"}</dt><dd>{project.year}</dd></div></dl>
     <div className={`projects-project-strip${isLogos ? " is-boards" : ""}`}>{images.map((image, index) => {
       const boardId = (image.src.match(/boards\/([A-Za-z0-9_-]+)\./) || [])[1];
-      const img = <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} loading="eager" fetchPriority="high" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />;
+      const img = <img key={`${image.src}-${index}`} src={asset(image.src)} alt={image.caption || title} width={image.width} height={image.height} loading="lazy" decoding="async" fetchPriority="auto" onClick={() => openLightbox(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(index); } }} />;
       if (!isLogos) return img;
       // Every logo board carries its own pair on the Logos page.
       return <figure className="projects-strip-board" key={`${image.src}-${index}`}>

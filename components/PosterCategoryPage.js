@@ -50,8 +50,11 @@ export default function PosterCategoryPage() {
                 <img
                   src={asset(project.cardImage || project.image)}
                   alt={project.title}
-                  loading={index < 4 ? "eager" : "lazy"}
-                  fetchPriority={index < 2 ? "high" : "auto"}
+                  width={project.cardImageWidth || project.imageWidth}
+                  height={project.cardImageHeight || project.imageHeight}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={index === 0 ? "high" : "auto"}
                   style={{ objectFit: "contain", background: "#151515" }}
                 />
               </div>

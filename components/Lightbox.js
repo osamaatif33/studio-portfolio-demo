@@ -29,7 +29,7 @@ export default function Lightbox({ items, labels = {} }) {
   const viewer =
     index === null ? null : (
       <div className="lightbox" role="dialog" aria-modal="true" aria-label={labels.overview || "Artwork viewer"}>
-        <img src={asset(items[index].src)} alt={items[index].caption} />
+        <img src={asset(items[index].src)} alt={items[index].caption} width={items[index].width} height={items[index].height} decoding="async" fetchPriority="high" />
         <div className="lightbox-bar">
           <button type="button" onClick={() => setIndex(null)} aria-label={labels.close || "Close viewer"}>
             ✕
@@ -60,7 +60,7 @@ export default function Lightbox({ items, labels = {} }) {
         {items.map((g, i) => (
           <figure key={`${g.src}-${i}`}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`${labels.inspect || "Inspect artwork"}: ${g.caption}`}>
-              <img src={asset(g.src)} alt={g.caption} loading="lazy" />
+              <img src={asset(g.src)} alt={g.caption} width={g.width} height={g.height} loading="lazy" decoding="async" />
               <span className="inspect">{labels.inspect || "Inspect Artwork"}</span>
             </button>
             <figcaption>
