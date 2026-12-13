@@ -7,9 +7,9 @@ import { posterProjects } from "@/lib/posters";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const filters = [
-  { key: "all", en: "All posters", ar: "كل المنشورات" },
-  { key: "multi", en: "Multi-post campaigns", ar: "حملات متعددة المنشورات" },
-  { key: "single", en: "Single posts", ar: "منشورات منفردة" },
+  { key: "all", en: "All projects (7)", ar: "كل المشاريع (٧)" },
+  { key: "multi", en: "Multi-post campaigns (7)", ar: "حملات متعددة المنشورات (٧)" },
+  { key: "single", en: "Single posts (0)", ar: "منشورات منفردة (٠)" },
 ];
 
 export default function PosterCategoryPage() {
@@ -20,6 +20,7 @@ export default function PosterCategoryPage() {
     filter === "all" || (filter === "multi" ? project.gallery.length > 1 : project.gallery.length === 1)
   );
   const cover = asset(posterProjects[0].cardImage || posterProjects[0].image);
+  const filterCount = (key) => posterProjects.filter((project) => key === "all" || (key === "multi" ? project.gallery.length > 1 : project.gallery.length === 1)).length;
 
   return (
     <main className="poster-public-page projects-overlay" dir={isArabic ? "rtl" : "ltr"}>
@@ -38,7 +39,7 @@ export default function PosterCategoryPage() {
         <div className="poster-filter-row" role="group" aria-label={isArabic ? "تصفية المشاريع" : "Filter projects"}>
           {filters.map((item) => (
             <button key={item.key} type="button" aria-pressed={filter === item.key} onClick={() => setFilter(item.key)}>
-              {isArabic ? item.ar : item.en}
+              {isArabic ? item.ar : `${item.en.split(" (")[0]} (${filterCount(item.key)})`}
             </button>
           ))}
         </div>

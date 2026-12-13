@@ -103,7 +103,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
       </header>
       <div className={`projects-category-grid${isLogoSection ? " logo-board-grid" : ""}`}>
         {isPosterSection && <div className="poster-filter-row" role="group" aria-label={isArabic ? "تصفية المشاريع" : "Filter projects"}>
-          {[{key:"all",label:isArabic?"الكل":"All posters"},{key:"multi",label:isArabic?"حملات متعددة":"Multi-post campaigns"},{key:"single",label:isArabic?"منشورات منفردة":"Single posts"}].map((item)=><button key={item.key} type="button" aria-pressed={posterFilter===item.key} onClick={()=>setPosterFilter(item.key)}>{item.label}</button>)}
+          {[{key:"all",label:isArabic?"الكل":"All projects",count:list.length},{key:"multi",label:isArabic?"حملات متعددة":"Multi-post campaigns",count:list.filter(project=>project.gallery.length>1).length},{key:"single",label:isArabic?"منشورات منفردة":"Single posts",count:list.filter(project=>project.gallery.length===1).length}].map((item)=><button key={item.key} type="button" aria-pressed={posterFilter===item.key} onClick={()=>setPosterFilter(item.key)}>{item.label} ({item.count})</button>)}
         </div>}
         {isLogoSection ? logoBoards.map((board, index) => (
           <article className="projects-category-card logo-board-card" key={board.id}>
