@@ -12,6 +12,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 const DISCIPLINES = [
   { category: "Branding", title: "Branding", arabic: "هوية بصرية", tags: ["Identity", "Palette", "Applications"], arabicTags: ["الهوية", "الألوان", "التطبيقات"] },
   { category: "Logo", title: "Logos", arabic: "الشعارات", tags: ["Logo systems", "Wordmarks", "Brand marks"], arabicTags: ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] },
+  { category: "Company Profiles", title: "Company Profile & Printing", arabic: "ملفات الشركات والمطبوعات", tags: ["Company profiles", "Editorial layout", "Print production"], arabicTags: ["ملفات تعريفية", "تنسيق تحريري", "تجهيز للطباعة"] },
   { category: "Social Media Posters", title: "Social Media Posters", arabic: "منشورات التواصل", tags: ["16 projects", "Brand campaigns"], arabicTags: ["١٦ مشروعًا", "حملات العلامات"] },
 ];
 const logoBoards = [
@@ -37,7 +38,7 @@ const logosCollection = (isArabic) => ({
   gallery: logoBoards.map((board) => ({ src: board.src, caption: board.name })),
 });
 
-function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenCategory, projectSlug, onBackToCategory }) {
+function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenCategory, projectSlug, onBackToCategory, pagerItems }) {
   const all = projects.filter((project) => project.real === true);
   const isLogoSection = discipline.category === "Logo";
   const isPosterSection = discipline.category === "Social Media Posters";
@@ -92,10 +93,10 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
     <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="category-title" dir={isArabic ? "rtl" : "ltr"}>
       <div className="projects-overlay-bar">
         <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
-        <span dir="ltr">{isLogoSection ? "02 / 03" : "01 / 03"}</span>
+        <span dir="ltr">{String(DISCIPLINES.indexOf(discipline) + 1).padStart(2, "0")} / {String(DISCIPLINES.length).padStart(2, "0")}</span>
       </div>
       <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(projectCover)}")` }}>
-        <div className="projects-category-count"><span dir="ltr">{isLogoSection ? "02" : "03"}</span><span><bdi dir="ltr">{count}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
+        <div className="projects-category-count"><span dir="ltr">{String(DISCIPLINES.indexOf(discipline) + 1).padStart(2, "0")}</span><span><bdi dir="ltr">{count}</bdi> {countLabel.replace(/^\\d+\\s*/, "")}</span></div>
         <h2 id="category-title" dir="auto">{title}</h2>
         {!isPosterSection && <div className="projects-deliverables">
           {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
@@ -140,6 +141,13 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
           </button>
         </article>}
       </div>
+      {pagerItems?.length ? <div className="projects-project-pagination">{pagerItems.map((item) => (
+        <button key={item.position} type="button" className={`is-${item.position}`} onClick={item.onSelect}>
+          <small>{item.position === "prev" ? (isArabic ? "القسم السابق" : "Previous section") : (isArabic ? "القسم التالي" : "Next section")}</small>
+          <strong dir="auto">{item.label}</strong>
+          <span aria-hidden="true">{item.position === "prev" ? "⟵" : "⟶"}</span>
+        </button>
+      ))}</div> : null}
       <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(count).padStart(2, "0")}</span></div>
     </div>
   );
@@ -596,7 +604,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
   const nextProject = projectList[(currentIndex + 1) % projectList.length];
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
-  const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_09.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg" };
+  const logoFirst = { vasilia: "vasilia_01.jpg", dask: "dask_09.jpg", areen: "areen_04.jpg", "al-azef-coffee": "cafe-interior-cup.jpg", "k-codeing": "city-poster.jpg", "asas-academy": "asas-02.jpg", "diqqat-el-gawda": "diqqat-01.jpg", "agk-general-contracting": "agk-01.jpg" };
   const preferred = project.gallery.find((image) => image.src.endsWith(logoFirst[project.slug] || ""));
   const leadImage = preferred ? { ...preferred, caption: projectOverride ? preferred.caption : title } : { src: project.image, width: project.imageWidth, height: project.imageHeight, caption: title };
   const images = [leadImage, ...project.gallery.filter((image) => image !== preferred)];
@@ -617,7 +625,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
     <div className={`projects-project-hero${project.category === "Social Media Posters" ? " is-poster-project" : ""}`}>
       <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
-      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
+      <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? localized.role || "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
       </header>
     </div>
     <section className={`projects-project-story${repeatsSubtitle ? " is-merged" : ""}`}><article><h2>{isArabic ? "العلامة" : "The brand"}</h2><p>{overview[0]}</p></article>{repeatsSubtitle ? null : <article><h2>{isArabic ? "المشروع" : "The project"}</h2><p>{subtitle}</p></article>}<article><h2>{isArabic ? "ما قدمته" : "What I did"}</h2><p>{deliverables.join(" · ")}</p></article></section>
@@ -736,16 +744,21 @@ export default function WorkGrid() {
   };
 
   const openSection = (index) => (disciplines[index].category === "Logo" ? openLogos() : openCategory(index));
+  // Every section page carries the same previous/next section pair as the Logos page.
+  const pagerFor = (index) => {
+    const items = [];
+    if (index > 0) {
+      const previous = disciplines[index - 1];
+      items.push({ position: "prev", label: isArabic ? previous.arabic : previous.title, onSelect: () => openSection(index - 1) });
+    }
+    if (index >= 0 && index < disciplines.length - 1) {
+      const next = disciplines[index + 1];
+      items.push({ position: "next", label: isArabic ? next.arabic : next.title, onSelect: () => openSection(index + 1) });
+    }
+    return items;
+  };
   const logosIndex = disciplines.findIndex((item) => item.category === "Logo");
-  const sectionPager = [];
-  if (logosIndex > 0) {
-    const previous = disciplines[logosIndex - 1];
-    sectionPager.push({ position: "prev", label: isArabic ? previous.arabic : previous.title, onSelect: () => openSection(disciplines.indexOf(previous)) });
-  }
-  if (logosIndex >= 0 && logosIndex < disciplines.length - 1) {
-    const next = disciplines[logosIndex + 1];
-    sectionPager.push({ position: "next", label: isArabic ? next.arabic : next.title, onSelect: () => openSection(disciplines.indexOf(next)) });
-  }
+  const sectionPager = pagerFor(logosIndex);
 
   return (
     <section className="projects-entry" aria-label={isArabic ? "الأعمال حسب التخصص" : "Work by discipline"}>
@@ -767,7 +780,7 @@ export default function WorkGrid() {
               <span className="discipline-id" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
               <span className="discipline-vertical" dir="auto">{isArabic ? discipline.arabic : discipline.title}</span>
               {expanded && <span className="discipline-details">
-                <span className="discipline-count" dir="ltr">{String(index + 1).padStart(2, "0")} / 03 · {itemCount} {isArabic ? (itemCount === 1 ? "مشروع" : "مشاريع") : (itemCount === 1 ? "project" : "projects")}</span>
+                <span className="discipline-count" dir="ltr">{String(index + 1).padStart(2, "0")} / {String(disciplines.length).padStart(2, "0")} · {itemCount} {isArabic ? (itemCount === 1 ? "مشروع" : "مشاريع") : (itemCount === 1 ? "project" : "projects")}</span>
                 <strong dir="auto">{isArabic ? discipline.arabic : discipline.title}</strong>
                 <span className="discipline-tags">{(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <i key={tag}>{tag}</i>)}</span>
               </span>}
@@ -778,7 +791,7 @@ export default function WorkGrid() {
       </div>
       {opened && disciplines[active] && (disciplines[active].category === "Logo"
         ? <LogosPagePortal><ProjectOverlay projectOverride={logosPage} language={language} onBack={onClose} onOpenProject={openProject} categoryIndex={0} total={1} categoryTitle={logosPage.title} pagerItems={sectionPager} /></LogosPagePortal>
-        : <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={openLogos} projectSlug={projectSlug} onBackToCategory={backToCategory} />)}
+        : <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={openLogos} projectSlug={projectSlug} onBackToCategory={backToCategory} pagerItems={pagerFor(active)} />)}
     </section>
   );
 }
