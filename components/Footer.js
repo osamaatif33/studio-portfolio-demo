@@ -16,7 +16,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-meta">
         <span>
-          <b>KM Design</b> · {t.footer.role} · {languageCity(language, t)}
+          {t.footer.role} · {languageCity(language, t)}
         </span>
         <span className="note">{t.footer.preview}</span>
         <span>© {new Date().getFullYear()}</span>

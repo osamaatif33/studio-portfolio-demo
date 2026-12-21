@@ -139,7 +139,7 @@ export default function Home() {
             <div className="services-list">
               {site.services.map((s, i) => (
                 <Reveal key={s.n} delay={i * 70}>
-                  <a className="service-row" href="#contact">
+                  <a className="service-row" href={s.href || "#contact"}>
                     <span className="service-num">{s.n}</span>
                     <span className="service-body">
                       <h3>{t.services.items[i][0]}</h3>

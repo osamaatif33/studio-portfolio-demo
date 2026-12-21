@@ -35,7 +35,7 @@ const splashMarkup = `
       <div class="splash-box"><img src="${basePath}/logo-mark.png" alt="" /></div>
       <div class="splash-text">
         <strong>KARIM EZZ</strong>
-        <span>KM DESIGN &middot; BRANDING DESIGN &amp; ART DIRECTOR</span>
+        <span>BRANDING DESIGN &amp; ART DIRECTOR</span>
       </div>
     </div>
   </div>
