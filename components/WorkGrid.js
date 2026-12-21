@@ -133,7 +133,7 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
           );
         })}
         {!isLogoSection && !displayList.length && <p className="poster-project-empty">{isArabic ? "لا توجد مشاريع في هذه الفئة." : "No projects in this filter."}</p>}
-        {!isPosterSection && <article className="projects-category-card logo-entry-card">
+        {!isPosterSection && discipline.category !== "Company Profiles" && <article className="projects-category-card logo-entry-card">
           <button className="projects-category-open" type="button" onClick={onOpenCategory} aria-label={isArabic ? "عرض قسم الشعارات" : "Open logo portfolio"}>
             <div className="projects-category-image"><img src={asset(logoBoards[0].src)} alt="AGK Realestate logo presentation" loading="lazy" /></div>
             <div className="projects-category-name"><h3>{isArabic ? "الشعارات" : "Logos"}</h3><span dir="ltr">{String(logoBoards.length).padStart(2, "0")}</span></div>
@@ -214,7 +214,10 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     let items = [];
     const measure = () => {
       width = stage.clientWidth;
-      height = Math.min(window.innerHeight * (window.innerWidth <= 820 ? 0.3 : 0.5), window.innerWidth <= 820 ? Infinity : 460);
+      // On phones the viewport height changes while the URL bar collapses; sizing
+      // the stage from the width keeps the carousel from re-measuring (and jumping)
+      // in the middle of a scroll or a swipe.
+      height = window.innerWidth <= 820 ? Math.round(window.innerWidth * 0.66) : Math.min(window.innerHeight * 0.5, 460);
       track.style.height = `${height}px`;
       const originals = slides.slice(0, count).map((slide, index) => {
         const image = slide?.querySelector("img");
@@ -232,7 +235,8 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
         return result;
       }).filter(Boolean);
       total = base;
-      motion.off = 0;
+      if (!Number.isFinite(motion.off)) motion.off = 0;
+      motion.off = ((motion.off % total) + total) % total;
     };
     const onLoaded = () => measure();
     slides.forEach((slide) => slide?.querySelector("img")?.addEventListener("load", onLoaded));
@@ -258,12 +262,12 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
           if (Math.abs(centerDelta) < nearest) { nearest = Math.abs(centerDelta); active = item.logical; }
           if (x >= width || x + item.width <= 0) continue;
           needed.add(item.slide);
-          item.slide.dataset.logicalIndex = String(item.logical);
-          item.slide.style.visibility = "visible";
+          if (item.slide.dataset.logicalIndex !== String(item.logical)) item.slide.dataset.logicalIndex = String(item.logical);
+          if (item.slide.style.visibility !== "visible") item.slide.style.visibility = "visible";
           const normalized = Math.max(-1.3, Math.min(1.3, centerDelta / Math.max(1, center)));
           const distance = Math.abs(normalized);
           const originX = normalized >= 0 ? "0%" : "100%";
-          item.slide.style.transformOrigin = `${originX} 50%`;
+          if (item.slide.style.transformOrigin !== `${originX} 50%`) item.slide.style.transformOrigin = `${originX} 50%`;
           const depth = distance * distance * 80;
           item.slide.style.transform = `translate3d(${x.toFixed(1)}px,0,${(-depth).toFixed(1)}px) rotateY(${(normalized * 22).toFixed(2)}deg) scaleY(${(1 + depth / 1100).toFixed(3)})`;
         }
@@ -276,12 +280,12 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
         for (const item of items) {
           const img = item.slide.querySelector("img");
           const shouldLoad = next.has(item.slide);
-          item.slide.style.visibility = needed.has(item.slide) ? "visible" : "hidden";
+          const vis = needed.has(item.slide) ? "visible" : "hidden";
+          if (item.slide.style.visibility !== vis) item.slide.style.visibility = vis;
           if (!img) continue;
           const isFirstVisible = needed.has(item.slide) && item.logical === active;
-          img.loading = isFirstVisible ? "eager" : "lazy";
-          img.fetchPriority = isFirstVisible ? "high" : "auto";
-          img.decoding = "async";
+          if (isFirstVisible && img.loading !== "eager") { img.loading = "eager"; img.fetchPriority = "high"; }
+          else if (!isFirstVisible && img.loading === "eager") { img.loading = "lazy"; img.fetchPriority = "auto"; }
           if (shouldLoad && !img.getAttribute("src")) {
             img.setAttribute("src", img.dataset.src);
             img.setAttribute("width", img.dataset.width);
@@ -316,11 +320,14 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
   const onPointerDown = (event) => {
     if (event.button !== undefined && event.button !== 0) return;
     const motion = motionRef.current;
-    motionRef.current.drag = { x: event.clientX, lastX: event.clientX, lastTime: performance.now(), moved: 0 };
-    motionRef.current.velocity = 0;
+    if (event.pointerType === "mouse") motion.hovered = true;
+    motion.drag = { x: event.clientX, lastX: event.clientX, lastTime: performance.now(), moved: 0, type: event.pointerType };
+    motion.velocity = 0;
     event.currentTarget.dataset.moved = "0";
     setDragging(true);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    // Pointer capture keeps the swipe attached to the stage when the finger
+    // slides over the neighbouring slides; it is optional, so never let it throw.
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch (error) { /* capture is a nicety */ }
   };
   const onPointerMove = (event) => {
     const motion = motionRef.current;
@@ -338,13 +345,16 @@ function ProjectContentCarousel({ images, language, onImageOpen }) {
     const motion = motionRef.current;
     if (!motion.drag) return;
     if (motion.drag.moved > 6) stageRef.current.dataset.moved = "1";
+    // A touch ends with pointerup/pointercancel and never sends pointerleave, so
+    // the hover pause has to be cleared here or the carousel would stay frozen.
+    if (motion.drag.type !== "mouse") motion.hovered = false;
     motion.drag = null;
     setDragging(false);
   };
 
   return <section className="projects-content" ref={sectionRef} aria-label={language === "ar" ? "محتوى المشروع" : "Project content"}>
     <div className="projects-content-heading"><h2>{language === "ar" ? "المحتوى" : "Content"}</h2><span dir="ltr">{count} {language === "ar" ? "عناصر" : "items"}</span></div>
-    <div ref={stageRef} className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={() => { motionRef.current.hovered = true; }} onPointerLeave={() => { motionRef.current.hovered = false; }} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+    <div ref={stageRef} className={`projects-content-stage${dragging ? " is-dragging" : ""}`} onPointerEnter={(event) => { if (event.pointerType !== "touch") motionRef.current.hovered = true; }} onPointerLeave={(event) => { if (event.pointerType !== "touch") motionRef.current.hovered = false; }} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
       <div className="projects-content-track" ref={trackRef}>
         {Array.from({ length: count * repeatCount }, (_, index) => {
           const logicalIndex = index % count;

@@ -2404,7 +2404,7 @@ html[dir="rtl"] .projects-project-heading > span { left:auto; right:0; padding:0
 .projects-content-stage { position:relative; height:auto; min-height:0; margin:12px calc(clamp(16px,2.4vw,40px) * -1) 8px; overflow:hidden; perspective:1100px; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent); }
 .projects-content-stage.is-dragging { cursor:grabbing; }
 .projects-content-track { position:relative; height:min(50vh,460px); margin:40px 0 46px; transform-style:preserve-3d; pointer-events:none; }
-.projects-content-slide { pointer-events:auto; position:absolute; top:0; left:0; height:100%; margin:0; padding:0; overflow:hidden; border:0; border-radius:14px; background:#151515; box-shadow:0 20px 50px #0007; transform-origin:50% 50%; backface-visibility:hidden; will-change:transform; transition:all .22s cubic-bezier(.22,1,.36,1); }
+.projects-content-slide { pointer-events:auto; position:absolute; top:0; left:0; height:100%; margin:0; padding:0; overflow:hidden; border:0; border-radius:14px; background:#151515; box-shadow:0 20px 50px #0007; transform-origin:50% 50%; backface-visibility:hidden; will-change:transform; transition:opacity .25s ease; }
 .projects-content-slide img { display:block; width:100%; height:100%; object-fit:cover; cursor:zoom-in; -webkit-user-drag:none; }
 .projects-content-caption { display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--muted); font-size:12px; letter-spacing:.12em; }
 .projects-content-caption span:first-child { color:var(--ivory); font-size:14px; }
