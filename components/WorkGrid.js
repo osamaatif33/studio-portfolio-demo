@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { asset, site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { posterProjects } from "@/lib/posters";
+import { realEstatePosterProjects, realEstateReels } from "@/lib/realestate";
 import { projectCopy } from "@/lib/translations";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -14,7 +15,9 @@ const DISCIPLINES = [
   { category: "Logo", title: "Logos", arabic: "الشعارات", tags: ["Logo systems", "Wordmarks", "Brand marks"], arabicTags: ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] },
   { category: "Company Profiles", title: "Company Profile & Printing", arabic: "ملفات الشركات والمطبوعات", tags: ["Company profiles", "Editorial layout", "Print production"], arabicTags: ["ملفات تعريفية", "تنسيق تحريري", "تجهيز للطباعة"] },
   { category: "Social Media Posters", title: "Social Media Posters", arabic: "منشورات التواصل", tags: ["16 projects", "Brand campaigns"], arabicTags: ["١٦ مشروعًا", "حملات العلامات"] },
+  { category: "Real Estate", title: "Real Estate", arabic: "العقارات", tags: ["Campaign posters", "Vertical reels", "Property marketing"], arabicTags: ["بوسترات حملات", "ريلز رأسية", "تسويق عقاري"] },
 ];
+const realEstateItemCount = realEstatePosterProjects.length + realEstateReels.length;
 const logoBoards = [
   ["01", "AGK Realestate"], ["03", "DUSK"], ["05", "Flooring Vision"], ["10", "Oreva"], ["11", "Liora"],
   ["14", "K Codeing"], ["15", "Retan Decoration"], ["16", "Roselle"], ["19", "Vasilia"], ["21", "Oum El Habayeb"],
@@ -153,6 +156,143 @@ function CategoryOverlay({ discipline, language, onClose, onOpenProject, onOpenC
   );
   if (typeof document === "undefined") return null;
   return createPortal(<>{content}{projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} onOpenProject={onOpenProject} categoryIndex={list.findIndex((p) => p.slug === projectSlug)} total={list.length} categoryTitle={title} />}</>, document.body);
+}
+
+function ReelOverlay({ reel, index, total, language, onClose, onSelect }) {
+  const isArabic = language === "ar";
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", onKeyDown); };
+  }, [onClose]);
+  const previousReel = realEstateReels[(index - 1 + total) % total];
+  const nextReel = realEstateReels[(index + 1) % total];
+  const viewer = <div className="reel-overlay" role="dialog" aria-modal="true" aria-label={isArabic ? "ريلز العقارات" : "Real estate reels"} dir={isArabic ? "rtl" : "ltr"}>
+    <div className="reel-overlay-bar"><button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الريلز" : "← Back to reels"}</button><span dir="ltr">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · {reel.duration}</span></div>
+    <div className="reel-stage">
+      <video key={reel.slug} className="reel-video" src={asset(reel.src)} poster={asset(reel.poster)} width={reel.width} height={reel.height} controls autoPlay playsInline preload="metadata" />
+    </div>
+    <div className="reel-meta">
+      <div><h2 dir="auto">{isArabic ? reel.titleAr : reel.title}</h2><p>{isArabic ? reel.subtitleAr : reel.subtitle}</p></div>
+      <div className="reel-meta-side"><small>{reel.client}</small><small dir="ltr">{reel.year}</small></div>
+    </div>
+    <div className="reel-nav">
+      <button type="button" onClick={() => onSelect(previousReel.slug)}><span aria-hidden="true">⟵</span> {isArabic ? "الريل السابق" : "Previous reel"}: {isArabic ? previousReel.titleAr : previousReel.title}</button>
+      <button type="button" onClick={() => onSelect(nextReel.slug)} style={{ textAlign: isArabic ? "right" : "left" }}>{isArabic ? "الريل التالي" : "Next reel"}: {isArabic ? nextReel.titleAr : nextReel.title} <span aria-hidden="true">⟶</span></button>
+    </div>
+  </div>;
+  // Portalled to the document root so the section overlay's transform animation
+  // cannot become the containing block for this fixed layer.
+  return typeof document === "undefined" ? null : createPortal(viewer, document.body);
+}
+
+// The Real Estate section holds two kinds of work: campaign posters, which open
+// the same project page as any other poster set, and vertical reels, which open
+// a player. Both grids live on one page so the section reads as one body of work.
+function RealEstateOverlay({ language, onClose, onOpenProject, projectSlug, onBackToCategory, pagerItems }) {
+  const isArabic = language === "ar";
+  const [reelSlug, setReelSlug] = useState(null);
+  useLayoutEffect(() => {
+    const scrollY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : window.scrollY;
+    window.__projectsHomeScrollY = scrollY;
+    const body = document.body;
+    const previous = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow };
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.left = previous.left;
+      body.style.right = previous.right;
+      body.style.width = previous.width;
+      body.style.overflow = previous.overflow;
+      window.removeEventListener("keydown", onKeyDown);
+      const restoreY = Number.isFinite(window.__projectsHomeScrollY) ? window.__projectsHomeScrollY : scrollY;
+      requestAnimationFrame(() => window.scrollTo({ top: restoreY, left: 0, behavior: "instant" }));
+    };
+  }, [onClose]);
+  const discipline = DISCIPLINES.find((item) => item.category === "Real Estate");
+  const sectionNumber = String(DISCIPLINES.indexOf(discipline) + 1).padStart(2, "0");
+  const cover = realEstatePosterProjects[0]?.cardImage || realEstateReels[0]?.poster;
+  const reelIndex = realEstateReels.findIndex((item) => item.slug === reelSlug);
+  const content = <div className="projects-overlay" role="dialog" aria-modal="true" aria-labelledby="real-estate-title" dir={isArabic ? "rtl" : "ltr"}>
+    <div className="projects-overlay-bar">
+      <button type="button" onClick={onClose}>{isArabic ? "← العودة إلى الأعمال" : "← Back to work"}</button>
+      <span dir="ltr">{sectionNumber} / {String(DISCIPLINES.length).padStart(2, "0")}</span>
+    </div>
+    <header className="projects-category-hero" style={{ "--category-cover": `url("${asset(cover)}")` }}>
+      <div className="projects-category-count"><span dir="ltr">{sectionNumber}</span><span><bdi dir="ltr">{realEstateItemCount}</bdi> {isArabic ? "عملاً" : "items"}</span></div>
+      <h2 id="real-estate-title" dir="auto">{isArabic ? discipline.arabic : discipline.title}</h2>
+      <div className="projects-deliverables">
+        {(isArabic ? discipline.arabicTags : discipline.tags).map((tag) => <div key={tag}>{tag}</div>)}
+      </div>
+    </header>
+
+    <section className="re-block" aria-labelledby="re-posters-title">
+      <div className="re-block-head">
+        <h3 id="re-posters-title">{isArabic ? "البوسترات" : "Posters"}</h3>
+        <span dir="ltr">{String(realEstatePosterProjects.length).padStart(2, "0")}</span>
+        <p>{isArabic ? "حملات مطبوعة ورقمية لعلامات عقارية، عربية وإنجليزية." : "Campaign posters for property brands, set in Arabic and English."}</p>
+      </div>
+      <div className="projects-category-grid">
+        {realEstatePosterProjects.map((project, index) => (
+          <article className="projects-category-card" key={project.slug}>
+            <button className="projects-category-open" type="button" onClick={() => onOpenProject(project.slug)} aria-label={`${isArabic ? project.posterTitleAr : project.title}, ${String(index + 1).padStart(2, "0")}`}>
+              <div className="projects-category-image"><img src={asset(project.cardImage)} alt={isArabic ? project.posterTitleAr : project.title} width={project.cardImageWidth} height={project.cardImageHeight} loading={index === 0 ? "eager" : "lazy"} decoding="async" style={{ objectFit: "contain", background: "#151515" }} /></div>
+              <div className="projects-category-name"><h3 dir="auto">{isArabic ? project.posterTitleAr : project.title}</h3><span dir="ltr">{String(project.gallery.length).padStart(2, "0")} {isArabic ? "عنصر" : "items"}</span></div>
+              <p>{isArabic ? project.posterSubtitleAr : project.subtitle}</p>
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section className="re-block" aria-labelledby="re-reels-title">
+      <div className="re-block-head">
+        <h3 id="re-reels-title">{isArabic ? "الريلز" : "Reels"}</h3>
+        <span dir="ltr">{String(realEstateReels.length).padStart(2, "0")}</span>
+        <p>{isArabic ? "ريلز رأسية ٩:١٦ من تصوير المشروعات، تفتح في مشغل داخل الموقع." : "Vertical 9:16 campaign films from the developments, played inside the site."}</p>
+      </div>
+      <div className="reel-grid">
+        {realEstateReels.map((item, index) => (
+          <article className="reel-card" key={item.slug}>
+            <button className="projects-category-open reel-open" type="button" onClick={() => setReelSlug(item.slug)} aria-label={`${isArabic ? item.titleAr : item.title}, ${item.duration}`}>
+              <div className="reel-thumb">
+                <img src={asset(item.poster)} alt={isArabic ? item.titleAr : item.title} width={item.width} height={item.height} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                <span className="reel-play" aria-hidden="true">▶</span>
+                <span className="reel-time" dir="ltr">{item.duration}</span>
+              </div>
+              <div className="projects-category-name"><h3 dir="auto">{isArabic ? item.titleAr : item.title}</h3><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></div>
+              <p>{isArabic ? item.subtitleAr : item.subtitle}</p>
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {pagerItems?.length ? <div className="projects-project-pagination">{pagerItems.map((item) => (
+      <button key={item.position} type="button" className={`is-${item.position}`} onClick={item.onSelect}>
+        <small>{item.position === "prev" ? (isArabic ? "القسم السابق" : "Previous section") : (isArabic ? "القسم التالي" : "Next section")}</small>
+        <strong dir="auto">{item.label}</strong>
+        <span aria-hidden="true">{item.position === "prev" ? "⟵" : "⟶"}</span>
+      </button>
+    ))}</div> : null}
+    <div className="projects-category-end"><span>{isArabic ? "أعمال مختارة" : "Selected work"}</span><span dir="ltr">{String(realEstateItemCount).padStart(2, "0")}</span></div>
+  </div>;
+  if (typeof document === "undefined") return null;
+  return createPortal(<>
+    {content}
+    {reelSlug && reelIndex >= 0 && <ReelOverlay reel={realEstateReels[reelIndex]} index={reelIndex} total={realEstateReels.length} language={language} onClose={() => setReelSlug(null)} onSelect={setReelSlug} />}
+    {projectSlug && <ProjectOverlay projectSlug={projectSlug} language={language} onBack={onBackToCategory} onOpenProject={onOpenProject} categoryIndex={realEstatePosterProjects.findIndex((item) => item.slug === projectSlug)} total={realEstatePosterProjects.length} categoryTitle={isArabic ? discipline.arabic : discipline.title} />}
+  </>, document.body);
 }
 
 function ProjectImageLightbox({ images, index, onClose, language }) {
@@ -603,14 +743,14 @@ function ProjectGuestbook({ projectSlug, projectTitle, isArabic }) {
 }
 
 function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, categoryIndex, total, categoryTitle, projectOverride, pagerItems }) {
-  const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true) || posterProjects.find((item) => item.slug === projectSlug);
+  const project = projectOverride || projects.find((item) => item.slug === projectSlug && item.real === true) || posterProjects.find((item) => item.slug === projectSlug) || realEstatePosterProjects.find((item) => item.slug === projectSlug);
   if (!project) return null;
   const localized = language === "ar" ? (projectCopy[project.slug] || (project.posterTitleAr ? { title: project.posterTitleAr, subtitle: project.posterSubtitleAr } : {})) : {};
   const title = localized.title || project.title;
   const subtitle = localized.subtitle || project.subtitle;
   const overview = localized.overview || project.overview;
   const deliverables = localized.deliverables || project.deliverables;
-  const projectList = project.category === "Social Media Posters" ? posterProjects : projects.filter((item) => item.real === true && item.category === project.category);
+  const projectList = project.category === "Social Media Posters" ? posterProjects : project.category === "Real Estate" ? realEstatePosterProjects : projects.filter((item) => item.real === true && item.category === project.category);
   const currentIndex = projectList.findIndex((item) => item.slug === projectSlug);
   const nextProject = projectList[(currentIndex + 1) % projectList.length];
   const previousProject = projectList[(currentIndex - 1 + projectList.length) % projectList.length];
@@ -633,7 +773,7 @@ function ProjectOverlay({ projectSlug, language, onBack, onOpenProject, category
   const isLogos = project.slug === "logos";
   return <div ref={overlayRef} className="projects-overlay projects-project-overlay" role="dialog" aria-modal="true" aria-labelledby="project-title" dir={isArabic ? "rtl" : "ltr"}>
     <div className="projects-overlay-bar"><button type="button" onClick={onBack}>{isArabic ? "← العودة إلى التصنيف" : "← Back to category"}</button><span dir="auto">{categoryTitle} · <bdi dir="ltr">{String(categoryIndex + 1).padStart(2,"0")} / {String(total).padStart(2,"0")}</bdi></span></div>
-    <div className={`projects-project-hero${project.category === "Social Media Posters" ? " is-poster-project" : ""}`}>
+    <div className={`projects-project-hero${project.category === "Social Media Posters" || project.category === "Real Estate" ? " is-poster-project" : ""}`}>
       <ProjectContentCarousel images={images} language={language} onImageOpen={openLightbox} />
       <header className="projects-project-heading"><span dir="ltr">{String(categoryIndex + 1).padStart(2,"0")}</span><p>{isArabic && !projectOverride ? localized.role || "هوية العلامة" : project.role}</p><h1 id="project-title" dir="auto">{title}</h1><p className="projects-project-subtitle">{subtitle}</p><div className="projects-project-tags">{deliverables.slice(0,4).map((tag)=><i key={tag}>{tag}</i>)}</div><ProjectEngagement slug={project.slug} isArabic={isArabic} />
       </header>
@@ -702,7 +842,7 @@ export default function WorkGrid() {
     const sync = () => {
       const hash = window.location.hash;
       const isLogos = hash === "#p-logos";
-      const project = hash.startsWith("#p-") && !isLogos ? all.find((item) => `#p-${item.slug}` === hash) || posterProjects.find((item) => `#p-${item.slug}` === hash) : null;
+      const project = hash.startsWith("#p-") && !isLogos ? all.find((item) => `#p-${item.slug}` === hash) || posterProjects.find((item) => `#p-${item.slug}` === hash) || realEstatePosterProjects.find((item) => `#p-${item.slug}` === hash) : null;
       const match = isLogos
         ? disciplines.find((item) => item.category === "Logo")
         : disciplines.find((item) => routeFor(item.category) === hash) || (project ? disciplines.find((item) => item.category === project.category) : null);
@@ -778,9 +918,9 @@ export default function WorkGrid() {
       </div>
       <div className="discipline-accordion" dir={isArabic ? "rtl" : "ltr"}>
         {disciplines.map((discipline, index) => {
-          const list = discipline.category === "Logo" ? [] : discipline.category === "Social Media Posters" ? posterProjects : all.filter((project) => project.category === discipline.category);
-          const itemCount = discipline.category === "Logo" ? logoBoards.length : list.length;
-          const cover = discipline.category === "Logo" ? logoBoards[0].src : list[0]?.cardImage || list[0]?.image || logoBoards[0].src;
+          const list = discipline.category === "Logo" ? [] : discipline.category === "Social Media Posters" ? posterProjects : discipline.category === "Real Estate" ? [] : all.filter((project) => project.category === discipline.category);
+          const itemCount = discipline.category === "Logo" ? logoBoards.length : discipline.category === "Real Estate" ? realEstateItemCount : list.length;
+          const cover = discipline.category === "Logo" ? logoBoards[0].src : discipline.category === "Real Estate" ? realEstatePosterProjects[0].cardImage : list[0]?.cardImage || list[0]?.image || logoBoards[0].src;
           const expanded = active === index;
           return (
             <button className={`discipline-tile${expanded ? " is-active" : ""}`} key={discipline.category} type="button"
@@ -801,6 +941,8 @@ export default function WorkGrid() {
       </div>
       {opened && disciplines[active] && (disciplines[active].category === "Logo"
         ? <LogosPagePortal><ProjectOverlay projectOverride={logosPage} language={language} onBack={onClose} onOpenProject={openProject} categoryIndex={0} total={1} categoryTitle={logosPage.title} pagerItems={sectionPager} /></LogosPagePortal>
+        : disciplines[active].category === "Real Estate"
+        ? <RealEstateOverlay language={language} onClose={onClose} onOpenProject={openProject} projectSlug={projectSlug} onBackToCategory={backToCategory} pagerItems={pagerFor(active)} />
         : <CategoryOverlay discipline={disciplines[active]} language={language} onClose={onClose} onOpenProject={openProject} onOpenCategory={openLogos} projectSlug={projectSlug} onBackToCategory={backToCategory} pagerItems={pagerFor(active)} />)}
     </section>
   );
