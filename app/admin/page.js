@@ -1482,7 +1482,7 @@ export default function AdminPage() {
           notify("تم النشر وظهر التعديل على الموقع.");
           return;
         }
-        if (attempt % 3 === 2) log(`ما زال البناء جاريًا… (${Math.round(((attempt + 1) * 8) / 60)} دقيقة)`);
+        if (attempt % 3 === 2) log(`ما زال البناء جاريًا… (${Math.max(1, Math.round(((attempt + 1) * 8) / 60))} دقيقة)`);
       }
       setPhase((current) => ({ ...current, status: "done" }));
       log("تم النشر. البناء قد يتأخر أكثر من المعتاد؛ افتح الموقع للتأكد بعد دقيقة.");
