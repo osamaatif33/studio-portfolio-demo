@@ -1,0 +1,60 @@
+{
+  "disciplines": [
+    {
+      "category": "Branding",
+      "title": "Branding",
+      "arabic": "هوية بصرية",
+      "tags": ["Identity", "Palette", "Applications"],
+      "arabicTags": ["الهوية", "الألوان", "التطبيقات"]
+    },
+    {
+      "category": "Logo",
+      "title": "Logos",
+      "arabic": "الشعارات",
+      "tags": ["Logo systems", "Wordmarks", "Brand marks"],
+      "arabicTags": ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"]
+    },
+    {
+      "category": "Company Profiles",
+      "title": "Company Profile & Printing",
+      "arabic": "ملفات الشركات والمطبوعات",
+      "tags": ["Company profiles", "Editorial layout", "Print production"],
+      "arabicTags": ["ملفات تعريفية", "تنسيق تحريري", "تجهيز للطباعة"]
+    },
+    {
+      "category": "Social Media Posters",
+      "title": "Social Media Posters",
+      "arabic": "منشورات التواصل",
+      "tags": ["16 projects", "Brand campaigns"],
+      "arabicTags": ["١٦ مشروعًا", "حملات العلامات"]
+    },
+    {
+      "category": "Real Estate",
+      "title": "Real Estate",
+      "arabic": "العقارات",
+      "tags": ["Campaign posters", "Vertical reels", "Property marketing"],
+      "arabicTags": ["بوسترات حملات", "ريلز رأسية", "تسويق عقاري"]
+    }
+  ],
+  "logoBoards": [
+    { "id": "01", "name": "AGK Realestate" },
+    { "id": "03", "name": "DUSK" },
+    { "id": "05", "name": "Flooring Vision" },
+    { "id": "10", "name": "Oreva" },
+    { "id": "11", "name": "Liora" },
+    { "id": "14", "name": "K Codeing" },
+    { "id": "15", "name": "Retan Decoration" },
+    { "id": "16", "name": "Roselle" },
+    { "id": "19", "name": "Vasilia" },
+    { "id": "21", "name": "Oum El Habayeb" },
+    { "id": "24", "name": "asas Academy" },
+    { "id": "25", "name": "El Hennawy Furniture" },
+    { "id": "27", "name": "LyfeX Fitness" },
+    { "id": "30", "name": "Al Azef Coffee" },
+    { "id": "32", "name": "Areen Store" },
+    { "id": "33", "name": "InstaHost" },
+    { "id": "35", "name": "My Order" },
+    { "id": "38", "name": "Diggat El-Gawda" },
+    { "id": "40", "name": "Omnia Zakhrey Rahbany" }
+  ]
+}

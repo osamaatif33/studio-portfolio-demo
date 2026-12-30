@@ -1,0 +1,74 @@
+{
+  "name": "Karim Ezz",
+  "wordmark": "KARIM EZZ",
+  "tagline": "Branding Design & Art Director",
+  "role": "Art Director & Brand Identity Specialist",
+  "city": "Mansoura, Egypt",
+  "email": "karimebrahim541@gmail.com",
+  "phone": "+20 115 398 1643",
+  "phoneHref": "+201153981643",
+  "availability": "Available for new projects",
+  "portrait": "/portrait.jpg",
+  "logos": {
+    "mark": "/logo-mark.png",
+    "lockup": "/logo-lockup.png"
+  },
+  "stats": [
+    {
+      "value": "02",
+      "suffix": ""
+    },
+    {
+      "value": "120",
+      "suffix": "+"
+    },
+    {
+      "value": "04",
+      "suffix": ""
+    }
+  ],
+  "services": [
+    {
+      "n": "01",
+      "href": ""
+    },
+    {
+      "n": "02",
+      "href": "#c-company-profiles"
+    },
+    {
+      "n": "03",
+      "href": ""
+    }
+  ],
+  "connect": [
+    {
+      "label": "Behance",
+      "href": "https://www.behance.net/karimebrahim4"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/karim_ezz10/"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/karim-ebrahim-18797a268/"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/karim.ezz.756412"
+    },
+    {
+      "label": "Pinterest",
+      "href": "https://www.pinterest.com/karimebrahim541/"
+    },
+    {
+      "label": "Mostaql",
+      "href": "https://mostaql.com/u/KarimEzz1"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "https://wa.me/201153981643"
+    }
+  ]
+}

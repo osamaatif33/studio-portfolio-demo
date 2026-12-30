@@ -21,6 +21,8 @@ export const metadata = {
   description:
     "Karim Ezz is an art director and brand identity specialist working across branding, visual identity systems and social media creatives.",
   robots: { index: false, follow: false },
+  // Stamped by the Pages build so the dashboard can confirm a publish landed.
+  other: { "build-sha": process.env.GITHUB_SHA || "local" },
 };
 
 // Set before the overlay is parsed so a repeat visit in the same tab never sees it.

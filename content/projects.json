@@ -1,0 +1,1954 @@
+{
+  "projects": [
+    {
+      "slug": "vasilia",
+      "title": "Vasilia",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/vasilia/vasilia_03.jpg",
+      "cardImage": "/img/vasilia/vasilia_01.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "VASILIA",
+      "role": "Brand Identity",
+      "subtitle": "A visual identity for a UAE women's abaya brand.",
+      "overview": [
+        "A visual identity for VASILIA, a UAE women's abaya brand, shown across packaging, shopping bags, promotional displays and a brand profile brochure."
+      ],
+      "deliverables": [
+        "Brand identity",
+        "Packaging",
+        "Shopping bags",
+        "Promotional displays",
+        "Brand profile brochure"
+      ],
+      "gallery": [
+        {
+          "src": "/img/vasilia/vasilia_01.jpg",
+          "caption": "VASILIA product presentation"
+        },
+        {
+          "src": "/img/vasilia/vasilia_02.jpg",
+          "caption": "Branded product display"
+        },
+        {
+          "src": "/img/vasilia/vasilia_04.jpg",
+          "caption": "Branded shopping bag"
+        },
+        {
+          "src": "/img/vasilia/vasilia_05.jpg",
+          "caption": "VASILIA campaign display"
+        },
+        {
+          "src": "/img/vasilia/vasilia_06.jpg",
+          "caption": "Campaign artwork"
+        },
+        {
+          "src": "/img/vasilia/vasilia_07.jpg",
+          "caption": "Shopping bag presentation"
+        },
+        {
+          "src": "/img/vasilia/vasilia_08.jpg",
+          "caption": "Branded garment tag"
+        },
+        {
+          "src": "/img/vasilia/vasilia_09.jpg",
+          "caption": "Promotional display"
+        },
+        {
+          "src": "/img/vasilia/vasilia_10.jpg",
+          "caption": "VASILIA profile brochure"
+        }
+      ],
+      "subtitleAr": "هوية بصرية لعلامة عبايات نسائية في الإمارات.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "هوية بصرية لعلامة VASILIA الإماراتية للعبايات، تظهر عبر العبوات وأكياس التسوق والعروض الترويجية وكتيّب تعريفي بالعلامة."
+      ],
+      "deliverablesAr": [
+        "هوية العلامة",
+        "العبوات",
+        "أكياس التسوق",
+        "العروض الترويجية",
+        "كتيّب العلامة"
+      ]
+    },
+    {
+      "slug": "dask",
+      "title": "Dask",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/dask/dask_12.jpg",
+      "cardImage": "/img/dask/dask_11.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Dask",
+      "role": "Brand Identity",
+      "subtitle": "A visual identity for a youth menswear brand.",
+      "overview": [
+        "A complete visual identity for Dask, a youth menswear brand, with a distinctive logo system and applications across brand graphics, social icons, campaign visuals and printed materials."
+      ],
+      "deliverables": [
+        "Logo system",
+        "Colour palette",
+        "Social media icons",
+        "Campaign graphics",
+        "Business cards",
+        "Brand applications"
+      ],
+      "gallery": [
+        {
+          "src": "/img/dask/dask_01.jpg",
+          "caption": "Dask wordmark",
+          "captionAr": "شعار Dask الكتابي"
+        },
+        {
+          "src": "/img/dask/dask_02.jpg",
+          "caption": "Identity overview",
+          "captionAr": "نظرة عامة على الهوية"
+        },
+        {
+          "src": "/img/dask/dask_03.jpg",
+          "caption": "Brand colour palette",
+          "captionAr": "لوحة ألوان العلامة"
+        },
+        {
+          "src": "/img/dask/dask_04.jpg",
+          "caption": "Logo construction",
+          "captionAr": "بناء الشعار"
+        },
+        {
+          "src": "/img/dask/dask_05.jpg",
+          "caption": "Logo variations",
+          "captionAr": "تنويعات الشعار"
+        },
+        {
+          "src": "/img/dask/dask_06.jpg",
+          "caption": "Digital brand applications",
+          "captionAr": "تطبيقات رقمية للهوية"
+        },
+        {
+          "src": "/img/dask/dask_07.jpg",
+          "caption": "Social media icon set",
+          "captionAr": "أيقونات منصات التواصل"
+        },
+        {
+          "src": "/img/dask/dask_08.jpg",
+          "caption": "Menswear campaign visual",
+          "captionAr": "مشهد لحملة أزياء رجالية"
+        },
+        {
+          "src": "/img/dask/dask_10.jpg",
+          "caption": "Dask business cards",
+          "captionAr": "بطاقات Dask"
+        },
+        {
+          "src": "/img/dask/dask_11.jpg",
+          "caption": "Printed identity materials",
+          "captionAr": "مطبوعات الهوية"
+        },
+        {
+          "src": "/img/dask/dask_12.jpg",
+          "caption": "Menswear campaign",
+          "captionAr": "حملة أزياء رجالية"
+        },
+        {
+          "src": "/img/dask/dask_13.jpg",
+          "caption": "Dask brand closing visual",
+          "captionAr": "مشهد ختامي للعلامة"
+        },
+        {
+          "src": "/img/dask/dask_14.jpg",
+          "caption": "Brand applications overview",
+          "captionAr": "نظرة عامة على تطبيقات الهوية"
+        }
+      ],
+      "subtitleAr": "هوية بصرية لعلامة أزياء شبابية للرجال.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "هوية متكاملة لعلامة Dask للأزياء الشبابية، تتضمن منظومة شعار مميزة وتطبيقات على الرسوم وأيقونات التواصل ومواد الحملات والمطبوعات."
+      ],
+      "deliverablesAr": [
+        "منظومة الشعار",
+        "لوحة الألوان",
+        "أيقونات التواصل الاجتماعي",
+        "رسوم الحملات",
+        "بطاقات العمل",
+        "تطبيقات الهوية"
+      ]
+    },
+    {
+      "slug": "areen",
+      "title": "Areen",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/areen/areen_03.jpg",
+      "cardImage": "/img/areen/areen_03.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "AREEN",
+      "role": "Brand Identity",
+      "subtitle": "A brand identity for a Saudi women's abaya label.",
+      "overview": [
+        "A visual identity for AREEN, a Saudi women's abaya brand, shown across branded shopping bags, storefront signage, business cards and garment tags."
+      ],
+      "deliverables": [
+        "Brand identity",
+        "Shopping bags",
+        "Storefront signage",
+        "Business cards",
+        "Garment tags"
+      ],
+      "gallery": [
+        {
+          "src": "/img/areen/areen_01.jpg",
+          "caption": "AREEN branded shopping bag",
+          "captionAr": "حقيبة تسوق تحمل علامة AREEN"
+        },
+        {
+          "src": "/img/areen/areen_02.jpg",
+          "caption": "Branded shopping bag in the stone setting",
+          "captionAr": "حقيبة التسوق في مشهد حجري"
+        },
+        {
+          "src": "/img/areen/areen_03.jpg",
+          "caption": "AREEN shopping bag detail",
+          "captionAr": "تفصيل حقيبة AREEN"
+        },
+        {
+          "src": "/img/areen/areen_04.jpg",
+          "caption": "AREEN storefront campaign",
+          "captionAr": "حملة واجهة AREEN"
+        },
+        {
+          "src": "/img/areen/areen_05.jpg",
+          "caption": "Shopping bag presentation",
+          "captionAr": "عرض حقيبة التسوق"
+        },
+        {
+          "src": "/img/areen/areen_06.jpg",
+          "caption": "AREEN business cards",
+          "captionAr": "بطاقات AREEN"
+        },
+        {
+          "src": "/img/areen/areen_07.jpg",
+          "caption": "AREEN garment tag",
+          "captionAr": "بطاقة ملابس AREEN"
+        },
+        {
+          "src": "/img/areen/areen_09.jpg",
+          "caption": "Brand applications overview",
+          "captionAr": "نظرة عامة على تطبيقات العلامة"
+        }
+      ],
+      "subtitleAr": "هوية بصرية لعلامة عبايات نسائية سعودية.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "هوية بصرية لعلامة AREEN السعودية للعبايات، تظهر على أكياس التسوق والواجهة التجارية وبطاقات العمل وبطاقات الملابس."
+      ],
+      "deliverablesAr": [
+        "هوية العلامة",
+        "أكياس التسوق",
+        "لافتات الواجهة",
+        "بطاقات العمل",
+        "بطاقات الملابس"
+      ]
+    },
+    {
+      "slug": "al-azef-coffee",
+      "title": "Al Azef Coffee",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/al-azef-coffee/identity-collage.jpg",
+      "cardImage": "/img/al-azef-coffee/cafe-interior-cup.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Al Azef Coffee",
+      "role": "Brand Identity",
+      "subtitle": "A complete brand identity for a coffee house.",
+      "overview": [
+        "A complete brand identity for a coffee house, covering the logo, packaging, cups, signage, menu and stationery."
+      ],
+      "deliverables": [
+        "Logo",
+        "Packaging",
+        "Cups",
+        "Signage",
+        "Menu",
+        "Business cards and stationery"
+      ],
+      "gallery": [
+        {
+          "src": "/img/al-azef-coffee/identity-board.jpg",
+          "caption": "Brand identity board",
+          "captionAr": "لوحة الهوية البصرية"
+        },
+        {
+          "src": "/img/al-azef-coffee/branded-cup.jpg",
+          "caption": "Branded takeaway cup",
+          "captionAr": "كوب سفري يحمل العلامة"
+        },
+        {
+          "src": "/img/al-azef-coffee/printed-menu-in-cafe.jpg",
+          "caption": "Printed cafe menu",
+          "captionAr": "قائمة مطبوعة داخل المقهى"
+        },
+        {
+          "src": "/img/al-azef-coffee/business-cards.jpg",
+          "caption": "Business cards and stationery",
+          "captionAr": "بطاقات عمل ومطبوعات"
+        },
+        {
+          "src": "/img/al-azef-coffee/cafe-interior-cup.jpg",
+          "caption": "Coffee service in the cafe",
+          "captionAr": "تقديم القهوة داخل المقهى"
+        },
+        {
+          "src": "/img/al-azef-coffee/exterior-signage.jpg",
+          "caption": "Exterior cafe signage",
+          "captionAr": "لافتة خارجية للمقهى"
+        },
+        {
+          "src": "/img/al-azef-coffee/takeaway-service.jpg",
+          "caption": "Takeaway packaging",
+          "captionAr": "تغليف الطلبات الخارجية"
+        },
+        {
+          "src": "/img/al-azef-coffee/coffee-bag-packaging.jpg",
+          "caption": "Coffee bag packaging",
+          "captionAr": "عبوة أكياس القهوة"
+        },
+        {
+          "src": "/img/al-azef-coffee/espresso-cups.jpg",
+          "caption": "Cups at the espresso machine",
+          "captionAr": "أكواب بجوار آلة الإسبريسو"
+        },
+        {
+          "src": "/img/al-azef-coffee/campaign-poster.jpg",
+          "caption": "Coffee campaign poster",
+          "captionAr": "ملصق حملة القهوة"
+        },
+        {
+          "src": "/img/al-azef-coffee/storefront-branding.jpg",
+          "caption": "Wide storefront branding",
+          "captionAr": "الهوية على واجهة المقهى"
+        },
+        {
+          "src": "/img/al-azef-coffee/stacked-cups.jpg",
+          "caption": "Stacked branded cups",
+          "captionAr": "أكواب تحمل العلامة"
+        },
+        {
+          "src": "/img/al-azef-coffee/interior-display.jpg",
+          "caption": "Interior brand display",
+          "captionAr": "عرض الهوية داخل المقهى"
+        },
+        {
+          "src": "/img/al-azef-coffee/menu-detail.jpg",
+          "caption": "Printed menu detail",
+          "captionAr": "تفاصيل القائمة المطبوعة"
+        }
+      ],
+      "subtitleAr": "هوية متكاملة لمقهى.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "هوية متكاملة لمقهى Al Azef Coffee، تشمل الشعار والعبوات والأكواب واللافتات والقائمة والمطبوعات المكتبية."
+      ],
+      "deliverablesAr": [
+        "الشعار",
+        "العبوات",
+        "الأكواب",
+        "اللافتات",
+        "قائمة المقهى",
+        "بطاقات العمل والمطبوعات"
+      ]
+    },
+    {
+      "slug": "k-codeing",
+      "title": "K Codeing",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/k-codeing/exterior-signage.jpg",
+      "cardImage": "/img/k-codeing/city-poster.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "K Codeing",
+      "role": "Brand Identity",
+      "subtitle": "A visual identity for a coding and technology brand.",
+      "overview": [
+        "A visual identity for a coding and technology brand, applied across digital devices, apparel, event visuals, signage and promotional materials."
+      ],
+      "deliverables": [
+        "Logo",
+        "Business cards",
+        "Digital device graphics",
+        "Apparel",
+        "Event visuals",
+        "Signage"
+      ],
+      "gallery": [
+        {
+          "src": "/img/k-codeing/logo-display.jpg",
+          "caption": "K Codeing logo display",
+          "captionAr": "عرض شعار K Codeing"
+        },
+        {
+          "src": "/img/k-codeing/business-cards.jpg",
+          "caption": "Business card design",
+          "captionAr": "تصميم بطاقة عمل"
+        },
+        {
+          "src": "/img/k-codeing/mobile-app.jpg",
+          "caption": "Mobile app branding",
+          "captionAr": "هوية تطبيق للهاتف"
+        },
+        {
+          "src": "/img/k-codeing/smartwatch.jpg",
+          "caption": "Smartwatch application",
+          "captionAr": "تطبيق الهوية على ساعة ذكية"
+        },
+        {
+          "src": "/img/k-codeing/event-wall.jpg",
+          "caption": "Technology event visual",
+          "captionAr": "مشهد لفعالية تقنية"
+        },
+        {
+          "src": "/img/k-codeing/cap.jpg",
+          "caption": "Branded cap",
+          "captionAr": "قبعة تحمل العلامة"
+        },
+        {
+          "src": "/img/k-codeing/city-poster.jpg",
+          "caption": "City poster campaign",
+          "captionAr": "ملصق حملة في المدينة"
+        },
+        {
+          "src": "/img/k-codeing/identity-collage.jpg",
+          "caption": "Identity applications overview",
+          "captionAr": "نظرة عامة على تطبيقات الهوية"
+        }
+      ],
+      "subtitleAr": "هوية بصرية لعلامة متخصصة في البرمجة والتقنية.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "هوية بصرية لعلامة K Codeing في مجال البرمجة والتقنية، مطبقة على الأجهزة الرقمية والملابس والفعاليات واللافتات والمواد الترويجية."
+      ],
+      "deliverablesAr": [
+        "الشعار",
+        "بطاقات العمل",
+        "رسوم الأجهزة الرقمية",
+        "الملابس",
+        "مواد الفعاليات",
+        "اللافتات"
+      ]
+    },
+    {
+      "slug": "asas-academy",
+      "title": "asas Academy",
+      "category": "Branding",
+      "year": "2026",
+      "image": "/img/asas-academy/asas-02.jpg",
+      "cardImage": "/img/asas-academy/asas-card.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "asas Academy",
+      "role": "Brand Identity",
+      "subtitle": "A brand identity for a programming academy.",
+      "overview": [
+        "asas Academy teaches programming, and its name says what the identity is built on: asas is Arabic for foundation, the base every skill stands on. The mark is an arch on two firm legs, topped by a rounded diamond, a foundation and a gateway with the spark of an idea above it. The system carries through pattern, colour and type into applications, from illuminated signage and outdoor media to the website, a watch app and a printed folder."
+      ],
+      "deliverables": [
+        "Logo system",
+        "Brand concept",
+        "Colour palette",
+        "Typography",
+        "Pattern",
+        "Applications"
+      ],
+      "gallery": [
+        {
+          "src": "/img/asas-academy/asas-02.jpg",
+          "width": 1344,
+          "height": 756,
+          "caption": "Illuminated academy signage",
+          "captionAr": "لافتة مضيئة للأكاديمية"
+        },
+        {
+          "src": "/img/asas-academy/asas-01.jpg",
+          "width": 1344,
+          "height": 756,
+          "caption": "Brand on a smartwatch",
+          "captionAr": "الهوية على ساعة ذكية"
+        },
+        {
+          "src": "/img/asas-academy/asas-03.jpg",
+          "width": 1344,
+          "height": 756,
+          "caption": "Outdoor billboard",
+          "captionAr": "لوحة إعلانية خارجية"
+        },
+        {
+          "src": "/img/asas-academy/asas-04.jpg",
+          "width": 1344,
+          "height": 756,
+          "caption": "Academy website on a laptop",
+          "captionAr": "موقع الأكاديمية على حاسوب محمول"
+        },
+        {
+          "src": "/img/asas-academy/asas-05.jpg",
+          "width": 1344,
+          "height": 756,
+          "caption": "Printed brand folder",
+          "captionAr": "مجلد تعريفي مطبوع"
+        },
+        {
+          "src": "/img/asas-academy/asas-06.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "The brand: concept and logo idea",
+          "captionAr": "المفهوم وفكرة الشعار"
+        },
+        {
+          "src": "/img/asas-academy/asas-07.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Logo inspiration: the arch, the diamond, the learner",
+          "captionAr": "مصدر الإلهام: القوس والمعيّن والمتعلّم"
+        },
+        {
+          "src": "/img/asas-academy/asas-08.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Primary logo",
+          "captionAr": "الشعار الأساسي"
+        },
+        {
+          "src": "/img/asas-academy/asas-09.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Reversed logo",
+          "captionAr": "الشعار على خلفية داكنة"
+        },
+        {
+          "src": "/img/asas-academy/asas-10.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Pattern system",
+          "captionAr": "منظومة النقش"
+        },
+        {
+          "src": "/img/asas-academy/asas-11.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Typography: Jost, Barlow and Noto Kufi Arabic",
+          "captionAr": "الخطوط: Jost وBarlow وNoto Kufi Arabic"
+        },
+        {
+          "src": "/img/asas-academy/asas-12.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Colour palette",
+          "captionAr": "لوحة الألوان"
+        },
+        {
+          "src": "/img/asas-academy/asas-13.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Icon mark",
+          "captionAr": "الرمز الأيقوني"
+        },
+        {
+          "src": "/img/asas-academy/asas-14.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Brand mood",
+          "captionAr": "المزاج البصري للعلامة"
+        },
+        {
+          "src": "/img/asas-academy/asas-15.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Brand in use: app icon and social profile",
+          "captionAr": "الهوية في الاستخدام: أيقونة التطبيق وحساب التواصل"
+        },
+        {
+          "src": "/img/asas-academy/asas-16.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Logo on teal",
+          "captionAr": "الشعار على الأخضر المزرق"
+        },
+        {
+          "src": "/img/asas-academy/asas-17.jpg",
+          "width": 2000,
+          "height": 1125,
+          "caption": "Brand identity cover",
+          "captionAr": "غلاف الهوية البصرية"
+        }
+      ],
+      "subtitleAr": "هوية بصرية لأكاديمية لتعليم البرمجة.",
+      "roleAr": "هوية العلامة",
+      "overviewAr": [
+        "أكاديمية asas لتعليم البرمجة، واسمها هو أساس الفكرة: «أساس» هو القاعدة التي تُبنى عليها كل مهارة. الشعار قوس على قائمين راسخين يعلوه معيّن دائري، أساس وبوابة وفوقهما شرارة فكرة. تمتد المنظومة إلى النقش والألوان والخطوط والتطبيقات، من اللافتة المضيئة واللوحات الخارجية إلى الموقع وساعة ذكية ومجلد مطبوع."
+      ],
+      "deliverablesAr": [
+        "منظومة الشعار",
+        "مفهوم العلامة",
+        "لوحة الألوان",
+        "الخطوط",
+        "النقش",
+        "التطبيقات"
+      ]
+    },
+    {
+      "slug": "diqqat-el-gawda",
+      "title": "Diqqat El-Gawda",
+      "category": "Company Profiles",
+      "year": "2026",
+      "image": "/img/company-profiles/diqqat-card.jpg",
+      "cardImage": "/img/company-profiles/diqqat-card.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Diqqat El-Gawda",
+      "role": "Editorial design",
+      "subtitle": "A company profile for an engineering consultancy.",
+      "overview": [
+        "A company profile for Diqqat El-Gawda, an engineering consultancy, built on a navy cover with the firm's clock-tower mark in gold. Inside, the Arabic pages run right to left through the company story, services, work method and partners, laid out with numbered sections, generous white space and photographs of the practice."
+      ],
+      "deliverables": [
+        "Cover design",
+        "Editorial layout",
+        "Arabic typesetting",
+        "Print preparation"
+      ],
+      "gallery": [
+        {
+          "src": "/img/company-profiles/diqqat-01.jpg",
+          "width": 2000,
+          "height": 1085,
+          "caption": "Profile cover: navy and gold",
+          "captionAr": "غلاف الملف: كحلي وذهبي"
+        },
+        {
+          "src": "/img/company-profiles/diqqat-02.jpg",
+          "width": 2000,
+          "height": 1300,
+          "caption": "About and services spread",
+          "captionAr": "صفحة التعريف والخدمات"
+        },
+        {
+          "src": "/img/company-profiles/diqqat-03.jpg",
+          "width": 2000,
+          "height": 1300,
+          "caption": "Work method and partners spread",
+          "captionAr": "صفحة منهجية العمل والشركاء"
+        }
+      ],
+      "titleAr": "دقة الجودة",
+      "subtitleAr": "ملف تعريفي لشركة استشارات هندسية.",
+      "roleAr": "تصميم تحريري",
+      "overviewAr": [
+        "ملف تعريفي لشركة دقة الجودة للاستشارات الهندسية، بغلاف كحلي يحمل رمز برج الساعة بلمسة ذهبية. تعرض الصفحات العربية من اليمين إلى اليسار تعريف الشركة والخدمات ومنهجية العمل وشركاء النجاح، بأقسام مرقّمة ومساحات بيضاء وصور من المشروعات."
+      ],
+      "deliverablesAr": [
+        "تصميم الغلاف",
+        "تنسيق الصفحات",
+        "تنضيد عربي",
+        "تجهيز للطباعة"
+      ]
+    },
+    {
+      "slug": "agk-general-contracting",
+      "title": "AGK General Contracting",
+      "category": "Company Profiles",
+      "year": "2026",
+      "image": "/img/company-profiles/agk-card.jpg",
+      "cardImage": "/img/company-profiles/agk-card.jpg",
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "AGK",
+      "role": "Editorial design",
+      "subtitle": "Company profiles for a general contracting company.",
+      "overview": [
+        "A set of printed profiles for AGK, a general contracting company, built on a burgundy and graphite palette. The pages carry the company overview, a project timeline, the 2025 expansion plan, the project plan and performance indicators, with Arabic layouts and architectural photography."
+      ],
+      "deliverables": [
+        "Cover design",
+        "Editorial layout",
+        "Timeline and data pages",
+        "Print preparation"
+      ],
+      "gallery": [
+        {
+          "src": "/img/company-profiles/agk-01.jpg",
+          "width": 1184,
+          "height": 849,
+          "caption": "Stacked profile covers",
+          "captionAr": "أغلفة الملف المتراكبة"
+        },
+        {
+          "src": "/img/company-profiles/agk-02.jpg",
+          "width": 1248,
+          "height": 827,
+          "caption": "Timeline and company overview spread",
+          "captionAr": "صفحة الخط الزمني وتعريف الشركة"
+        },
+        {
+          "src": "/img/company-profiles/agk-03.jpg",
+          "width": 1152,
+          "height": 864,
+          "caption": "Expansion plan and project plan spread",
+          "captionAr": "صفحة الخطة التوسعية وخطة المشاريع"
+        },
+        {
+          "src": "/img/company-profiles/agk-04.jpg",
+          "width": 1158,
+          "height": 864,
+          "caption": "Cover and performance indicators spread",
+          "captionAr": "غلاف وصفحة مؤشرات الأداء"
+        }
+      ],
+      "subtitleAr": "ملفات تعريفية لشركة مقاولات عامة.",
+      "roleAr": "تصميم تحريري",
+      "overviewAr": [
+        "مجموعة ملفات مطبوعة للشركة السعودية العامة للمقاولات (AGK) بمنظومة ألوان من العنابي والرمادي الداكن. تحمل الصفحات تعريف الشركة والخط الزمني للمشروعات وخطة التوسع 2025 وخطة المشاريع ومؤشرات الأداء، بتنسيق عربي وصور معمارية."
+      ],
+      "deliverablesAr": [
+        "تصميم الغلاف",
+        "تنسيق الصفحات",
+        "صفحات الخط الزمني والبيانات",
+        "تجهيز للطباعة"
+      ]
+    }
+  ],
+  "posters": [
+    {
+      "slug": "poster-al-azef-coffee",
+      "title": "Al Azef Coffee",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-1/000.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1080,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-1/000.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 800,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Al Azef Coffee",
+      "role": "Social media campaign",
+      "subtitle": "Coffee brand social campaigns.",
+      "overview": [
+        "A varied set of product, retail and seasonal coffee posts for one recognizable coffee brand."
+      ],
+      "deliverables": [
+        "Product posts",
+        "Retail campaign",
+        "Seasonal creative"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/000.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/000.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee product in store"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/0000.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/0000.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee campaign artwork"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/00000.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/00000.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee bag in cafe"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/000000.webp",
+          "width": 1024,
+          "height": 1024,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/000000.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Seasonal promotion"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/22.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/22.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Retail product post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/23.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/23.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee campaign post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/24.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/24.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee lifestyle post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/25.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/25.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee product post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/بوستر 2.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/بوستر 2.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee product promotion"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/بوستر 4.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/بوستر 4.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee product post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-6.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-6.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee viewing campaign"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-7.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-7.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee listening campaign"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-12.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-12.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee origin campaign"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-13.webp",
+          "width": 720,
+          "height": 720,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-13.webp",
+          "cardWidth": 720,
+          "cardHeight": 720,
+          "caption": "Coffee purchase campaign"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-14.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-14.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee brand post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-18.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-18.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Store location post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-20.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-20.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee campaign"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-1/Untitled-21.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-1/Untitled-21.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Coffee brand campaign"
+        }
+      ]
+    },
+    {
+      "slug": "poster-altagrade",
+      "title": "AltaGrade Advisory",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-1.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1080,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-3/Untitled-1.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 800,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "AltaGrade Advisory",
+      "role": "Social media campaign",
+      "subtitle": "Arabic social campaign for advisory and education services.",
+      "overview": [
+        "Posts cover business advisory, supplier access, education, travel, research support and the service platform."
+      ],
+      "deliverables": [
+        "Business advisory",
+        "Education services",
+        "Travel and services"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-1.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-1.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Business growth post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-5.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-5.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Starting a business post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-6.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-6.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "SEO question post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-7.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-7.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Business analysis post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-8.webp",
+          "width": 1024,
+          "height": 1024,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-8.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Advisory service post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-9.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-9.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "University study post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-10.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-10.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Business decision post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-11.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-11.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Data analysis post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-12.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-12.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Supplier network post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-13.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-13.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Vehicle choice post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-14.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-14.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Service platform post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-15.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-15.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "University admission post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-16.1.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-16.1.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "University admission services"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-16.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-16.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "University admissions post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-17.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-17.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Academic support post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-18.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-18.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Academic services post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-19.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-19.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Service overview post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-3/Untitled-21.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-3/Untitled-21.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "International services post"
+        }
+      ]
+    },
+    {
+      "slug": "poster-learnmed",
+      "title": "LearnMed Academy",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-7/1.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1350,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-7/1.webp",
+      "cardImageWidth": 640,
+      "cardImageHeight": 800,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "LearnMed Academy",
+      "role": "Social media campaign",
+      "subtitle": "Medical education platform social campaign.",
+      "overview": [
+        "Posts promote online medical study, platform features, courses and a launch offer."
+      ],
+      "deliverables": [
+        "Medical education",
+        "Platform promotion"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/1.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/1.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Online medical study post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/2.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/2.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Exam preparation post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/2 (1).webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/2 (1).webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Course platform post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/3.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/3.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Medical course promotion"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/3 (1).webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/3 (1).webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Platform launch post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/4.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/4.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Study anywhere post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/5.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/5.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Digital platform post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/6.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/6.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Course announcement"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-7/13.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-7/13.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Course subscription offer"
+        }
+      ]
+    },
+    {
+      "slug": "poster-eleven-seven",
+      "title": "Eleven Seven Agency",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-5/1.webp",
+      "imageWidth": 1600,
+      "imageHeight": 1600,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-5/1.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 800,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Eleven Seven Agency",
+      "role": "Social media campaign",
+      "subtitle": "Digital marketing social campaign.",
+      "overview": [
+        "Creative focused on lead generation, campaign planning and agency services."
+      ],
+      "deliverables": [
+        "Digital marketing",
+        "Lead generation"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/1.webp",
+          "width": 1600,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/1.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Agency campaign artwork"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/2.webp",
+          "width": 1024,
+          "height": 1024,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/2.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Marketing results post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/22.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/22.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Agency services grid"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/3.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/3.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Competitive advantage post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/4.1.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/4.1.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Campaign planning post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-5/5.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-5/5.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Marketing services post"
+        }
+      ]
+    },
+    {
+      "slug": "poster-8x-crm",
+      "title": "8X CRM",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-4/5.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1350,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-4/5.webp",
+      "cardImageWidth": 640,
+      "cardImageHeight": 800,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "8X CRM",
+      "role": "Social media campaign",
+      "subtitle": "Arabic social campaign for customer management.",
+      "overview": [
+        "Five posts frame common CRM challenges and present the platform as a way to bring customer operations together."
+      ],
+      "deliverables": [
+        "CRM awareness",
+        "Product benefits"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-4/2.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-4/2.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "CRM challenge post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-4/3.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-4/3.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Customer communication post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-4/4.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-4/4.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "Customer service post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-4/5.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-4/5.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "CRM benefits post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-4/6.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-4/6.webp",
+          "cardWidth": 640,
+          "cardHeight": 800,
+          "caption": "CRM comparison post"
+        }
+      ]
+    },
+    {
+      "slug": "poster-campaign-social-media",
+      "title": "Campaign Social Media",
+      "category": "Social Media Posters",
+      "year": "2026",
+      "image": "/img/social-media-posters/optimized/gallery/folder-2/3.webp",
+      "imageWidth": 575,
+      "imageHeight": 720,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-2/3.webp",
+      "cardImageWidth": 575,
+      "cardImageHeight": 720,
+      "views": "",
+      "likes": "",
+      "real": true,
+      "client": "Campaign Social Media",
+      "role": "Social media campaign",
+      "subtitle": "Eight campaign posts for finance, retail and property brands.",
+      "overview": [
+        "A grouped campaign set brings together the ValU, Amazon, Halan, Forsa, B.TECH, Tasahile, Contact Now and Tokko posters."
+      ],
+      "deliverables": [
+        "ValU",
+        "Amazon",
+        "Halan",
+        "Forsa",
+        "B.TECH",
+        "Tasahile",
+        "Contact Now",
+        "Tokko"
+      ],
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/3.webp",
+          "width": 575,
+          "height": 720,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/3.webp",
+          "cardWidth": 575,
+          "cardHeight": 720,
+          "caption": "ValU installment service post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/5.webp",
+          "width": 576,
+          "height": 720,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/5.webp",
+          "cardWidth": 576,
+          "cardHeight": 720,
+          "caption": "Amazon retail financing post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-18.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-18.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Halan lifestyle campaign post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-20.webp",
+          "width": 576,
+          "height": 720,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-20.webp",
+          "cardWidth": 576,
+          "cardHeight": 720,
+          "caption": "Forsa installment offer post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-25.webp",
+          "width": 576,
+          "height": 720,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-25.webp",
+          "cardWidth": 576,
+          "cardHeight": 720,
+          "caption": "B.TECH retail offer post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-26.webp",
+          "width": 1024,
+          "height": 1536,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-26.webp",
+          "cardWidth": 533,
+          "cardHeight": 800,
+          "caption": "Tasahile installment service post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-27.webp",
+          "width": 1080,
+          "height": 1080,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-27.webp",
+          "cardWidth": 800,
+          "cardHeight": 800,
+          "caption": "Contact Now installment service post"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-2/Untitled-32.webp",
+          "width": 720,
+          "height": 504,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-2/Untitled-32.webp",
+          "cardWidth": 720,
+          "cardHeight": 504,
+          "caption": "Tokko property technology post"
+        }
+      ]
+    }
+  ],
+  "realEstate": [
+    {
+      "slug": "daran-tuwaiq",
+      "title": "Daran — Tuwaiq",
+      "posterTitleAr": "داران — حي طويق",
+      "category": "Real Estate",
+      "year": "2026",
+      "client": "Daran Real Estate",
+      "role": "Social media campaign",
+      "subtitle": "Residential campaign for Daran's Tuwaiq townhouses in Riyadh.",
+      "posterSubtitleAr": "حملة سكنية لتاون هاوس داران في حي طويق بالرياض.",
+      "overview": [
+        "Five-post Arabic campaign for Daran Real Estate's Tuwaiq development: 322 m² townhouses over three floors, a site-visit invitation, an investment angle at 1,050,000 SAR and a new-year construction message."
+      ],
+      "posterOverviewAr": [
+        "حملة من خمسة منشورات عربية لتطوير داران في حي طويق: تاون هاوس ٣٢٢ م² على ثلاثة أدوار، ودعوة لمعاينة المشروع، وزاوية استثمارية بـ١٬٠٥٠٬٠٠٠ ريال، ورسالة تطوير للسنة الجديدة."
+      ],
+      "deliverables": [
+        "Campaign posters",
+        "Arabic art direction",
+        "Listing creatives"
+      ],
+      "posterDeliverablesAr": [
+        "بوسترات الحملة",
+        "توجيه فني عربي",
+        "تصاميم العقارات"
+      ],
+      "image": "/img/real-estate/posters/daran-tuwaiq/1.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1350,
+      "cardImage": "/img/real-estate/cards/daran-tuwaiq/1.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 1000,
+      "gallery": [
+        {
+          "src": "/img/real-estate/posters/daran-tuwaiq/1.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-tuwaiq/1.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "322 m² over three floors, Tuwaiq",
+          "captionAr": "٣٢٢ م² على ثلاثة أدوار — حي طويق"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-tuwaiq/2.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-tuwaiq/2.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Own in Tuwaiq, listing post",
+          "captionAr": "تملّك في حي طويق — منشور العرض"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-tuwaiq/3.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-tuwaiq/3.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Book a site visit",
+          "captionAr": "احجز معاينتك"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-tuwaiq/4.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-tuwaiq/4.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Investment angle, 1,050,000 SAR",
+          "captionAr": "استثمر وتملّك — ١٬٠٥٠٬٠٠٠ ريال"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-tuwaiq/5.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-tuwaiq/5.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "New year, ongoing development",
+          "captionAr": "سنة جديدة — تطوير وإعمار مستمر"
+        }
+      ],
+      "views": "",
+      "likes": "",
+      "real": true
+    },
+    {
+      "slug": "daran-abhar",
+      "title": "Daran — Abhar",
+      "posterTitleAr": "داران — أبحر",
+      "category": "Real Estate",
+      "year": "2026",
+      "client": "Daran Real Estate",
+      "role": "Social media campaign",
+      "subtitle": "Investment campaign for a Daran building in Abhar, Jeddah.",
+      "posterSubtitleAr": "حملة استثمارية لمبنى داران في أبحر بجدة.",
+      "overview": [
+        "A poster pair and a four-panel carousel for a two-year-old building in Abhar, Jeddah: 650,000 SAR, retail ground floor and an income case built around no vacancy."
+      ],
+      "posterOverviewAr": [
+        "بوستران وكاروسيل من أربع شرائح لمبنى عمره سنتان في أبحر بجدة: ٦٥٠٬٠٠٠ ريال، وأصل تجاري في الدور الأرضي، وفكرة استثمارية مبنية على انعدام الشغور."
+      ],
+      "deliverables": [
+        "Poster pair",
+        "Carousel",
+        "Investment copy"
+      ],
+      "posterDeliverablesAr": [
+        "بوستران",
+        "كاروسيل",
+        "نص استثماري"
+      ],
+      "image": "/img/real-estate/posters/daran-abhar/1.webp",
+      "imageWidth": 1080,
+      "imageHeight": 1350,
+      "cardImage": "/img/real-estate/cards/daran-abhar/1.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 1000,
+      "gallery": [
+        {
+          "src": "/img/real-estate/posters/daran-abhar/1.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/1.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Abhar investment poster, 650,000 SAR",
+          "captionAr": "بوستر أبحر — ٦٥٠٬٠٠٠ ريال"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-abhar/2.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/2.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Modern two-storey building",
+          "captionAr": "مبنى حديث من طابقين"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-abhar/3.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/3.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Five reasons it works as an investment",
+          "captionAr": "خمسة أسباب تجعله قراراً استثمارياً"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-abhar/4.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/4.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Abhar location, demand for homes and retail",
+          "captionAr": "موقع أبحر — طلب على السكن والتجارة"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-abhar/5.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/5.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "No vacancy, retail ground floor",
+          "captionAr": "بدون شغور — أصل تجاري"
+        },
+        {
+          "src": "/img/real-estate/posters/daran-abhar/6.webp",
+          "width": 1080,
+          "height": 1350,
+          "cardSrc": "/img/real-estate/cards/daran-abhar/6.webp",
+          "cardWidth": 800,
+          "cardHeight": 1000,
+          "caption": "Two-year-old building, 650,000 SAR",
+          "captionAr": "مبنى عمره سنتان — ٦٥٠٬٠٠٠ ريال"
+        }
+      ],
+      "views": "",
+      "likes": "",
+      "real": true
+    },
+    {
+      "slug": "huthup-property",
+      "title": "Huthup",
+      "posterTitleAr": "هَثَب",
+      "category": "Real Estate",
+      "year": "2026",
+      "client": "Huthup Real Estate",
+      "role": "Social media campaign",
+      "subtitle": "Property listings and investment campaigns for Huthup Real Estate.",
+      "posterSubtitleAr": "عروض عقارية وحملات استثمارية لهَثَب للعقارات.",
+      "overview": [
+        "Six property listing and investment posters for Huthup Real Estate, covering residential opportunities, ownership offers and investment campaigns."
+      ],
+      "posterOverviewAr": [
+        "ستة بوسترات عروض واستثمار عقاري لهَثَب للعقارات، تشمل فرصاً سكنية وعروض تملّك وحملات استثمارية."
+      ],
+      "deliverables": [
+        "Property listings",
+        "Investment posts"
+      ],
+      "posterDeliverablesAr": [
+        "عروض عقارية",
+        "منشورات استثمارية"
+      ],
+      "image": "/img/social-media-posters/optimized/gallery/folder-6/1.webp",
+      "imageWidth": 912,
+      "imageHeight": 1600,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-6/1.webp",
+      "cardImageWidth": 456,
+      "cardImageHeight": 800,
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/1.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/1.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Residential listing",
+          "captionAr": "فرصة سكنية في حي الجداف"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/2.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/2.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Investment post",
+          "captionAr": "إعلان استثماري من داخل السيارة"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/3.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/3.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Property listing",
+          "captionAr": "أستثمر وتملك — ٣٠٠٬٠٠٠ درهم"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/4.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/4.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Residential project",
+          "captionAr": "فرصة لتملك بيت العمر — ٦٥٠٬٠٠٠ درهم"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/5.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/5.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Investment campaign",
+          "captionAr": "استثمارك في قلب المدينة — ١٬٢٥٠٬٠٠٠ درهم"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/6.webp",
+          "width": 912,
+          "height": 1600,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/6.webp",
+          "cardWidth": 456,
+          "cardHeight": 800,
+          "caption": "Property campaign",
+          "captionAr": "استثمر وتملك — ١٬٤٠٠٬٠٠٠ درهم"
+        }
+      ],
+      "views": "",
+      "likes": "",
+      "real": true
+    },
+    {
+      "slug": "agk-construction",
+      "title": "AGK",
+      "posterTitleAr": "AGK للمقاولات",
+      "category": "Real Estate",
+      "year": "2026",
+      "client": "AGK General Contracting",
+      "role": "Social media campaign",
+      "subtitle": "Residential construction campaigns for AGK General Contracting.",
+      "posterSubtitleAr": "حملات بناء سكني لشركة AGK للمقاولات العامة.",
+      "overview": [
+        "Four construction brand posters for AGK General Contracting, presenting project progress, experience and residential development work."
+      ],
+      "posterOverviewAr": [
+        "أربعة بوسترات تعريفية لشركة AGK للمقاولات العامة، تعرض تقدم المشروعات والخبرة وأعمال التطوير السكني."
+      ],
+      "deliverables": [
+        "Construction campaigns",
+        "Brand posts"
+      ],
+      "posterDeliverablesAr": [
+        "حملات مقاولات",
+        "منشورات تعريفية"
+      ],
+      "image": "/img/social-media-posters/optimized/gallery/folder-6/8.webp",
+      "imageWidth": 1600,
+      "imageHeight": 1095,
+      "cardImage": "/img/social-media-posters/optimized/card/folder-6/8.webp",
+      "cardImageWidth": 800,
+      "cardImageHeight": 547,
+      "gallery": [
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/8.webp",
+          "width": 1600,
+          "height": 1095,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/8.webp",
+          "cardWidth": 800,
+          "cardHeight": 547,
+          "caption": "Residential property post",
+          "captionAr": "بيت العمر — ١٬٤٠٠٬٠٠٠ درهم بأسعار تبدأ من"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/7.webp",
+          "width": 1600,
+          "height": 893,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/7.webp",
+          "cardWidth": 800,
+          "cardHeight": 447,
+          "caption": "Home construction campaign",
+          "captionAr": "١٥٪ إنجاز — ٥٤٪ تمويل"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/9.webp",
+          "width": 1600,
+          "height": 893,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/9.webp",
+          "cardWidth": 800,
+          "cardHeight": 447,
+          "caption": "Residential project campaign",
+          "captionAr": "أكثر من ٢٠ عاماً من الثقة"
+        },
+        {
+          "src": "/img/social-media-posters/optimized/gallery/folder-6/10.webp",
+          "width": 1600,
+          "height": 893,
+          "cardSrc": "/img/social-media-posters/optimized/card/folder-6/10.webp",
+          "cardWidth": 800,
+          "cardHeight": 447,
+          "caption": "Contracting brand post",
+          "captionAr": "منذ تأسيس الشركة وحتى اليوم"
+        }
+      ],
+      "views": "",
+      "likes": "",
+      "real": true
+    }
+  ],
+  "reels": [
+    {
+      "slug": "tuwaiq-townhouse",
+      "title": "Tuwaiq Townhouse",
+      "titleAr": "تون هاوس حي طويق",
+      "subtitle": "Interior and exterior walkthrough of the 322 m² townhouse.",
+      "subtitleAr": "جولة داخل وخارج التاون هاوس ٣٢٢ م².",
+      "duration": "0:43",
+      "src": "/media/real-estate/reels/tuwaiq-townhouse.mp4",
+      "poster": "/media/real-estate/reels/tuwaiq-townhouse.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "own-in-tuwaiq",
+      "title": "Own in Tuwaiq",
+      "titleAr": "تملّك في حي طويق",
+      "subtitle": "Exterior film for the Tuwaiq townhouses at golden hour.",
+      "subtitleAr": "فيلم خارجي لتاون هاوس حي طويق وقت الغروب.",
+      "duration": "0:20",
+      "src": "/media/real-estate/reels/own-in-tuwaiq.mp4",
+      "poster": "/media/real-estate/reels/own-in-tuwaiq.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "ground-floor-for-sale",
+      "title": "Ground Floor For Sale",
+      "titleAr": "دور أرضي للبيع",
+      "subtitle": "Private entrance, courtyard and parking, from 750,000 SAR.",
+      "subtitleAr": "مدخل وحوش وموقف خاص، بأسعار تبدأ من ٧٥٠٬٠٠٠ ريال.",
+      "duration": "0:57",
+      "src": "/media/real-estate/reels/ground-floor-for-sale.mp4",
+      "poster": "/media/real-estate/reels/ground-floor-for-sale.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "daran-tower-jeddah",
+      "title": "Daran Tower, Jeddah",
+      "titleAr": "برج داران — جدة",
+      "subtitle": "Tower film on Madinah Road, Jeddah.",
+      "subtitleAr": "فيلم البرج على طريق المدينة بجدة.",
+      "duration": "0:45",
+      "src": "/media/real-estate/reels/daran-tower-jeddah.mp4",
+      "poster": "/media/real-estate/reels/daran-tower-jeddah.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "plot-320",
+      "title": "Plot 320",
+      "titleAr": "قطعة ٣٢٠",
+      "subtitle": "Plot film cut from city aerials.",
+      "subtitleAr": "فيلم القطعة من لقطات جوية للمدينة.",
+      "duration": "0:38",
+      "src": "/media/real-estate/reels/plot-320.mp4",
+      "poster": "/media/real-estate/reels/plot-320.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "riyadh",
+      "title": "Riyadh",
+      "titleAr": "الرياض",
+      "subtitle": "Brand film built on the Riyadh skyline at night.",
+      "subtitleAr": "فيلم للعلامة مبني على أفق الرياض ليلاً.",
+      "duration": "0:26",
+      "src": "/media/real-estate/reels/riyadh.mp4",
+      "poster": "/media/real-estate/reels/riyadh.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "every-story-foundation",
+      "title": "Every Story Starts at the Foundation",
+      "titleAr": "كل حكاية تبدأ من الأساس",
+      "subtitle": "Brand film cutting city movement into the build story.",
+      "subtitleAr": "فيلم للعلامة يربط حركة المدينة بقصة البناء.",
+      "duration": "0:31",
+      "src": "/media/real-estate/reels/every-story-foundation.mp4",
+      "poster": "/media/real-estate/reels/every-story-foundation.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    },
+    {
+      "slug": "investment-opportunity",
+      "title": "Investment Opportunity",
+      "titleAr": "فرصة استثمارية",
+      "subtitle": "Short brand teaser on an investment message.",
+      "subtitleAr": "تيزر قصير للعلامة حول الفرصة الاستثمارية.",
+      "duration": "0:55",
+      "src": "/media/real-estate/reels/investment-opportunity.mp4",
+      "poster": "/media/real-estate/reels/investment-opportunity.jpg",
+      "width": 720,
+      "height": 1280,
+      "client": "Daran Real Estate",
+      "year": "2026"
+    }
+  ]
+}

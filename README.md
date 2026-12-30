@@ -28,6 +28,27 @@ npm run build      # static export into ./out
 The site is published from the `gh-pages` branch of this repository on GitHub Pages.
 `basePath` in `next.config.mjs` must match the repository name (`/studio-portfolio-demo`).
 
+## Content and the dashboard
+
+Everything visible on the site is data, not code:
+
+- `content/site.json` — name, wordmark, contact details, portrait and logo paths, hero numbers, service anchors, social links.
+- `content/copy.json` — every interface string in English and Arabic (`en` / `ar`).
+- `content/projects.json` — the branding and company-profile case studies, the poster campaigns, the real-estate posters and the vertical reels, with their galleries.
+- `content/sections.json` — the five work sections and the logo boards.
+
+`lib/site.js`, `lib/projects.js`, `lib/posters.js`, `lib/realestate.js`, `lib/sections.js` and
+`lib/translations.js` only read those files, so the components are unchanged.
+
+The dashboard lives at `/admin/` (`app/admin/page.js`). It reads the same JSON, edits it in the
+browser, uploads and resizes images, and publishes by committing the changed files to `main`
+through the GitHub API. Sign-in is a classic GitHub token with `repo` scope, stored in the
+browser's local storage on that device only.
+
+`.github/workflows/publish.yml` builds the export on every push to `main` and copies it to the
+`gh-pages` branch, which is what GitHub Pages serves. The build stamps `GITHUB_SHA` into a
+`build-sha` meta tag so the dashboard can confirm that a publish reached the live site.
+
 ## What to replace before this is final
 
 - Name, role line, studio location, email, phone/WhatsApp, social profile links.

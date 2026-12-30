@@ -8,22 +8,10 @@ import { projects } from "@/lib/projects";
 import { posterProjects } from "@/lib/posters";
 import { realEstatePosterProjects, realEstateReels } from "@/lib/realestate";
 import { projectCopy } from "@/lib/translations";
+import { disciplines as DISCIPLINES, logoBoards } from "@/lib/sections";
 import { useLanguage } from "@/components/LanguageProvider";
 
-const DISCIPLINES = [
-  { category: "Branding", title: "Branding", arabic: "هوية بصرية", tags: ["Identity", "Palette", "Applications"], arabicTags: ["الهوية", "الألوان", "التطبيقات"] },
-  { category: "Logo", title: "Logos", arabic: "الشعارات", tags: ["Logo systems", "Wordmarks", "Brand marks"], arabicTags: ["أنظمة الشعارات", "العلامات اللفظية", "الرموز"] },
-  { category: "Company Profiles", title: "Company Profile & Printing", arabic: "ملفات الشركات والمطبوعات", tags: ["Company profiles", "Editorial layout", "Print production"], arabicTags: ["ملفات تعريفية", "تنسيق تحريري", "تجهيز للطباعة"] },
-  { category: "Social Media Posters", title: "Social Media Posters", arabic: "منشورات التواصل", tags: ["16 projects", "Brand campaigns"], arabicTags: ["١٦ مشروعًا", "حملات العلامات"] },
-  { category: "Real Estate", title: "Real Estate", arabic: "العقارات", tags: ["Campaign posters", "Vertical reels", "Property marketing"], arabicTags: ["بوسترات حملات", "ريلز رأسية", "تسويق عقاري"] },
-];
 const realEstateItemCount = realEstatePosterProjects.length + realEstateReels.length;
-const logoBoards = [
-  ["01", "AGK Realestate"], ["03", "DUSK"], ["05", "Flooring Vision"], ["10", "Oreva"], ["11", "Liora"],
-  ["14", "K Codeing"], ["15", "Retan Decoration"], ["16", "Roselle"], ["19", "Vasilia"], ["21", "Oum El Habayeb"],
-  ["24", "asas Academy"], ["25", "El Hennawy Furniture"], ["27", "LyfeX Fitness"], ["30", "Al Azef Coffee"],
-  ["32", "Areen Store"], ["33", "InstaHost"], ["35", "My Order"], ["38", "Diggat El-Gawda"], ["40", "Omnia Zakhrey Rahbany"],
-].map(([id, name]) => ({ id, name, src: `/client-logos/boards/${id}.webp` }));
 const routeFor = (category) => `#c-${category.toLowerCase().replaceAll(" ", "-")}`;
 // The Logos collection is presented as one project page so it uses the same
 // layout and gallery component as a Branding project.
